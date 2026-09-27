@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../tracking/presentation/screens/order_tracking_screen.dart';
+import '../../../explore/presentation/screens/explore_screen.dart';
+import '../../../history/presentation/screens/order_history_screen.dart';
+import '../../../profile/presentation/screens/profile_screen.dart';
+
+class MainNavigationShell extends StatefulWidget {
+  const MainNavigationShell({super.key});
+
+  @override
+  State<MainNavigationShell> createState() => _MainNavigationShellState();
+}
+
+class _MainNavigationShellState extends State<MainNavigationShell> {
+  int _currentIndex = 0;
+
+  final List<Widget> _screens = const [
+    OrderTrackingScreen(),
+    ExploreScreen(),
+    OrderHistoryScreen(),
+    ProfileScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _screens,
+      ),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: AppColors.surfaceLight,
+          border: Border(
+            top: BorderSide(color: AppColors.borderLight.withValues(alpha: 0.8), width: 1),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              offset: const Offset(0, -2),
+              blurRadius: 10,
+            ),
+          ],
+        ),
+        child: NavigationBar(
+          selectedIndex: _currentIndex,
+          onDestinationSelected: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+          backgroundColor: AppColors.surfaceLight,
+          indicatorColor: AppColors.primaryLight,
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          destinations: const [
+            NavigationDestination(
+              icon: Badge(
+                backgroundColor: AppColors.primary,
+                smallSize: 8,
+                child: Icon(Icons.delivery_dining_outlined),
+              ),
+              selectedIcon: Badge(
+                backgroundColor: AppColors.primary,
+                smallSize: 8,
+                child: Icon(Icons.delivery_dining_rounded, color: AppColors.primary),
+              ),
+              label: 'Tracking',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.explore_outlined),
+              selectedIcon: Icon(Icons.explore_rounded, color: AppColors.primary),
+              label: 'Explore',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.receipt_long_outlined),
+              selectedIcon: Icon(Icons.receipt_long_rounded, color: AppColors.primary),
+              label: 'Orders',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline_rounded),
+              selectedIcon: Icon(Icons.person_rounded, color: AppColors.primary),
+              label: 'Profile',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
