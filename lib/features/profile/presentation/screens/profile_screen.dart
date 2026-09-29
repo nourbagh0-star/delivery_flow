@@ -8,6 +8,8 @@ import '../../../../core/theme/theme_controller.dart';
 import 'rewards_screen.dart';
 import 'edit_profile_screen.dart';
 import 'help_center_screen.dart';
+import 'package:delivery_flow/features/notifications/presentation/screens/notifications_screen.dart';
+import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -396,11 +398,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           _buildSettingTile(
             Icons.notifications_none_rounded,
-            'Notifications',
-            'Push & SMS order updates enabled',
+            'Notifications & Alerts',
+            '${NotificationController.instance.unreadCount > 0 ? '${NotificationController.instance.unreadCount} unread • ' : ''}Push & SMS order updates',
             onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Notification settings updated')),
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const NotificationsScreen()),
               );
             },
           ),

@@ -5,6 +5,9 @@ import '../../../explore/presentation/screens/explore_screen.dart';
 import '../../../history/presentation/screens/order_history_screen.dart';
 import '../../../profile/presentation/screens/profile_screen.dart';
 import '../widgets/live_activity_banner.dart';
+import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
+import 'package:delivery_flow/features/notifications/presentation/widgets/heads_up_notification_banner.dart';
+import 'package:delivery_flow/features/notifications/presentation/screens/notifications_screen.dart';
 
 class MainNavigationShell extends StatefulWidget {
   const MainNavigationShell({super.key});
@@ -55,6 +58,34 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                 },
               ),
             ),
+
+          // Real-time Heads-up Push Notification Banner
+          ListenableBuilder(
+            listenable: NotificationController.instance,
+            builder: (context, _) {
+              final notif = NotificationController.instance.latestHeadsUp;
+              if (notif == null) return const SizedBox.shrink();
+              return Positioned(
+                top: MediaQuery.of(context).padding.top + 8,
+                left: 0,
+                right: 0,
+                child: HeadsUpNotificationBanner(
+                  notification: notif,
+                  onTap: () {
+                    NotificationController.instance.dismissHeadsUp();
+                    NotificationController.instance.markAsRead(notif.id);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+                    );
+                  },
+                  onDismiss: () {
+                    NotificationController.instance.dismissHeadsUp();
+                  },
+                ),
+              );
+            },
+          ),
         ],
       ),
       bottomNavigationBar: Container(

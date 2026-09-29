@@ -6,6 +6,8 @@ import 'package:delivery_flow/core/widgets/app_card.dart';
 import 'package:delivery_flow/core/widgets/app_button.dart';
 import 'package:delivery_flow/features/cart/presentation/controllers/cart_controller.dart';
 import 'package:delivery_flow/features/cart/presentation/screens/cart_screen.dart';
+import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
+import 'package:delivery_flow/features/notifications/presentation/screens/notifications_screen.dart';
 import '../widgets/item_customization_sheet.dart';
 import 'restaurant_detail_screen.dart';
 
@@ -250,6 +252,26 @@ class _ExploreScreenState extends State<ExploreScreen> {
       appBar: AppBar(
         title: const Text('Explore & Order'),
         actions: [
+          ListenableBuilder(
+            listenable: NotificationController.instance,
+            builder: (context, _) {
+              final unread = NotificationController.instance.unreadCount;
+              return IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+                  );
+                },
+                icon: Badge(
+                  isLabelVisible: unread > 0,
+                  label: Text('$unread'),
+                  backgroundColor: AppColors.primary,
+                  child: const Icon(Icons.notifications_outlined),
+                ),
+              );
+            },
+          ),
           IconButton(
             onPressed: _openCart,
             icon: Badge(

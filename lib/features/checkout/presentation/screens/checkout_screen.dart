@@ -4,6 +4,8 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/constants/app_dimensions.dart';
 import '../../../../core/widgets/app_card.dart';
 import 'package:delivery_flow/features/cart/presentation/controllers/cart_controller.dart';
+import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
+import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
 import '../widgets/slide_to_pay_button.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -19,6 +21,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   int _selectedPaymentIndex = 0;
   bool _isPriorityDelivery = false;
   bool _includeUtensils = false;
+
+  // Scheduled Delivery State
+  bool _isScheduled = false;
+  int _selectedDayIndex = 0;
+  int _selectedTimeSlotIndex = 1;
+
+  final List<String> _days = ['Today', 'Tomorrow', 'Thu, Oct 2'];
+  final List<String> _timeSlots = [
+    '12:00 PM - 12:30 PM',
+    '1:00 PM - 1:30 PM',
+    '6:00 PM - 6:30 PM',
+    '7:30 PM - 8:00 PM',
+    '8:30 PM - 9:00 PM',
+  ];
 
   final List<Map<String, String>> _addresses = [
     {
@@ -52,13 +68,27 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   ];
 
   double get _finalTotal =>
-      _cart.grandTotal + (_isPriorityDelivery ? 1.99 : 0.0);
+      _cart.grandTotal + (!_isScheduled && _isPriorityDelivery ? 1.99 : 0.0);
 
   Future<void> _processOrder() async {
     // Simulate real order processing delay
     await Future.delayed(const Duration(milliseconds: 1400));
 
     if (!mounted) return;
+
+    final scheduledSummary = _isScheduled
+        ? '${_days[_selectedDayIndex]} between ${_timeSlots[_selectedTimeSlotIndex]}'
+        : null;
+
+    // Trigger in-app push notification
+    NotificationController.instance.pushNotification(
+      title: _isScheduled ? 'Order Scheduled! 🗓️' : 'Order Confirmed! 🍔',
+      message: _isScheduled
+          ? 'Your order with Artisan Burger Co. is set for $scheduledSummary.'
+          : 'Artisan Burger Co. has begun preparing your food.',
+      category: NotificationCategory.order,
+      showHeadsUp: true,
+    );
 
     // Show celebratory confirmation sheet
     await showModalBottomSheet(
@@ -78,19 +108,28 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
-                color: Color(0xFFE8F5E9),
+              decoration: BoxDecoration(
+                color: _isScheduled ? const Color(0xFFE3F2FD) : const Color(0xFFE8F5E9),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.check_circle_rounded, color: AppColors.statusSuccess, size: 48),
+              child: Icon(
+                _isScheduled ? Icons.calendar_today_rounded : Icons.check_circle_rounded,
+                color: _isScheduled ? const Color(0xFF1976D2) : AppColors.statusSuccess,
+                size: 40,
+              ),
             ),
             const SizedBox(height: 16),
-            const Text('Order Confirmed!', style: AppTypography.displayMedium),
+            Text(
+              _isScheduled ? 'Order Scheduled!' : 'Order Confirmed!',
+              style: AppTypography.displayMedium,
+            ),
             const SizedBox(height: 8),
-            const Text(
-              'Artisan Burger Co. has received your order and started cooking.',
+            Text(
+              _isScheduled
+                  ? 'Artisan Burger Co. will prepare your order for delivery on $scheduledSummary.'
+                  : 'Artisan Burger Co. has received your order and started cooking.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+              style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
             ),
             const SizedBox(height: 24),
             ElevatedButton(
@@ -104,7 +143,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 Navigator.of(ctx).pop(); // dismiss modal
                 Navigator.of(context).popUntil((route) => route.isFirst); // back to root tracking screen
               },
-              child: const Text('Track Delivery Live', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+              child: Text(
+                _isScheduled ? 'Done' : 'Track Delivery Live',
+                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+              ),
             ),
             const SizedBox(height: 12),
           ],
@@ -186,32 +228,119 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
           const SizedBox(height: 20),
 
-          // Delivery Speed
-          const Text('Delivery Speed', style: AppTypography.titleMedium),
+          // Delivery Timing Selector
+          const Text('Delivery Timing', style: AppTypography.titleMedium),
           const SizedBox(height: 10),
           Row(
             children: [
               Expanded(
-                child: _buildSpeedCard(
-                  title: 'Standard',
-                  subtitle: '20-30 mins',
-                  price: 'Included',
-                  isSelected: !_isPriorityDelivery,
-                  onTap: () => setState(() => _isPriorityDelivery = false),
+                child: _buildTimingOptionCard(
+                  icon: Icons.electric_bolt_rounded,
+                  title: 'Now (ASAP)',
+                  subtitle: '20-30 min',
+                  isSelected: !_isScheduled,
+                  onTap: () => setState(() => _isScheduled = false),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: _buildSpeedCard(
-                  title: 'Priority ⚡',
-                  subtitle: '15-20 mins',
-                  price: '+\$1.99',
-                  isSelected: _isPriorityDelivery,
-                  onTap: () => setState(() => _isPriorityDelivery = true),
+                child: _buildTimingOptionCard(
+                  icon: Icons.calendar_month_rounded,
+                  title: 'Schedule Ahead',
+                  subtitle: 'Pick date & slot',
+                  isSelected: _isScheduled,
+                  onTap: () => setState(() => _isScheduled = true),
                 ),
               ),
             ],
           ),
+
+          const SizedBox(height: 16),
+
+          // Conditional UI: Scheduling Day & Slot OR ASAP Speed Selector
+          if (_isScheduled) ...[
+            AppCard(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Select Delivery Date', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                  const SizedBox(height: 8),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: List.generate(_days.length, (idx) {
+                        final isSel = _selectedDayIndex == idx;
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 8.0),
+                          child: ChoiceChip(
+                            label: Text(_days[idx]),
+                            selected: isSel,
+                            selectedColor: AppColors.primary,
+                            labelStyle: TextStyle(
+                              color: isSel ? Colors.white : AppColors.textPrimary,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 12,
+                            ),
+                            backgroundColor: AppColors.surfaceLight,
+                            onSelected: (_) => setState(() => _selectedDayIndex = idx),
+                          ),
+                        );
+                      }),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  const Text('Select Delivery Window', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: List.generate(_timeSlots.length, (idx) {
+                      final isSel = _selectedTimeSlotIndex == idx;
+                      return ChoiceChip(
+                        label: Text(_timeSlots[idx]),
+                        selected: isSel,
+                        selectedColor: AppColors.primary,
+                        labelStyle: TextStyle(
+                          color: isSel ? Colors.white : AppColors.textPrimary,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                        ),
+                        backgroundColor: AppColors.surfaceLight,
+                        onSelected: (_) => setState(() => _selectedTimeSlotIndex = idx),
+                      );
+                    }),
+                  ),
+                ],
+              ),
+            ),
+          ] else ...[
+            const Text('Delivery Speed', style: AppTypography.titleMedium),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: _buildSpeedCard(
+                    title: 'Standard',
+                    subtitle: '20-30 mins',
+                    price: 'Included',
+                    isSelected: !_isPriorityDelivery,
+                    onTap: () => setState(() => _isPriorityDelivery = false),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _buildSpeedCard(
+                    title: 'Priority ⚡',
+                    subtitle: '15-20 mins',
+                    price: '+\$1.99',
+                    isSelected: _isPriorityDelivery,
+                    onTap: () => setState(() => _isPriorityDelivery = true),
+                  ),
+                ),
+              ],
+            ),
+          ],
 
           const SizedBox(height: 20),
 
@@ -343,6 +472,59 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: isSelected ? AppColors.primary : AppColors.textPrimary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTimingOptionCard({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      borderRadius: AppDimensions.roundedLarge,
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.primaryLight : AppColors.surfaceLight,
+          borderRadius: AppDimensions.roundedLarge,
+          border: Border.all(
+            color: isSelected ? AppColors.primary : AppColors.borderLight,
+            width: isSelected ? 2 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              color: isSelected ? AppColors.primary : AppColors.textSecondary,
+              size: 20,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                  ),
+                ],
               ),
             ),
           ],

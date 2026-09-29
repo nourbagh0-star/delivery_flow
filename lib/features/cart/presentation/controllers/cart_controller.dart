@@ -74,9 +74,19 @@ class CartController extends ChangeNotifier {
 
   bool applyPromo(String code) {
     final cleanCode = code.trim().toUpperCase();
-    if (cleanCode == 'SAVE5') {
+    if (cleanCode == 'SAVE5' || cleanCode == 'GOLD5') {
       _appliedPromo = cleanCode;
       _promoDiscount = 5.00;
+      notifyListeners();
+      return true;
+    } else if (cleanCode == 'GOLD10') {
+      _appliedPromo = cleanCode;
+      _promoDiscount = 10.00;
+      notifyListeners();
+      return true;
+    } else if (cleanCode == 'GOLD20') {
+      _appliedPromo = cleanCode;
+      _promoDiscount = 20.00;
       notifyListeners();
       return true;
     } else if (cleanCode == 'DELIVERYFREE') {
@@ -84,9 +94,21 @@ class CartController extends ChangeNotifier {
       _promoDiscount = _deliveryFee;
       notifyListeners();
       return true;
+    } else if (cleanCode == 'TASTY20') {
+      _appliedPromo = cleanCode;
+      _promoDiscount = 6.00;
+      notifyListeners();
+      return true;
+    } else if (cleanCode == 'CHEESE15') {
+      _appliedPromo = cleanCode;
+      _promoDiscount = 4.50;
+      notifyListeners();
+      return true;
     }
     return false;
   }
+
+  bool applyPromoCode(String code) => applyPromo(code);
 
   void removePromo() {
     _appliedPromo = null;
