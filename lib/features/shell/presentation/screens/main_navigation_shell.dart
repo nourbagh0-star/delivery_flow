@@ -4,6 +4,7 @@ import '../../../tracking/presentation/screens/order_tracking_screen.dart';
 import '../../../explore/presentation/screens/explore_screen.dart';
 import '../../../history/presentation/screens/order_history_screen.dart';
 import '../../../profile/presentation/screens/profile_screen.dart';
+import '../widgets/live_activity_banner.dart';
 
 class MainNavigationShell extends StatefulWidget {
   const MainNavigationShell({super.key});
@@ -14,6 +15,7 @@ class MainNavigationShell extends StatefulWidget {
 
 class _MainNavigationShellState extends State<MainNavigationShell> {
   int _currentIndex = 0;
+  bool _showLiveBanner = true;
 
   final List<Widget> _screens = const [
     OrderTrackingScreen(),
@@ -25,9 +27,35 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _screens,
+      body: Stack(
+        children: [
+          IndexedStack(
+            index: _currentIndex,
+            children: _screens,
+          ),
+
+          // Floating Persistent Live Delivery Banner on non-tracking tabs
+          if (_currentIndex != 0 && _showLiveBanner)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 8,
+              child: LiveActivityBanner(
+                restaurantName: 'Artisan Burger Co.',
+                eta: '14m ETA',
+                onTap: () {
+                  setState(() {
+                    _currentIndex = 0; // Return to live tracking map tab
+                  });
+                },
+                onDismiss: () {
+                  setState(() {
+                    _showLiveBanner = false;
+                  });
+                },
+              ),
+            ),
+        ],
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(

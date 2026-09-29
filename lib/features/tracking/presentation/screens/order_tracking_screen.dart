@@ -13,6 +13,7 @@ import '../widgets/order_timeline_stepper.dart';
 import '../widgets/order_items_summary.dart';
 import 'courier_chat_screen.dart';
 import '../widgets/order_review_sheet.dart';
+import '../widgets/order_help_sheet.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
   const OrderTrackingScreen({super.key});
@@ -311,8 +312,27 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       variant: ButtonVariant.outline,
                       icon: const Icon(Icons.help_outline_rounded, size: 18),
                       onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Connecting to 24/7 Priority Support...')),
+                        OrderHelpSheet.show(
+                          context,
+                          order: _order,
+                          onOrderCancelled: () {
+                            setState(() {
+                              _order = DeliveryOrder(
+                                id: _order.id,
+                                restaurantName: _order.restaurantName,
+                                restaurantAddress: _order.restaurantAddress,
+                                destinationAddress: _order.destinationAddress,
+                                deliveryNotes: _order.deliveryNotes,
+                                orderTime: _order.orderTime,
+                                estimatedMinutes: 0,
+                                currentStatus: OrderStepStatus.placed,
+                                courier: _order.courier,
+                                items: _order.items,
+                                deliveryFee: _order.deliveryFee,
+                                serviceFee: _order.serviceFee,
+                              );
+                            });
+                          },
                         );
                       },
                     ),
