@@ -8,6 +8,8 @@ import '../controllers/cart_controller.dart';
 import '../widgets/tip_selector.dart';
 import '../widgets/promo_code_input.dart';
 import 'package:delivery_flow/features/checkout/presentation/screens/checkout_screen.dart';
+import 'package:delivery_flow/features/group_order/presentation/controllers/group_order_controller.dart';
+import 'package:delivery_flow/features/group_order/presentation/screens/group_order_screen.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -18,16 +20,19 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   final CartController _cart = CartController();
+  final GroupOrderController _group = GroupOrderController.instance;
 
   @override
   void initState() {
     super.initState();
     _cart.addListener(_onCartChanged);
+    _group.addListener(_onCartChanged);
   }
 
   @override
   void dispose() {
     _cart.removeListener(_onCartChanged);
+    _group.removeListener(_onCartChanged);
     super.dispose();
   }
 
@@ -84,6 +89,74 @@ class _CartScreenState extends State<CartScreen> {
                               style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
                             ),
                           ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+
+                // Group Order Banner
+                AppCard(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: _group.isGroupOrderActive
+                              ? const Color(0xFFE8F5E9)
+                              : AppColors.primaryLight,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.groups_rounded,
+                          color: _group.isGroupOrderActive
+                              ? AppColors.statusSuccess
+                              : AppColors.primary,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _group.isGroupOrderActive
+                                  ? 'Group Order: ${_group.session!.groupCode}'
+                                  : 'Ordering with friends?',
+                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                            ),
+                            Text(
+                              _group.isGroupOrderActive
+                                  ? '${_group.session!.members.length} members • ${_group.session!.totalItemsCount} items'
+                                  : 'Start a group cart to split the bill',
+                              style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                            ),
+                          ],
+                        ),
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          minimumSize: Size.zero,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          elevation: 0,
+                        ),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const GroupOrderScreen(restaurantName: 'Artisan Burger Co.'),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          _group.isGroupOrderActive ? 'Manage' : 'Start Group',
+                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 11),
                         ),
                       ),
                     ],

@@ -6,6 +6,8 @@ import '../../../../core/widgets/app_card.dart';
 import 'package:delivery_flow/features/cart/presentation/controllers/cart_controller.dart';
 import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
 import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
+import 'package:delivery_flow/features/group_order/presentation/controllers/group_order_controller.dart';
+import 'package:delivery_flow/features/group_order/data/models/group_order_session.dart';
 import '../widgets/slide_to_pay_button.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -17,6 +19,7 @@ class CheckoutScreen extends StatefulWidget {
 
 class _CheckoutScreenState extends State<CheckoutScreen> {
   final CartController _cart = CartController();
+  final GroupOrderController _group = GroupOrderController.instance;
   int _selectedAddressIndex = 0;
   int _selectedPaymentIndex = 0;
   bool _isPriorityDelivery = false;
@@ -67,8 +70,26 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     },
   ];
 
-  double get _finalTotal =>
-      _cart.grandTotal + (!_isScheduled && _isPriorityDelivery ? 1.99 : 0.0);
+  double get _finalTotal {
+    double base;
+    if (_group.isGroupOrderActive) {
+      final session = _group.session!;
+      switch (session.paymentPolicy) {
+        case PaymentPolicy.hostPaysAll:
+          base = session.groupSubtotal + _cart.deliveryFee + _cart.serviceFee;
+          break;
+        case PaymentPolicy.splitEvenly:
+          base = session.splitPerPerson + (_cart.deliveryFee / (session.members.isEmpty ? 1 : session.members.length));
+          break;
+        case PaymentPolicy.payForSelf:
+          base = (session.members.isNotEmpty ? session.members.first.memberTotal : 0.0) + _cart.serviceFee;
+          break;
+      }
+    } else {
+      base = _cart.grandTotal;
+    }
+    return base + (!_isScheduled && _isPriorityDelivery ? 1.99 : 0.0);
+  }
 
   Future<void> _processOrder() async {
     // Simulate real order processing delay
@@ -76,16 +97,30 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     if (!mounted) return;
 
+    final isGroup = _group.isGroupOrderActive;
+    final groupSession = _group.session;
+
     final scheduledSummary = _isScheduled
         ? '${_days[_selectedDayIndex]} between ${_timeSlots[_selectedTimeSlotIndex]}'
         : null;
 
+    String notifTitle;
+    String notifMessage;
+    if (isGroup) {
+      notifTitle = 'Group Order Placed! 👥';
+      notifMessage = 'Group order ${groupSession?.groupCode} with ${groupSession?.members.length} members confirmed at Artisan Burger Co.';
+    } else if (_isScheduled) {
+      notifTitle = 'Order Scheduled! 🗓️';
+      notifMessage = 'Your order with Artisan Burger Co. is set for $scheduledSummary.';
+    } else {
+      notifTitle = 'Order Confirmed! 🍔';
+      notifMessage = 'Artisan Burger Co. has begun preparing your food.';
+    }
+
     // Trigger in-app push notification
     NotificationController.instance.pushNotification(
-      title: _isScheduled ? 'Order Scheduled! 🗓️' : 'Order Confirmed! 🍔',
-      message: _isScheduled
-          ? 'Your order with Artisan Burger Co. is set for $scheduledSummary.'
-          : 'Artisan Burger Co. has begun preparing your food.',
+      title: notifTitle,
+      message: notifMessage,
       category: NotificationCategory.order,
       showHeadsUp: true,
     );
@@ -109,25 +144,35 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: _isScheduled ? const Color(0xFFE3F2FD) : const Color(0xFFE8F5E9),
+                color: isGroup
+                    ? const Color(0xFFF3E5F5)
+                    : (_isScheduled ? const Color(0xFFE3F2FD) : const Color(0xFFE8F5E9)),
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                _isScheduled ? Icons.calendar_today_rounded : Icons.check_circle_rounded,
-                color: _isScheduled ? const Color(0xFF1976D2) : AppColors.statusSuccess,
+                isGroup
+                    ? Icons.groups_rounded
+                    : (_isScheduled ? Icons.calendar_today_rounded : Icons.check_circle_rounded),
+                color: isGroup
+                    ? const Color(0xFF8E24AA)
+                    : (_isScheduled ? const Color(0xFF1976D2) : AppColors.statusSuccess),
                 size: 40,
               ),
             ),
             const SizedBox(height: 16),
             Text(
-              _isScheduled ? 'Order Scheduled!' : 'Order Confirmed!',
+              isGroup
+                  ? 'Group Order Placed!'
+                  : (_isScheduled ? 'Order Scheduled!' : 'Order Confirmed!'),
               style: AppTypography.displayMedium,
             ),
             const SizedBox(height: 8),
             Text(
-              _isScheduled
-                  ? 'Artisan Burger Co. will prepare your order for delivery on $scheduledSummary.'
-                  : 'Artisan Burger Co. has received your order and started cooking.',
+              isGroup
+                  ? 'Group ${groupSession?.groupCode} with ${groupSession?.members.length} friends (${groupSession?.totalItemsCount} items) has been received.'
+                  : (_isScheduled
+                      ? 'Artisan Burger Co. will prepare your order for delivery on $scheduledSummary.'
+                      : 'Artisan Burger Co. has received your order and started cooking.'),
               textAlign: TextAlign.center,
               style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
             ),
@@ -140,6 +185,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ),
               onPressed: () {
                 _cart.clearCart();
+                _group.cancelGroupOrder();
                 Navigator.of(ctx).pop(); // dismiss modal
                 Navigator.of(context).popUntil((route) => route.isFirst); // back to root tracking screen
               },
@@ -164,6 +210,73 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.space20),
         children: [
+          // Group Order Summary (if active)
+          if (_group.isGroupOrderActive) ...[
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF3E5F5),
+                borderRadius: AppDimensions.roundedLarge,
+                border: Border.all(color: const Color(0xFFCE93D8)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(Icons.groups_rounded, color: Color(0xFF7B1FA2), size: 20),
+                          const SizedBox(width: 8),
+                          Text(
+                            'Group Order: ${_group.session!.groupCode}',
+                            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: Color(0xFF4A148C)),
+                          ),
+                        ],
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          _group.session!.paymentPolicy.label,
+                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF7B1FA2)),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '${_group.session!.members.length} members • ${_group.session!.totalItemsCount} items • Subtotal: \$${_group.session!.groupSubtotal.toStringAsFixed(2)}',
+                    style: const TextStyle(fontSize: 12, color: Color(0xFF6A1B9A)),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: _group.session!.members.map((m) {
+                      return Chip(
+                        avatar: CircleAvatar(
+                          backgroundColor: m.avatarColor,
+                          child: Text(m.name[0], style: const TextStyle(fontSize: 10, color: Colors.white, fontWeight: FontWeight.w700)),
+                        ),
+                        label: Text('${m.name} (\$${m.memberTotal.toStringAsFixed(2)})'),
+                        labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                        backgroundColor: Colors.white,
+                        padding: EdgeInsets.zero,
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      );
+                    }).toList(),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+
           // Delivery Address Section
           const Text('Delivery Address', style: AppTypography.titleMedium),
           const SizedBox(height: 10),

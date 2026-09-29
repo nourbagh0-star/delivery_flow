@@ -6,6 +6,7 @@ import 'package:delivery_flow/core/widgets/app_card.dart';
 import 'package:delivery_flow/features/cart/presentation/controllers/cart_controller.dart';
 import 'package:delivery_flow/features/cart/presentation/screens/cart_screen.dart';
 import 'package:delivery_flow/features/explore/presentation/widgets/item_customization_sheet.dart';
+import 'package:delivery_flow/features/group_order/presentation/screens/group_order_screen.dart';
 
 class RestaurantDetailScreen extends StatefulWidget {
   final String restaurantName;
@@ -114,6 +115,22 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                   CircleAvatar(
                     backgroundColor: AppColors.surfaceLight.withValues(alpha: 0.9),
                     child: IconButton(
+                      tooltip: 'Group Order',
+                      icon: const Icon(Icons.groups_rounded, size: 20, color: AppColors.primary),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => GroupOrderScreen(restaurantName: widget.restaurantName),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  CircleAvatar(
+                    backgroundColor: AppColors.surfaceLight.withValues(alpha: 0.9),
+                    child: IconButton(
                       icon: const Icon(Icons.share_outlined, size: 20, color: AppColors.textPrimary),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
@@ -203,6 +220,41 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                           const SizedBox(width: 8),
                           _buildBadge(Icons.delivery_dining_rounded, widget.deliveryFee, AppColors.statusSuccess, AppColors.statusSuccess),
                         ],
+                      ),
+                      const SizedBox(height: 14),
+
+                      // Group Order Banner Pill
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => GroupOrderScreen(restaurantName: widget.restaurantName),
+                            ),
+                          );
+                        },
+                        borderRadius: AppDimensions.roundedMedium,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryLight,
+                            borderRadius: AppDimensions.roundedMedium,
+                            border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+                          ),
+                          child: const Row(
+                            children: [
+                              Icon(Icons.groups_rounded, size: 18, color: AppColors.primary),
+                              SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  'Start a Group Order to invite friends & split the bill',
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primaryDark),
+                                ),
+                              ),
+                              Icon(Icons.arrow_forward_ios_rounded, size: 12, color: AppColors.primary),
+                            ],
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 16),
                       const Divider(height: 1),
