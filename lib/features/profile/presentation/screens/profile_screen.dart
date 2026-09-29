@@ -6,6 +6,8 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/theme/theme_controller.dart';
 import 'rewards_screen.dart';
+import 'edit_profile_screen.dart';
+import 'help_center_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -16,6 +18,31 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final ThemeController _themeController = ThemeController();
+
+  String _userName = 'Nour Developer';
+  String _userEmail = 'nour@example.com';
+  String _userPhone = '+1 (555) 019-2834';
+
+  Future<void> _openEditProfile() async {
+    final result = await Navigator.push<Map<String, dynamic>>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => EditProfileScreen(
+          currentName: _userName,
+          currentEmail: _userEmail,
+          currentPhone: _userPhone,
+        ),
+      ),
+    );
+
+    if (result != null && mounted) {
+      setState(() {
+        _userName = result['name'] as String;
+        _userEmail = result['email'] as String;
+        _userPhone = result['phone'] as String;
+      });
+    }
+  }
 
   final List<Map<String, String>> _savedAddresses = [
     {
@@ -238,21 +265,39 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           // User Header Card
           AppCard(
+            onTap: _openEditProfile,
             child: Row(
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   radius: 30,
                   backgroundColor: AppColors.primary,
-                  child: Text('N', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+                  child: Text(
+                    _userName.isNotEmpty ? _userName.substring(0, 1) : 'U',
+                    style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Nour Developer', style: AppTypography.titleMedium),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(_userName, style: AppTypography.titleMedium),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: AppColors.backgroundLight,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.edit_outlined, size: 14, color: AppColors.textSecondary),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 2),
-                      const Text('nour@example.com', style: AppTypography.bodySmall),
+                      Text(_userEmail, style: AppTypography.bodySmall),
                       const SizedBox(height: 6),
                       InkWell(
                         onTap: () {
@@ -374,8 +419,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             'Help Center',
             'FAQ & 24/7 Live Support',
             onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Connecting to 24/7 priority customer care...')),
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const HelpCenterScreen()),
               );
             },
           ),
