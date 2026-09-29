@@ -6,6 +6,7 @@ import '../../../../core/widgets/app_card.dart';
 import 'package:delivery_flow/features/cart/presentation/controllers/cart_controller.dart';
 import 'package:delivery_flow/features/cart/presentation/screens/cart_screen.dart';
 import '../widgets/item_customization_sheet.dart';
+import 'restaurant_detail_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -304,6 +305,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
     required String deliveryFee,
   }) {
     return AppCard(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => RestaurantDetailScreen(
+              restaurantName: name,
+              category: category,
+              rating: rating,
+              eta: eta,
+              deliveryFee: deliveryFee,
+            ),
+          ),
+        );
+      },
       child: Row(
         children: [
           Container(

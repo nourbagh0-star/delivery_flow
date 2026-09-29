@@ -11,6 +11,8 @@ import '../widgets/delivery_map_mock.dart';
 import '../widgets/driver_card.dart';
 import '../widgets/order_timeline_stepper.dart';
 import '../widgets/order_items_summary.dart';
+import 'courier_chat_screen.dart';
+import '../widgets/order_review_sheet.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
   const OrderTrackingScreen({super.key});
@@ -90,96 +92,15 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     );
   }
 
-  void _showDriverChatBottomSheet() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surfaceLight,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(ctx).viewInsets.bottom,
-          left: 20,
-          right: 20,
-          top: 20,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    const CircleAvatar(
-                      backgroundColor: AppColors.primaryLight,
-                      child: Icon(Icons.person, color: AppColors.primary),
-                    ),
-                    const SizedBox(width: 12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Chat with ${_order.courier.name}', style: AppTypography.titleMedium),
-                        const Text('Courier typically replies in 1 min', style: AppTypography.bodySmall),
-                      ],
-                    ),
-                  ],
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close_rounded),
-                  onPressed: () => Navigator.pop(ctx),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                _quickChatChip('I am outside!'),
-                _quickChatChip('Please ring the buzzer'),
-                _quickChatChip('Leave at the door'),
-              ],
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              decoration: InputDecoration(
-                hintText: 'Type a message to your courier...',
-                border: OutlineInputBorder(
-                  borderRadius: AppDimensions.roundedMedium,
-                  borderSide: const BorderSide(color: AppColors.borderLight),
-                ),
-                suffixIcon: IconButton(
-                  icon: const Icon(Icons.send_rounded, color: AppColors.primary),
-                  onPressed: () {
-                    Navigator.pop(ctx);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Message sent to courier!')),
-                    );
-                  },
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
-          ],
+  void _openCourierChat() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CourierChatScreen(
+          courier: _order.courier,
+          eta: '${_order.estimatedMinutes} mins',
         ),
       ),
-    );
-  }
-
-  Widget _quickChatChip(String text) {
-    return ActionChip(
-      label: Text(text, style: const TextStyle(fontSize: 12)),
-      backgroundColor: AppColors.backgroundLight,
-      onPressed: () {
-        Navigator.pop(context);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Sent: "$text"')),
-        );
-      },
     );
   }
 
@@ -263,11 +184,50 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
                     const SizedBox(height: AppDimensions.space16),
 
+                    if (_order.currentStatus == OrderStepStatus.delivered) ...[
+                      AppCard(
+                        backgroundColor: const Color(0xFFFFF7ED),
+                        child: Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: const BoxDecoration(
+                                color: AppColors.primary,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.star_rounded, color: Colors.white, size: 24),
+                            ),
+                            const SizedBox(width: 14),
+                            const Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('How was your order?', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                                  SizedBox(height: 2),
+                                  Text('Rate the food & driver to earn rewards', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                                ],
+                              ),
+                            ),
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primary,
+                                minimumSize: const Size(72, 36),
+                                padding: const EdgeInsets.symmetric(horizontal: 12),
+                              ),
+                              onPressed: () => OrderReviewSheet.show(context, order: _order),
+                              child: const Text('Review', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppDimensions.space16),
+                    ],
+
                     // Courier Info Card
                     DriverCard(
                       courier: _order.courier,
                       onCall: _showDriverCallDialog,
-                      onChat: _showDriverChatBottomSheet,
+                      onChat: _openCourierChat,
                     ),
 
                     const SizedBox(height: AppDimensions.space16),
