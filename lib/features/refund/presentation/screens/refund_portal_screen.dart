@@ -7,8 +7,8 @@ import '../../../../core/widgets/app_button.dart';
 import '../../data/models/order_incident.dart';
 import '../controllers/refund_controller.dart';
 import 'wallet_screen.dart';
-import 'package:delivery_flow/features/receipt/presentation/controllers/receipt_controller.dart';
-import 'package:delivery_flow/features/receipt/data/models/order_receipt.dart';
+import '../../../receipt/presentation/controllers/receipt_controller.dart';
+import '../../../receipt/data/models/order_receipt.dart';
 
 class RefundPortalScreen extends StatefulWidget {
   final String orderId;
