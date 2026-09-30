@@ -16,6 +16,7 @@ import '../widgets/order_review_sheet.dart';
 import '../widgets/order_help_sheet.dart';
 import '../../../bundle/presentation/controllers/bundle_controller.dart';
 import '../../../bundle/presentation/widgets/multi_store_addon_card.dart';
+import '../controllers/route_telemetry_controller.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
   const OrderTrackingScreen({super.key});
@@ -42,6 +43,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   @override
   void dispose() {
     BundleController.instance.stopTicker();
+    RouteTelemetryController.instance.pauseSimulation();
     super.dispose();
   }
 
@@ -64,6 +66,23 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         serviceFee: _order.serviceFee,
         tip: _order.tip,
       );
+
+      // Sync map telemetry progress with order status
+      switch (newStatus) {
+        case OrderStepStatus.placed:
+        case OrderStepStatus.confirmed:
+          RouteTelemetryController.instance.setProgress(0.0);
+          break;
+        case OrderStepStatus.preparing:
+          RouteTelemetryController.instance.setProgress(0.15);
+          break;
+        case OrderStepStatus.onTheWay:
+          RouteTelemetryController.instance.setProgress(0.65);
+          break;
+        case OrderStepStatus.delivered:
+          RouteTelemetryController.instance.setProgress(1.0);
+          break;
+      }
     });
 
     ScaffoldMessenger.of(context).showSnackBar(

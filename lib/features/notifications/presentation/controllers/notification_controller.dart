@@ -135,6 +135,15 @@ class NotificationController extends ChangeNotifier {
     }
   }
 
+  void notifyDriverApproaching({required String courierName, required int minutesAway}) {
+    pushNotification(
+      title: '$courierName is $minutesAway mins away! 🛵',
+      message: 'Your courier is approaching your drop-off location. Please be ready at your door.',
+      category: NotificationCategory.order,
+      showHeadsUp: true,
+    );
+  }
+
   // Pre-configured simulators for interactive demos & live simulation
   void simulateCourierAlert() {
     pushNotification(

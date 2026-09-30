@@ -1,17 +1,24 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/constants/app_dimensions.dart';
-import '../../../../core/widgets/pulse_indicator.dart';
+import '../controllers/route_telemetry_controller.dart';
+import '../../data/models/route_telemetry.dart';
+import 'route_telemetry_hud.dart';
 
-/// A stylized vector-painted map canvas simulating a GPS delivery route.
+/// A stylized vector-painted map canvas simulating a GPS delivery route
+/// with live telemetry, heading rotation, dynamic detour routing, and HUD guidance.
 class DeliveryMapMock extends StatefulWidget {
   final double height;
   final VoidCallback? onRecenter;
+  final bool autoAnimate;
+  final RouteTelemetryController? controller;
 
   const DeliveryMapMock({
     super.key,
     this.height = 360,
     this.onRecenter,
+    this.autoAnimate = true,
+    this.controller,
   });
 
   @override
@@ -19,21 +26,48 @@ class DeliveryMapMock extends StatefulWidget {
 }
 
 class _DeliveryMapMockState extends State<DeliveryMapMock> with SingleTickerProviderStateMixin {
-  late AnimationController _carController;
+  late RouteTelemetryController _telemetryController;
+  AnimationController? _animController;
 
   @override
   void initState() {
     super.initState();
-    _carController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 8),
-    )..repeat(reverse: true);
+    _telemetryController = widget.controller ?? RouteTelemetryController.instance;
+    _telemetryController.addListener(_onTelemetryChange);
+
+    if (widget.autoAnimate) {
+      _animController = AnimationController(
+        vsync: this,
+        duration: const Duration(seconds: 14),
+      )..addListener(() {
+          if (_animController != null) {
+            _telemetryController.setProgress(_animController!.value);
+          }
+        });
+      _animController!.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant DeliveryMapMock oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.controller != oldWidget.controller && widget.controller != null) {
+      _telemetryController.removeListener(_onTelemetryChange);
+      _telemetryController = widget.controller!;
+      _telemetryController.addListener(_onTelemetryChange);
+    }
   }
 
   @override
   void dispose() {
-    _carController.dispose();
+    _animController?.stop();
+    _animController?.dispose();
+    _telemetryController.removeListener(_onTelemetryChange);
     super.dispose();
+  }
+
+  void _onTelemetryChange() {
+    if (mounted) setState(() {});
   }
 
   @override
@@ -43,81 +77,45 @@ class _DeliveryMapMockState extends State<DeliveryMapMock> with SingleTickerProv
       width: double.infinity,
       child: Stack(
         children: [
-          // Background stylized map canvas
+          // 1. Background stylized vector map canvas
           Positioned.fill(
-            child: AnimatedBuilder(
-              animation: _carController,
-              builder: (context, child) {
-                return CustomPaint(
-                  painter: _MapCanvasPainter(
-                    progress: _carController.value,
-                  ),
-                );
-              },
+            child: CustomPaint(
+              painter: _MapCanvasPainter(
+                telemetry: _telemetryController.currentTelemetry,
+                routePointsRatios: _telemetryController.routePoints,
+                driverPositionRatio: _telemetryController.currentDriverPosition,
+                headingDegrees: _telemetryController.currentTelemetry.headingDegrees,
+                hasDetour: _telemetryController.hasDetour,
+              ),
             ),
           ),
 
-          // Top gradient overlay for smooth blend into app bar
+          // 2. Top gradient overlay for contrast with status bar & app bar
           Positioned(
             top: 0,
             left: 0,
             right: 0,
             height: 90,
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.35),
-                    Colors.transparent,
-                  ],
+            child: IgnorePointer(
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.35),
+                      Colors.transparent,
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
 
-          // Recenter / Map Controls
-          Positioned(
-            right: AppDimensions.space16,
-            bottom: AppDimensions.space20,
-            child: FloatingActionButton.small(
-              heroTag: 'recenter_map',
-              backgroundColor: AppColors.surfaceLight,
-              foregroundColor: AppColors.textPrimary,
-              elevation: 4,
-              onPressed: widget.onRecenter,
-              child: const Icon(Icons.my_location_rounded, size: 20),
-            ),
-          ),
-
-          // Live Route Distance Badge
-          Positioned(
-            left: AppDimensions.space16,
-            top: 54,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceLight,
-                borderRadius: AppDimensions.roundedFull,
-                boxShadow: AppDimensions.elevatedShadow,
-                border: Border.all(color: AppColors.borderLight),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  PulseIndicator(size: 8, color: AppColors.primary),
-                  SizedBox(width: 8),
-                  Text(
-                    '1.8 km away • Arriving in ~14 mins',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ],
-              ),
+          // 3. Telemetry HUD Overlay (Speedometer, Compass, Instructions, Controls)
+          Positioned.fill(
+            child: RouteTelemetryHud(
+              onRecenter: widget.onRecenter,
             ),
           ),
         ],
@@ -127,9 +125,19 @@ class _DeliveryMapMockState extends State<DeliveryMapMock> with SingleTickerProv
 }
 
 class _MapCanvasPainter extends CustomPainter {
-  final double progress;
+  final RouteTelemetry telemetry;
+  final List<Offset> routePointsRatios;
+  final Offset driverPositionRatio;
+  final double headingDegrees;
+  final bool hasDetour;
 
-  _MapCanvasPainter({required this.progress});
+  _MapCanvasPainter({
+    required this.telemetry,
+    required this.routePointsRatios,
+    required this.driverPositionRatio,
+    required this.headingDegrees,
+    required this.hasDetour,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -137,17 +145,17 @@ class _MapCanvasPainter extends CustomPainter {
     final bgPaint = Paint()..color = const Color(0xFFF1F4F8);
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), bgPaint);
 
-    // 2. Draw Parks / Green areas
+    // 2. Draw Green Parks & Landscape features
     final parkPaint = Paint()..color = const Color(0xFFE2EFE5);
     final parkPath1 = Path()
       ..addRRect(RRect.fromRectAndRadius(
-        Rect.fromLTWH(20, 40, size.width * 0.28, 120),
-        const Radius.circular(24),
+        Rect.fromLTWH(16, 36, size.width * 0.28, 110),
+        const Radius.circular(20),
       ));
     final parkPath2 = Path()
       ..addRRect(RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.68, 180, size.width * 0.3, 130),
-        const Radius.circular(28),
+        Rect.fromLTWH(size.width * 0.68, 170, size.width * 0.3, 120),
+        const Radius.circular(24),
       ));
     canvas.drawPath(parkPath1, parkPaint);
     canvas.drawPath(parkPath2, parkPaint);
@@ -155,14 +163,14 @@ class _MapCanvasPainter extends CustomPainter {
     // 3. Draw Water Canal
     final waterPaint = Paint()..color = const Color(0xFFD4E7FE);
     final waterPath = Path()
-      ..moveTo(0, size.height * 0.8)
-      ..cubicTo(size.width * 0.3, size.height * 0.72, size.width * 0.6, size.height * 0.88, size.width, size.height * 0.78)
+      ..moveTo(0, size.height * 0.82)
+      ..cubicTo(size.width * 0.3, size.height * 0.74, size.width * 0.6, size.height * 0.90, size.width, size.height * 0.80)
       ..lineTo(size.width, size.height)
       ..lineTo(0, size.height)
       ..close();
     canvas.drawPath(waterPath, waterPaint);
 
-    // 4. Draw Secondary Roads
+    // 4. Draw City Grid & Secondary Streets
     final secondaryRoadPaint = Paint()
       ..color = Colors.white
       ..strokeWidth = 14
@@ -175,136 +183,106 @@ class _MapCanvasPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    // Road 1 (Cross)
     final road1 = Path()
-      ..moveTo(-20, 100)
-      ..lineTo(size.width + 20, 100);
-    // Road 2 (Diagonal)
+      ..moveTo(-20, size.height * 0.28)
+      ..lineTo(size.width + 20, size.height * 0.28);
     final road2 = Path()
-      ..moveTo(size.width * 0.2, 0)
-      ..lineTo(size.width * 0.2, size.height);
-    // Road 3 (Horizontal mid)
+      ..moveTo(size.width * 0.20, -10)
+      ..lineTo(size.width * 0.20, size.height + 10);
     final road3 = Path()
-      ..moveTo(-20, 220)
-      ..lineTo(size.width + 20, 220);
+      ..moveTo(size.width * 0.55, -10)
+      ..lineTo(size.width * 0.55, size.height + 10);
+    final road4 = Path()
+      ..moveTo(-20, size.height * 0.62)
+      ..lineTo(size.width + 20, size.height * 0.62);
 
-    canvas.drawPath(road1, roadBorderPaint);
-    canvas.drawPath(road1, secondaryRoadPaint);
-
-    canvas.drawPath(road2, roadBorderPaint);
-    canvas.drawPath(road2, secondaryRoadPaint);
-
-    canvas.drawPath(road3, roadBorderPaint);
-    canvas.drawPath(road3, secondaryRoadPaint);
-
-    // 5. Draw Active Delivery Route Polyline
-    final startPt = Offset(size.width * 0.2, 100);
-    final midPt1 = Offset(size.width * 0.55, 100);
-    final midPt2 = Offset(size.width * 0.55, 220);
-    final destPt = Offset(size.width * 0.82, 220);
-
-    final routePath = Path()
-      ..moveTo(startPt.dx, startPt.dy)
-      ..lineTo(midPt1.dx, midPt1.dy)
-      ..lineTo(midPt2.dx, midPt2.dy)
-      ..lineTo(destPt.dx, destPt.dy);
-
-    // Route shadow / outer glow
-    final routeGlowPaint = Paint()
-      ..color = AppColors.primary.withValues(alpha: 0.25)
-      ..strokeWidth = 12
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-
-    // Route main line
-    final routePaint = Paint()
-      ..color = AppColors.primary
-      ..strokeWidth = 5.5
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-
-    canvas.drawPath(routePath, routeGlowPaint);
-    canvas.drawPath(routePath, routePaint);
-
-    // 6. Draw Restaurant Pin
-    _drawMarker(
-      canvas,
-      startPt,
-      Icons.storefront_rounded,
-      const Color(0xFF374151),
-      Colors.white,
-    );
-
-    // 7. Draw Destination Pin (User home)
-    _drawMarker(
-      canvas,
-      destPt,
-      Icons.home_rounded,
-      AppColors.primary,
-      Colors.white,
-    );
-
-    // 8. Calculate Driver Car Position along route
-    final carPos = _calculatePositionOnRoute(
-      [startPt, midPt1, midPt2, destPt],
-      0.35 + (progress * 0.45),
-    );
-
-    // Draw Courier Marker
-    _drawCourierPin(canvas, carPos);
-  }
-
-  Offset _calculatePositionOnRoute(List<Offset> points, double t) {
-    if (points.isEmpty) return Offset.zero;
-    if (points.length == 1) return points[0];
-
-    // Compute total distance
-    double totalDist = 0;
-    List<double> dists = [];
-    for (int i = 0; i < points.length - 1; i++) {
-      final d = (points[i + 1] - points[i]).distance;
-      dists.add(d);
-      totalDist += d;
+    for (final road in [road1, road2, road3, road4]) {
+      canvas.drawPath(road, roadBorderPaint);
+      canvas.drawPath(road, secondaryRoadPaint);
     }
 
-    double targetDist = totalDist * t.clamp(0.0, 1.0);
-    double accumulated = 0;
+    // Convert normalized route points to canvas screen coordinates
+    final canvasPoints = routePointsRatios
+        .map((p) => Offset(p.dx * size.width, p.dy * size.height))
+        .toList();
 
-    for (int i = 0; i < dists.length; i++) {
-      if (accumulated + dists[i] >= targetDist) {
-        double segT = (targetDist - accumulated) / dists[i];
-        return Offset.lerp(points[i], points[i + 1], segT)!;
+    if (canvasPoints.length >= 2) {
+      // 5. Draw Delivery Route Polyline
+      final fullPath = Path()..moveTo(canvasPoints.first.dx, canvasPoints.first.dy);
+      for (int i = 1; i < canvasPoints.length; i++) {
+        fullPath.lineTo(canvasPoints[i].dx, canvasPoints[i].dy);
       }
-      accumulated += dists[i];
+
+      // Outer route glow
+      final routeGlowPaint = Paint()
+        ..color = (hasDetour ? const Color(0xFFFF9800) : AppColors.primary).withValues(alpha: 0.25)
+        ..strokeWidth = 12
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+
+      // Active vibrant route stroke
+      final routePaint = Paint()
+        ..color = hasDetour ? const Color(0xFFF57C00) : AppColors.primary
+        ..strokeWidth = 5.5
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+
+      canvas.drawPath(fullPath, routeGlowPaint);
+      canvas.drawPath(fullPath, routePaint);
     }
-    return points.last;
+
+    // 6. Draw Waypoint Markers
+    for (final wp in telemetry.waypoints) {
+      final wpPos = Offset(wp.positionRatio.dx * size.width, wp.positionRatio.dy * size.height);
+      _drawWaypointMarker(canvas, wpPos, wp);
+    }
+
+    // 7. Draw Courier Marker with Heading Rotation & Radar Signal
+    final courierPos = Offset(
+      driverPositionRatio.dx * size.width,
+      driverPositionRatio.dy * size.height,
+    );
+    _drawCourierVehicle(canvas, courierPos, headingDegrees);
   }
 
-  void _drawMarker(Canvas canvas, Offset center, IconData icon, Color bg, Color fg) {
-    // Circle shadow
+  void _drawWaypointMarker(Canvas canvas, Offset center, Waypoint wp) {
+    // Arrival proximity radius pulse for dropoff point
+    if (wp.type == WaypointType.dropoff && telemetry.isNearArrival) {
+      canvas.drawCircle(
+        center,
+        32,
+        Paint()..color = AppColors.statusSuccess.withValues(alpha: 0.20),
+      );
+      canvas.drawCircle(
+        center,
+        24,
+        Paint()..color = AppColors.statusSuccess.withValues(alpha: 0.35),
+      );
+    }
+
+    // Soft drop shadow
     canvas.drawCircle(
       center + const Offset(0, 3),
-      16,
+      15,
       Paint()
-        ..color = Colors.black.withValues(alpha: 0.15)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+        ..color = Colors.black.withValues(alpha: 0.2)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
     );
 
-    // Outer circle
-    canvas.drawCircle(center, 16, Paint()..color = bg);
-    canvas.drawCircle(center, 13, Paint()..color = bg);
+    // Marker background badge
+    canvas.drawCircle(center, 15, Paint()..color = wp.color);
 
-    // Draw Icon text
+    // Icon glyph
     final textPainter = TextPainter(
       text: TextSpan(
-        text: String.fromCharCode(icon.codePoint),
+        text: String.fromCharCode(wp.icon.codePoint),
         style: TextStyle(
           fontSize: 16,
-          fontFamily: icon.fontFamily,
-          package: icon.fontPackage,
-          color: fg,
+          fontFamily: wp.icon.fontFamily,
+          package: wp.icon.fontPackage,
+          color: Colors.white,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -316,51 +294,57 @@ class _MapCanvasPainter extends CustomPainter {
     );
   }
 
-  void _drawCourierPin(Canvas canvas, Offset pos) {
-    // Halo glow
+  void _drawCourierVehicle(Canvas canvas, Offset pos, double headingDeg) {
+    // 1. Radar pulse rings around courier
     canvas.drawCircle(
       pos,
-      22,
-      Paint()..color = AppColors.primary.withValues(alpha: 0.2),
+      26,
+      Paint()..color = AppColors.primary.withValues(alpha: 0.15),
+    );
+    canvas.drawCircle(
+      pos,
+      20,
+      Paint()..color = AppColors.primary.withValues(alpha: 0.25),
     );
 
-    // Solid white badge with primary icon
+    // 2. Drop shadow
     canvas.drawCircle(
       pos + const Offset(0, 3),
-      15,
+      16,
       Paint()
-        ..color = Colors.black.withValues(alpha: 0.2)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+        ..color = Colors.black.withValues(alpha: 0.25)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
     );
 
-    canvas.drawCircle(pos, 15, Paint()..color = Colors.white);
-    canvas.drawCircle(
-      pos,
-      13,
-      Paint()..color = AppColors.primary,
-    );
+    // 3. Circular vehicle badge
+    canvas.drawCircle(pos, 16, Paint()..color = Colors.white);
+    canvas.drawCircle(pos, 14, Paint()..color = AppColors.primary);
 
-    final textPainter = TextPainter(
-      text: TextSpan(
-        text: String.fromCharCode(Icons.delivery_dining_rounded.codePoint),
-        style: TextStyle(
-          fontSize: 17,
-          fontFamily: Icons.delivery_dining_rounded.fontFamily,
-          package: Icons.delivery_dining_rounded.fontPackage,
-          color: Colors.white,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
+    // 4. Directional heading indicator arrow (pointing in driving vector)
+    canvas.save();
+    canvas.translate(pos.dx, pos.dy);
+    canvas.rotate(headingDeg * (math.pi / 180));
 
-    textPainter.paint(
-      canvas,
-      pos - Offset(textPainter.width / 2, textPainter.height / 2),
-    );
+    final arrowPaint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.fill;
+
+    final arrowPath = Path()
+      ..moveTo(0, -9) // Arrow tip
+      ..lineTo(6, 6)
+      ..lineTo(0, 3)
+      ..lineTo(-6, 6)
+      ..close();
+
+    canvas.drawPath(arrowPath, arrowPaint);
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _MapCanvasPainter oldDelegate) {
-    return oldDelegate.progress != progress;
+    return oldDelegate.telemetry.progress != telemetry.progress ||
+        oldDelegate.telemetry.headingDegrees != telemetry.headingDegrees ||
+        oldDelegate.hasDetour != hasDetour ||
+        oldDelegate.driverPositionRatio != driverPositionRatio;
   }
 }

@@ -1,12 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:delivery_flow/main.dart';
-import 'package:delivery_flow/features/bundle/presentation/controllers/bundle_controller.dart';
 
 void main() {
-  tearDown(() {
-    BundleController.instance.reset();
-  });
-
   testWidgets('DeliveryFlowApp initial render smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
     await tester.pumpWidget(const DeliveryFlowApp());
