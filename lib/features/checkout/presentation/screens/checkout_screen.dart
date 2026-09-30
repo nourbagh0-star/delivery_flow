@@ -8,6 +8,7 @@ import 'package:delivery_flow/features/notifications/presentation/controllers/no
 import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
 import 'package:delivery_flow/features/group_order/presentation/controllers/group_order_controller.dart';
 import 'package:delivery_flow/features/group_order/data/models/group_order_session.dart';
+import 'package:delivery_flow/features/receipt/presentation/screens/order_receipt_screen.dart';
 import '../widgets/slide_to_pay_button.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -177,22 +178,51 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
             ),
             const SizedBox(height: 24),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                minimumSize: const Size.fromHeight(50),
-                shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
-              ),
-              onPressed: () {
-                _cart.clearCart();
-                _group.cancelGroupOrder();
-                Navigator.of(ctx).pop(); // dismiss modal
-                Navigator.of(context).popUntil((route) => route.isFirst); // back to root tracking screen
-              },
-              child: Text(
-                _isScheduled ? 'Done' : 'Track Delivery Live',
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+                      side: const BorderSide(color: AppColors.borderLight),
+                    ),
+                    icon: const Icon(Icons.receipt_long_rounded, size: 16),
+                    label: const Text('Receipt', style: TextStyle(fontWeight: FontWeight.w700)),
+                    onPressed: () {
+                      _cart.clearCart();
+                      _group.cancelGroupOrder();
+                      Navigator.of(ctx).pop();
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const OrderReceiptScreen(orderId: '#DF-8924'),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+                    ),
+                    onPressed: () {
+                      _cart.clearCart();
+                      _group.cancelGroupOrder();
+                      Navigator.of(ctx).pop(); // dismiss modal
+                      Navigator.of(context).popUntil((route) => route.isFirst); // back to root tracking screen
+                    },
+                    child: Text(
+                      _isScheduled ? 'Done' : 'Track Live',
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
           ],

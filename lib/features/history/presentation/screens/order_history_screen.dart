@@ -8,6 +8,7 @@ import 'package:delivery_flow/features/cart/data/models/cart_item.dart';
 import 'package:delivery_flow/features/cart/presentation/controllers/cart_controller.dart';
 import 'package:delivery_flow/features/cart/presentation/screens/cart_screen.dart';
 import 'package:delivery_flow/features/tracking/presentation/screens/order_tracking_screen.dart';
+import 'package:delivery_flow/features/receipt/presentation/screens/order_receipt_screen.dart';
 
 class OrderHistoryScreen extends StatefulWidget {
   const OrderHistoryScreen({super.key});
@@ -179,12 +180,25 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
               Text('Total: $price', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
               Row(
                 children: [
+                  IconButton(
+                    tooltip: 'View Receipt',
+                    icon: const Icon(Icons.receipt_long_outlined, size: 20, color: AppColors.textPrimary),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => OrderReceiptScreen(orderId: id),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(width: 4),
                   if (isActive) ...[
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
-                        minimumSize: const Size(100, 36),
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        minimumSize: const Size(96, 36),
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
                       ),
                       onPressed: onTap,
                       child: const Text('Track Live', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
