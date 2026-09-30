@@ -67,6 +67,13 @@ class CartController extends ChangeNotifier {
     }
   }
 
+  void updateSpecialInstructions(int index, String instructions) {
+    if (index >= 0 && index < _items.length) {
+      _items[index] = _items[index].copyWith(specialInstructions: instructions);
+      notifyListeners();
+    }
+  }
+
   void setTip(double amount) {
     _tip = amount;
     notifyListeners();

@@ -14,6 +14,7 @@ import 'package:delivery_flow/features/address/presentation/controllers/address_
 import 'package:delivery_flow/features/address/presentation/screens/saved_addresses_screen.dart';
 import 'package:delivery_flow/features/schedule/presentation/controllers/schedule_controller.dart';
 import 'package:delivery_flow/features/schedule/presentation/screens/scheduled_deliveries_hub_screen.dart';
+import 'package:delivery_flow/features/dietary/presentation/widgets/allergen_safety_banner.dart';
 import '../widgets/slide_to_pay_button.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -520,6 +521,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ],
             ),
           ),
+
+          const SizedBox(height: 16),
+
+          // Dietary & Allergen Safety Guardrails Banner
+          const AllergenSafetyBanner(),
 
           const SizedBox(height: 20),
 

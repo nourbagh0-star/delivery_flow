@@ -14,6 +14,8 @@ import 'package:delivery_flow/features/refund/presentation/screens/wallet_screen
 import 'package:delivery_flow/features/refund/presentation/controllers/refund_controller.dart';
 import 'package:delivery_flow/features/address/presentation/controllers/address_controller.dart';
 import 'package:delivery_flow/features/address/presentation/screens/saved_addresses_screen.dart';
+import 'package:delivery_flow/features/dietary/presentation/controllers/dietary_controller.dart';
+import 'package:delivery_flow/features/dietary/presentation/widgets/allergen_preference_sheet.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -56,6 +58,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _themeController.addListener(_onThemeChanged);
     RefundController.instance.addListener(_onThemeChanged);
     AddressController.instance.addListener(_onThemeChanged);
+    DietaryController.instance.addListener(_onThemeChanged);
   }
 
   @override
@@ -63,6 +66,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _themeController.removeListener(_onThemeChanged);
     RefundController.instance.removeListener(_onThemeChanged);
     AddressController.instance.removeListener(_onThemeChanged);
+    DietaryController.instance.removeListener(_onThemeChanged);
     super.dispose();
   }
 
@@ -303,6 +307,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
             'Payment Methods',
             'Apple Pay, Visa •••• 4242',
             onTap: _showPaymentMethodsSheet,
+          ),
+          _buildSettingTile(
+            Icons.health_and_safety_outlined,
+            'Dietary & Allergen Guardrails',
+            DietaryController.instance.hasGuardrailsActive
+                ? '${DietaryController.instance.activeAllergens.length} Allergies • ${DietaryController.instance.activeDietaryTags.length} Preferences'
+                : 'Configure safety alerts & chef instructions',
+            onTap: () => AllergenPreferenceSheet.show(context),
           ),
           _buildSettingTile(
             Icons.notifications_none_rounded,

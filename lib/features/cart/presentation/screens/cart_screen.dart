@@ -10,6 +10,7 @@ import '../widgets/promo_code_input.dart';
 import 'package:delivery_flow/features/checkout/presentation/screens/checkout_screen.dart';
 import 'package:delivery_flow/features/group_order/presentation/controllers/group_order_controller.dart';
 import 'package:delivery_flow/features/group_order/presentation/screens/group_order_screen.dart';
+import 'package:delivery_flow/features/dietary/presentation/widgets/allergen_safety_banner.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -162,6 +163,10 @@ class _CartScreenState extends State<CartScreen> {
                     ],
                   ),
                 ),
+                const SizedBox(height: 12),
+
+                // Allergen & Dietary Safety Guardrails Banner
+                const AllergenSafetyBanner(),
                 const SizedBox(height: 16),
 
                 // Cart Items List
