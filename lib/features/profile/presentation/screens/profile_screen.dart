@@ -12,6 +12,8 @@ import 'package:delivery_flow/features/notifications/presentation/screens/notifi
 import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
 import 'package:delivery_flow/features/refund/presentation/screens/wallet_screen.dart';
 import 'package:delivery_flow/features/refund/presentation/controllers/refund_controller.dart';
+import 'package:delivery_flow/features/address/presentation/controllers/address_controller.dart';
+import 'package:delivery_flow/features/address/presentation/screens/saved_addresses_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -48,138 +50,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  final List<Map<String, String>> _savedAddresses = [
-    {
-      'title': 'Home',
-      'address': 'Apt 4B, 102 Sunset Boulevard, Metro City',
-      'note': 'Ring buzzer #402',
-    },
-    {
-      'title': 'Work Office',
-      'address': 'Tech Park, Tower B, 14th Floor, Suite 1402',
-      'note': 'Meet in reception lobby',
-    },
-    {
-      'title': 'Fitness Club',
-      'address': '88 Olympic Way, Downtown',
-      'note': 'Leave with front desk',
-    },
-  ];
-
   @override
   void initState() {
     super.initState();
     _themeController.addListener(_onThemeChanged);
     RefundController.instance.addListener(_onThemeChanged);
+    AddressController.instance.addListener(_onThemeChanged);
   }
 
   @override
   void dispose() {
     _themeController.removeListener(_onThemeChanged);
     RefundController.instance.removeListener(_onThemeChanged);
+    AddressController.instance.removeListener(_onThemeChanged);
     super.dispose();
   }
 
   void _onThemeChanged() {
     if (mounted) setState(() {});
-  }
-
-  void _showAddressesSheet() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => StatefulBuilder(
-        builder: (context, setModalState) {
-          return Container(
-            decoration: const BoxDecoration(
-              color: AppColors.surfaceLight,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-            ),
-            padding: const EdgeInsets.all(AppDimensions.space20),
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(context).size.height * 0.75,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 44,
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: AppColors.borderLight,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text('Saved Addresses', style: AppTypography.titleLarge),
-                    IconButton(
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: () => Navigator.pop(ctx),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: _savedAddresses.length,
-                    itemBuilder: (context, index) {
-                      final addr = _savedAddresses[index];
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 12.0),
-                        child: AppCard(
-                          child: Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  color: AppColors.primaryLight,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: const Icon(Icons.location_on_rounded, color: AppColors.primary, size: 22),
-                              ),
-                              const SizedBox(width: 14),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(addr['title']!, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-                                    const SizedBox(height: 2),
-                                    Text(addr['address']!, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-                                    const SizedBox(height: 2),
-                                    Text('Note: ${addr['note']!}', style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                AppButton(
-                  label: '+ Add New Delivery Address',
-                  variant: ButtonVariant.outline,
-                  onPressed: () {
-                    Navigator.pop(ctx);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Address map picker opened')),
-                    );
-                  },
-                ),
-                const SizedBox(height: 12),
-              ],
-            ),
-          );
-        },
-      ),
-    );
   }
 
   void _showPaymentMethodsSheet() {
@@ -402,8 +290,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           _buildSettingTile(
             Icons.location_on_outlined,
             'Saved Addresses',
-            '${_savedAddresses.length} saved locations',
-            onTap: _showAddressesSheet,
+            '${AddressController.instance.addresses.length} saved locations',
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SavedAddressesScreen()),
+              );
+            },
           ),
           _buildSettingTile(
             Icons.credit_card_rounded,

@@ -9,6 +9,9 @@ import 'package:delivery_flow/features/notifications/data/models/app_notificatio
 import 'package:delivery_flow/features/group_order/presentation/controllers/group_order_controller.dart';
 import 'package:delivery_flow/features/group_order/data/models/group_order_session.dart';
 import 'package:delivery_flow/features/receipt/presentation/screens/order_receipt_screen.dart';
+import 'package:delivery_flow/features/address/data/models/delivery_address.dart';
+import 'package:delivery_flow/features/address/presentation/controllers/address_controller.dart';
+import 'package:delivery_flow/features/address/presentation/screens/saved_addresses_screen.dart';
 import '../widgets/slide_to_pay_button.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -21,7 +24,8 @@ class CheckoutScreen extends StatefulWidget {
 class _CheckoutScreenState extends State<CheckoutScreen> {
   final CartController _cart = CartController();
   final GroupOrderController _group = GroupOrderController.instance;
-  int _selectedAddressIndex = 0;
+  final AddressController _addressController = AddressController.instance;
+
   int _selectedPaymentIndex = 0;
   bool _isPriorityDelivery = false;
   bool _includeUtensils = false;
@@ -40,18 +44,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     '8:30 PM - 9:00 PM',
   ];
 
-  final List<Map<String, String>> _addresses = [
-    {
-      'label': 'Home',
-      'address': 'Apt 4B, 102 Sunset Boulevard, Metro City',
-      'instructions': 'Leave at front door and ring buzzer #402',
-    },
-    {
-      'label': 'Work Office',
-      'address': 'Tech Park, Tower B, 14th Floor, Suite 1402',
-      'instructions': 'Meet in reception lobby',
-    },
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _addressController.addListener(_onAddressChanged);
+  }
+
+  @override
+  void dispose() {
+    _addressController.removeListener(_onAddressChanged);
+    super.dispose();
+  }
+
+  void _onAddressChanged() {
+    if (mounted) setState(() {});
+  }
 
   final List<Map<String, dynamic>> _paymentMethods = [
     {
@@ -308,64 +315,142 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ],
 
           // Delivery Address Section
-          const Text('Delivery Address', style: AppTypography.titleMedium),
-          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text('Delivery Address', style: AppTypography.titleMedium),
+              TextButton.icon(
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                icon: const Icon(Icons.add_location_alt_outlined, size: 16, color: AppColors.primary),
+                label: const Text('Manage', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12, color: AppColors.primary)),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const SavedAddressesScreen(isSelectionMode: true),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
           AppCard(
             child: Column(
-              children: List.generate(_addresses.length, (index) {
-                final addr = _addresses[index];
-                final isSelected = _selectedAddressIndex == index;
-                return InkWell(
-                  onTap: () => setState(() => _selectedAddressIndex = index),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 22,
-                          height: 22,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: isSelected ? AppColors.primary : AppColors.borderLight,
-                              width: isSelected ? 6 : 2,
+              children: [
+                ...(() {
+                  final active = _addressController.activeAddress;
+                  final others = _addressController.addresses.where((a) => a.id != active.id).toList();
+                  final displayed = [active, if (others.isNotEmpty) others.first];
+                  return List.generate(displayed.length, (index) {
+                    final addr = displayed[index];
+                    final isSelected = active.id == addr.id;
+                    return InkWell(
+                      onTap: () => _addressController.setActiveAddress(addr.id),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6.0),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 20,
+                              height: 20,
+                              margin: const EdgeInsets.only(top: 2),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: isSelected ? AppColors.primary : AppColors.borderLight,
+                                  width: isSelected ? 6 : 2,
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(addr['label']!, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-                                  if (isSelected) ...[
-                                    const SizedBox(width: 8),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.primaryLight,
-                                        borderRadius: BorderRadius.circular(4),
+                                  Row(
+                                    children: [
+                                      Text(addr.type.iconEmoji, style: const TextStyle(fontSize: 14)),
+                                      const SizedBox(width: 6),
+                                      Text(addr.label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                                      if (isSelected) ...[
+                                        const SizedBox(width: 8),
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.primaryLight,
+                                            borderRadius: BorderRadius.circular(4),
+                                          ),
+                                          child: const Text('Selected', style: TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.w700)),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    addr.fullAddress,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Row(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.backgroundLight,
+                                          borderRadius: BorderRadius.circular(4),
+                                        ),
+                                        child: Text(
+                                          addr.dropOffPreference.badge,
+                                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
+                                        ),
                                       ),
-                                      child: const Text('Selected', style: TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.w700)),
-                                    ),
-                                  ],
+                                      if (addr.gateCode != null && addr.gateCode!.isNotEmpty) ...[
+                                        const SizedBox(width: 6),
+                                        Text('Gate: ${addr.gateCode}', style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
+                                      ],
+                                    ],
+                                  ),
                                 ],
                               ),
-                              const SizedBox(height: 2),
-                              Text(addr['address']!, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
-                              const SizedBox(height: 4),
-                              Text('Note: ${addr['instructions']!}', style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
+                    );
+                  });
+                })(),
+                if (_addressController.addresses.length > 2) ...[
+                  const Divider(height: 14),
+                  InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const SavedAddressesScreen(isSelectionMode: true),
+                        ),
+                      );
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '+ ${_addressController.addresses.length - 2} more saved locations',
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
+                          ),
+                          const SizedBox(width: 4),
+                          const Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.primary),
+                        ],
+                      ),
                     ),
                   ),
-                );
-              }),
+                ],
+              ],
             ),
           ),
 
