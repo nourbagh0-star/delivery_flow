@@ -6,7 +6,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../data/models/order_receipt.dart';
 import '../controllers/receipt_controller.dart';
 import '../widgets/courier_tip_sheet.dart';
-import 'package:delivery_flow/features/refund/presentation/screens/refund_portal_screen.dart';
+import '../../../refund/presentation/screens/refund_portal_screen.dart';
 
 class OrderReceiptScreen extends StatefulWidget {
   final String orderId;
