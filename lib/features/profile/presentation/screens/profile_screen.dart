@@ -10,6 +10,8 @@ import 'edit_profile_screen.dart';
 import 'help_center_screen.dart';
 import 'package:delivery_flow/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
+import 'package:delivery_flow/features/refund/presentation/screens/wallet_screen.dart';
+import 'package:delivery_flow/features/refund/presentation/controllers/refund_controller.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -68,11 +70,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void initState() {
     super.initState();
     _themeController.addListener(_onThemeChanged);
+    RefundController.instance.addListener(_onThemeChanged);
   }
 
   @override
   void dispose() {
     _themeController.removeListener(_onThemeChanged);
+    RefundController.instance.removeListener(_onThemeChanged);
     super.dispose();
   }
 
@@ -381,6 +385,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const RewardsScreen()),
+              );
+            },
+          ),
+          _buildSettingTile(
+            Icons.account_balance_wallet_outlined,
+            'DeliveryFlow Wallet',
+            '\$${RefundController.instance.walletBalance.toStringAsFixed(2)} available • Instant credits',
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const WalletScreen()),
               );
             },
           ),

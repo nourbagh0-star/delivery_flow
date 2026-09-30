@@ -9,6 +9,7 @@ import 'package:delivery_flow/features/cart/presentation/controllers/cart_contro
 import 'package:delivery_flow/features/cart/presentation/screens/cart_screen.dart';
 import 'package:delivery_flow/features/tracking/presentation/screens/order_tracking_screen.dart';
 import 'package:delivery_flow/features/receipt/presentation/screens/order_receipt_screen.dart';
+import 'package:delivery_flow/features/refund/presentation/screens/refund_portal_screen.dart';
 
 class OrderHistoryScreen extends StatefulWidget {
   const OrderHistoryScreen({super.key});
@@ -188,6 +189,18 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                         context,
                         MaterialPageRoute(
                           builder: (_) => OrderReceiptScreen(orderId: id),
+                        ),
+                      );
+                    },
+                  ),
+                  IconButton(
+                    tooltip: 'Report Issue',
+                    icon: const Icon(Icons.help_outline_rounded, size: 20, color: AppColors.statusError),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => RefundPortalScreen(orderId: id),
                         ),
                       );
                     },

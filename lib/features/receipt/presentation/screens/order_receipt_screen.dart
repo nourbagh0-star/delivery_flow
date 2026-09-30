@@ -6,6 +6,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../data/models/order_receipt.dart';
 import '../controllers/receipt_controller.dart';
 import '../widgets/courier_tip_sheet.dart';
+import 'package:delivery_flow/features/refund/presentation/screens/refund_portal_screen.dart';
 
 class OrderReceiptScreen extends StatefulWidget {
   final String orderId;
@@ -445,6 +446,41 @@ class _OrderReceiptScreenState extends State<OrderReceiptScreen> {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 12),
+            InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => RefundPortalScreen(orderId: widget.orderId),
+                  ),
+                );
+              },
+              borderRadius: AppDimensions.roundedMedium,
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFEF2F2),
+                  borderRadius: AppDimensions.roundedMedium,
+                  border: Border.all(color: const Color(0xFFFECACA)),
+                ),
+                child: const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.report_problem_outlined, size: 16, color: AppColors.statusError),
+                    SizedBox(width: 8),
+                    Text(
+                      'Report Issue or Request Refund',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.statusError,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),

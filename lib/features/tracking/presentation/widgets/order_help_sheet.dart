@@ -5,6 +5,7 @@ import 'package:delivery_flow/core/constants/app_dimensions.dart';
 import 'package:delivery_flow/core/widgets/app_card.dart';
 import 'package:delivery_flow/core/widgets/app_button.dart';
 import 'package:delivery_flow/features/tracking/data/models/delivery_order.dart';
+import 'package:delivery_flow/features/refund/presentation/screens/refund_portal_screen.dart';
 
 class OrderHelpSheet extends StatelessWidget {
   final DeliveryOrder order;
@@ -238,7 +239,24 @@ class OrderHelpSheet extends StatelessWidget {
           ),
           const SizedBox(height: 10),
 
-          // Option 3: Cancel Order
+          // Option 3: Report Incident / Refund Portal
+          _buildActionTile(
+            icon: Icons.receipt_long_rounded,
+            title: 'Report Issue & Instant Refund',
+            subtitle: 'Missing, cold, or damaged food items',
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => RefundPortalScreen(orderId: order.id),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 10),
+
+          // Option 4: Cancel Order
           _buildActionTile(
             icon: Icons.cancel_outlined,
             title: 'Cancel Order',

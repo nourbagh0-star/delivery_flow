@@ -3,6 +3,7 @@ import 'package:delivery_flow/core/theme/app_colors.dart';
 import 'package:delivery_flow/core/theme/app_typography.dart';
 import 'package:delivery_flow/core/constants/app_dimensions.dart';
 import 'package:delivery_flow/core/widgets/app_card.dart';
+import 'package:delivery_flow/features/refund/presentation/screens/refund_portal_screen.dart';
 
 class HelpCenterScreen extends StatefulWidget {
   const HelpCenterScreen({super.key});
@@ -148,7 +149,45 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 18),
+
+          // Self-Service Issue & Refund Portal Quick Card
+          AppCard(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const RefundPortalScreen(orderId: '#DF-8924'),
+                ),
+              );
+            },
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFEF2F2),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(Icons.receipt_long_rounded, color: AppColors.statusError, size: 24),
+                ),
+                const SizedBox(width: 14),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Self-Service Issue & Refund Portal', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                      SizedBox(height: 2),
+                      Text('Report missing or damaged items for instant wallet credit', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.textMuted),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
 
           // Direct Contact Cards
           Row(
