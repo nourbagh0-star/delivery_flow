@@ -7,6 +7,7 @@ import '../../data/models/order_receipt.dart';
 import '../controllers/receipt_controller.dart';
 import '../widgets/courier_tip_sheet.dart';
 import '../../../refund/presentation/screens/refund_portal_screen.dart';
+import '../../../bundle/presentation/controllers/bundle_controller.dart';
 
 class OrderReceiptScreen extends StatefulWidget {
   final String orderId;
@@ -266,6 +267,85 @@ class _OrderReceiptScreenState extends State<OrderReceiptScreen> {
                             ),
                           );
                         }),
+                        if (BundleController.instance.isBundleAdded &&
+                            BundleController.instance.session?.primaryOrderId == widget.orderId) ...[
+                          const SizedBox(height: 14),
+                          const Divider(height: 1),
+                          const SizedBox(height: 10),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    BundleController.instance.session?.secondaryStore?.emoji ?? '🏪',
+                                    style: const TextStyle(fontSize: 14),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    'BUNDLED ADD-ON (${BundleController.instance.session?.secondaryStore?.name.toUpperCase()})',
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.5,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: AppColors.statusSuccess.withValues(alpha: 0.15),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: const Text(
+                                  '\$0.00 Delivery',
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.statusSuccess,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          ...BundleController.instance.session!.selectedItems.entries.map((entry) {
+                            final item = BundleController.instance.session!.itemDetails[entry.key];
+                            if (item == null) return const SizedBox.shrink();
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4.0),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.backgroundLight,
+                                      borderRadius: BorderRadius.circular(4),
+                                      border: Border.all(color: AppColors.borderLight),
+                                    ),
+                                    child: Text(
+                                      '${entry.value}x',
+                                      style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 11),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(
+                                      item.name,
+                                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
+                                    ),
+                                  ),
+                                  Text(
+                                    '\$${(item.price * entry.value).toStringAsFixed(2)}',
+                                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }),
+                        ],
                       ],
                     ),
                   ),
@@ -298,6 +378,20 @@ class _OrderReceiptScreenState extends State<OrderReceiptScreen> {
                         if (receipt.discount > 0) ...[
                           const SizedBox(height: 6),
                           _buildFeeRow('Voucher Discount', '-\$${receipt.discount.toStringAsFixed(2)}', isDiscount: true),
+                        ],
+                        if (BundleController.instance.isBundleAdded &&
+                            BundleController.instance.session?.primaryOrderId == widget.orderId) ...[
+                          const SizedBox(height: 6),
+                          _buildFeeRow(
+                            'Multi-Store Add-On Items',
+                            '+\$${BundleController.instance.session!.subtotal.toStringAsFixed(2)}',
+                          ),
+                          const SizedBox(height: 6),
+                          _buildFeeRow(
+                            'Add-On Delivery Fee',
+                            'FREE (\$0.00)',
+                            highlightColor: AppColors.statusSuccess,
+                          ),
                         ],
                         const SizedBox(height: 14),
                         const Divider(height: 1),

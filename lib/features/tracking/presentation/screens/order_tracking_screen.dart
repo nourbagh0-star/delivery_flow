@@ -14,6 +14,8 @@ import '../widgets/order_items_summary.dart';
 import 'courier_chat_screen.dart';
 import '../widgets/order_review_sheet.dart';
 import '../widgets/order_help_sheet.dart';
+import '../../../bundle/presentation/controllers/bundle_controller.dart';
+import '../../../bundle/presentation/widgets/multi_store_addon_card.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
   const OrderTrackingScreen({super.key});
@@ -29,6 +31,18 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   void initState() {
     super.initState();
     _order = DeliveryOrder.sampleActiveOrder;
+    if (BundleController.instance.session == null) {
+      BundleController.instance.startBundleSession(
+        primaryOrderId: _order.id,
+        primaryStoreName: _order.restaurantName,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    BundleController.instance.stopTicker();
+    super.dispose();
   }
 
   void _cycleNextStatus() {
@@ -251,6 +265,14 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         ],
                       ),
                     ),
+
+                    const SizedBox(height: AppDimensions.space16),
+
+                    // Multi-Store Add-On DoubleDash Card (when not delivered)
+                    if (_order.currentStatus != OrderStepStatus.delivered) ...[
+                      const MultiStoreAddOnCard(),
+                      const SizedBox(height: AppDimensions.space16),
+                    ],
 
                     const SizedBox(height: AppDimensions.space16),
 
