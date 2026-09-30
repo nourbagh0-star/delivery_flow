@@ -12,6 +12,8 @@ import 'package:delivery_flow/features/receipt/presentation/screens/order_receip
 import 'package:delivery_flow/features/address/data/models/delivery_address.dart';
 import 'package:delivery_flow/features/address/presentation/controllers/address_controller.dart';
 import 'package:delivery_flow/features/address/presentation/screens/saved_addresses_screen.dart';
+import 'package:delivery_flow/features/schedule/presentation/controllers/schedule_controller.dart';
+import 'package:delivery_flow/features/schedule/presentation/screens/scheduled_deliveries_hub_screen.dart';
 import '../widgets/slide_to_pay_button.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -34,6 +36,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   bool _isScheduled = false;
   int _selectedDayIndex = 0;
   int _selectedTimeSlotIndex = 1;
+  bool _repeatWeekly = false;
+  final List<String> _recurringDays = ['Mon', 'Wed', 'Fri'];
 
   final List<String> _days = ['Today', 'Tomorrow', 'Thu, Oct 2'];
   final List<String> _timeSlots = [
@@ -96,6 +100,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     } else {
       base = _cart.grandTotal;
     }
+
+    // Apply 15% recurring meal plan subscription discount
+    if (_isScheduled && _repeatWeekly) {
+      base = base * 0.85;
+    }
+
     return base + (!_isScheduled && _isPriorityDelivery ? 1.99 : 0.0);
   }
 
@@ -109,8 +119,26 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final groupSession = _group.session;
 
     final scheduledSummary = _isScheduled
-        ? '${_days[_selectedDayIndex]} between ${_timeSlots[_selectedTimeSlotIndex]}'
+        ? '${_days[_selectedDayIndex]} between ${_timeSlots[_selectedTimeSlotIndex]}${_repeatWeekly ? " (Weekly on ${_recurringDays.join(', ')})" : ""}'
         : null;
+
+    if (_isScheduled) {
+      final scheduledDate = DateTime.now().add(Duration(days: _selectedDayIndex));
+      ScheduleController.instance.scheduleOrder(
+        restaurantName: 'Artisan Burger Co.',
+        restaurantAddress: '742 Evergreen Terrace',
+        destinationAddress: _addressController.activeAddress.fullAddress,
+        scheduledDate: scheduledDate,
+        timeSlot: _timeSlots[_selectedTimeSlotIndex],
+        itemNames: _cart.items.isNotEmpty
+            ? _cart.items.map((i) => '${i.quantity}x ${i.name}').toList()
+            : const ['Classic Truffle Burger', 'Crispy Truffle Fries'],
+        totalPrice: _finalTotal,
+        isRecurring: _repeatWeekly,
+        recurringDays: _repeatWeekly ? _recurringDays : const [],
+        recurringDiscountPercent: 15,
+      );
+    }
 
     String notifTitle;
     String notifMessage;
@@ -118,7 +146,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       notifTitle = 'Group Order Placed! 👥';
       notifMessage = 'Group order ${groupSession?.groupCode} with ${groupSession?.members.length} members confirmed at Artisan Burger Co.';
     } else if (_isScheduled) {
-      notifTitle = 'Order Scheduled! 🗓️';
+      notifTitle = _repeatWeekly ? 'Meal Subscription Active! 🍱' : 'Order Scheduled! 🗓️';
       notifMessage = 'Your order with Artisan Burger Co. is set for $scheduledSummary.';
     } else {
       notifTitle = 'Order Confirmed! 🍔';
@@ -171,7 +199,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             Text(
               isGroup
                   ? 'Group Order Placed!'
-                  : (_isScheduled ? 'Order Scheduled!' : 'Order Confirmed!'),
+                  : (_isScheduled ? (_repeatWeekly ? 'Meal Plan Subscribed!' : 'Order Scheduled!') : 'Order Confirmed!'),
               style: AppTypography.displayMedium,
             ),
             const SizedBox(height: 8),
@@ -231,6 +259,33 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ),
               ],
             ),
+            if (_isScheduled) ...[
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    side: const BorderSide(color: Color(0xFF1976D2)),
+                    shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+                  ),
+                  icon: const Icon(Icons.calendar_month_rounded, size: 18, color: Color(0xFF1976D2)),
+                  label: const Text(
+                    'View in Scheduled Deliveries Hub',
+                    style: TextStyle(color: Color(0xFF1976D2), fontWeight: FontWeight.w700, fontSize: 13),
+                  ),
+                  onPressed: () {
+                    _cart.clearCart();
+                    _group.cancelGroupOrder();
+                    Navigator.of(ctx).pop();
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const ScheduledDeliveriesHubScreen()),
+                    );
+                  },
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
           ],
         ),
@@ -243,6 +298,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Checkout & Delivery'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.calendar_month_rounded),
+            tooltip: 'Scheduled Hub',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ScheduledDeliveriesHubScreen()),
+              );
+            },
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.space20),
@@ -539,6 +606,69 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       );
                     }),
                   ),
+                  const SizedBox(height: 14),
+                  const Divider(height: 1),
+                  const SizedBox(height: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.repeat_rounded, size: 18, color: Color(0xFF7B1FA2)),
+                          SizedBox(width: 8),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Repeat Weekly',
+                                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                              ),
+                              Text(
+                                'Save 15% on recurring subscription',
+                                style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      Switch.adaptive(
+                        value: _repeatWeekly,
+                        activeTrackColor: const Color(0xFF7B1FA2),
+                        onChanged: (val) => setState(() => _repeatWeekly = val),
+                      ),
+                    ],
+                  ),
+                  if (_repeatWeekly) ...[
+                    const SizedBox(height: 10),
+                    const Text('Recurring Delivery Days', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      children: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) {
+                        final isSel = _recurringDays.contains(day);
+                        return FilterChip(
+                          label: Text(day),
+                          selected: isSel,
+                          selectedColor: const Color(0xFFE1BEE7),
+                          checkmarkColor: const Color(0xFF7B1FA2),
+                          labelStyle: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: isSel ? const Color(0xFF4A148C) : AppColors.textPrimary,
+                          ),
+                          onSelected: (selected) {
+                            setState(() {
+                              if (selected) {
+                                _recurringDays.add(day);
+                              } else if (_recurringDays.length > 1) {
+                                _recurringDays.remove(day);
+                              }
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ],
                 ],
               ),
             ),
