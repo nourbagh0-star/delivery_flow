@@ -15,6 +15,8 @@ import 'package:delivery_flow/features/address/presentation/screens/saved_addres
 import 'package:delivery_flow/features/schedule/presentation/controllers/schedule_controller.dart';
 import 'package:delivery_flow/features/schedule/presentation/screens/scheduled_deliveries_hub_screen.dart';
 import 'package:delivery_flow/features/dietary/presentation/widgets/allergen_safety_banner.dart';
+import 'package:delivery_flow/features/safedrop/presentation/widgets/drop_off_preference_selector.dart';
+import 'package:delivery_flow/features/safedrop/presentation/controllers/safedrop_controller.dart';
 import '../widgets/slide_to_pay_button.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -140,6 +142,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         recurringDiscountPercent: 15,
       );
     }
+
+    // Initialize SafeDrop verification profile for active order
+    SafeDropController.instance.initSession(
+      orderId: '#DF-8924',
+      method: SafeDropController.instance.currentSession.method,
+      requiresPin: SafeDropController.instance.currentSession.requiresPin,
+      gateCode: SafeDropController.instance.currentSession.gateCode,
+      customInstructions: SafeDropController.instance.currentSession.customInstructions,
+      doNotRingBell: SafeDropController.instance.currentSession.doNotRingBell,
+    );
 
     String notifTitle;
     String notifMessage;
@@ -705,6 +717,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ],
             ),
           ],
+
+          const SizedBox(height: 20),
+
+          // SafeDrop Delivery Preferences
+          const DropOffPreferenceSelector(),
 
           const SizedBox(height: 20),
 

@@ -17,6 +17,8 @@ import '../widgets/order_help_sheet.dart';
 import '../../../bundle/presentation/controllers/bundle_controller.dart';
 import '../../../bundle/presentation/widgets/multi_store_addon_card.dart';
 import '../controllers/route_telemetry_controller.dart';
+import '../../../safedrop/presentation/controllers/safedrop_controller.dart';
+import '../../../safedrop/presentation/widgets/safedrop_status_card.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
   const OrderTrackingScreen({super.key});
@@ -81,6 +83,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           break;
         case OrderStepStatus.delivered:
           RouteTelemetryController.instance.setProgress(1.0);
+          SafeDropController.instance.simulateCourierDropOff(orderId: _order.id);
           break;
       }
     });
@@ -283,6 +286,14 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           OrderTimelineStepper(currentStatus: _order.currentStatus),
                         ],
                       ),
+                    ),
+
+                    const SizedBox(height: AppDimensions.space16),
+
+                    // SafeDrop Delivery Verification Card
+                    SafeDropStatusCard(
+                      isDelivered: _order.currentStatus == OrderStepStatus.delivered,
+                      orderId: _order.id,
                     ),
 
                     const SizedBox(height: AppDimensions.space16),

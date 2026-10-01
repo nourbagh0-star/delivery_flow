@@ -8,6 +8,8 @@ import '../controllers/receipt_controller.dart';
 import '../widgets/courier_tip_sheet.dart';
 import '../../../refund/presentation/screens/refund_portal_screen.dart';
 import '../../../bundle/presentation/controllers/bundle_controller.dart';
+import '../../../safedrop/presentation/controllers/safedrop_controller.dart';
+import '../../../safedrop/presentation/widgets/safedrop_photo_modal.dart';
 
 class OrderReceiptScreen extends StatefulWidget {
   final String orderId;
@@ -199,6 +201,38 @@ class _OrderReceiptScreenState extends State<OrderReceiptScreen> {
                         _buildMetaRow('Courier', '${receipt.courierName} 🛵'),
                         const SizedBox(height: 8),
                         _buildMetaRow('Delivered To', receipt.deliveryAddress, isMultiLine: true),
+                        const SizedBox(height: 8),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text(
+                              'SafeDrop™ Proof',
+                              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                            ),
+                            InkWell(
+                              onTap: () {
+                                final session = SafeDropController.instance.getSession(widget.orderId) ??
+                                    SafeDropController.instance.currentSession;
+                                SafeDropPhotoModal.show(context, session);
+                              },
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.camera_alt_outlined, size: 14, color: Color(0xFF16A34A)),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    'Verified Photo 📸',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                      color: Color(0xFF16A34A),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                   ),
