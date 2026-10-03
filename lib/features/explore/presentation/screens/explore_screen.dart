@@ -10,6 +10,8 @@ import 'package:delivery_flow/features/notifications/presentation/controllers/no
 import 'package:delivery_flow/features/notifications/presentation/screens/notifications_screen.dart';
 import '../widgets/item_customization_sheet.dart';
 import 'restaurant_detail_screen.dart';
+import 'package:delivery_flow/features/flavor_engine/presentation/widgets/contextual_time_banner.dart';
+import 'package:delivery_flow/features/flavor_engine/presentation/widgets/quick_reorder_strip.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -357,6 +359,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
               ),
               const SizedBox(height: 20),
+
+              if (_searchQuery.isEmpty) ...[
+                // Dynamic Contextual Time-of-Day Recommendation Banner
+                const ContextualTimeBanner(),
+                const SizedBox(height: 16),
+
+                // 1-Tap Quick Reorder Favorites
+                const QuickReorderStrip(),
+                const SizedBox(height: 20),
+              ],
 
               // Top Categories Carousel
               Row(

@@ -11,6 +11,7 @@ import 'package:delivery_flow/features/checkout/presentation/screens/checkout_sc
 import 'package:delivery_flow/features/group_order/presentation/controllers/group_order_controller.dart';
 import 'package:delivery_flow/features/group_order/presentation/screens/group_order_screen.dart';
 import 'package:delivery_flow/features/dietary/presentation/widgets/allergen_safety_banner.dart';
+import 'package:delivery_flow/features/flavor_engine/presentation/widgets/smart_pairing_carousel.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -274,7 +275,12 @@ class _CartScreenState extends State<CartScreen> {
                   );
                 }),
 
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
+
+                // AI Smart Meal Pairing Carousel
+                const SmartPairingCarousel(),
+
+                const SizedBox(height: 16),
 
                 // Tip Selector
                 AppCard(
