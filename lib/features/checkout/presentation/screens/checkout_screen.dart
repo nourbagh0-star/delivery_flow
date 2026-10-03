@@ -8,6 +8,8 @@ import 'package:delivery_flow/features/notifications/presentation/controllers/no
 import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
 import 'package:delivery_flow/features/group_order/presentation/controllers/group_order_controller.dart';
 import 'package:delivery_flow/features/group_order/data/models/group_order_session.dart';
+import 'package:delivery_flow/features/receipt/data/models/order_receipt.dart';
+import 'package:delivery_flow/features/receipt/presentation/controllers/receipt_controller.dart';
 import 'package:delivery_flow/features/receipt/presentation/screens/order_receipt_screen.dart';
 import 'package:delivery_flow/features/address/data/models/delivery_address.dart';
 import 'package:delivery_flow/features/address/presentation/controllers/address_controller.dart';
@@ -55,16 +57,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   @override
   void initState() {
     super.initState();
-    _addressController.addListener(_onAddressChanged);
+    _addressController.addListener(_onStateChanged);
+    _cart.addListener(_onStateChanged);
+    _group.addListener(_onStateChanged);
+    EcoDispatchController.instance.addListener(_onStateChanged);
   }
 
   @override
   void dispose() {
-    _addressController.removeListener(_onAddressChanged);
+    _addressController.removeListener(_onStateChanged);
+    _cart.removeListener(_onStateChanged);
+    _group.removeListener(_onStateChanged);
+    EcoDispatchController.instance.removeListener(_onStateChanged);
     super.dispose();
   }
 
-  void _onAddressChanged() {
+  void _onStateChanged() {
     if (mounted) setState(() {});
   }
 
@@ -90,15 +98,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     double base;
     if (_group.isGroupOrderActive) {
       final session = _group.session!;
+      final memberCount = session.members.isEmpty ? 1 : session.members.length;
       switch (session.paymentPolicy) {
         case PaymentPolicy.hostPaysAll:
           base = session.groupSubtotal + _cart.deliveryFee + _cart.serviceFee;
           break;
         case PaymentPolicy.splitEvenly:
-          base = session.splitPerPerson + (_cart.deliveryFee / (session.members.isEmpty ? 1 : session.members.length));
+          base = session.splitPerPerson + ((_cart.deliveryFee + _cart.serviceFee) / memberCount);
           break;
         case PaymentPolicy.payForSelf:
-          base = (session.members.isNotEmpty ? session.members.first.memberTotal : 0.0) + _cart.serviceFee;
+          base = (session.members.isNotEmpty ? session.members.first.memberTotal : 0.0) +
+              ((_cart.deliveryFee + _cart.serviceFee) / memberCount);
           break;
       }
     } else {
@@ -158,6 +168,50 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     // Record eco impact analytics
     EcoDispatchController.instance.recordCompletedOrder(EcoDispatchController.instance.selectedTier);
+
+    // Register active order receipt for digital VAT invoice
+    final paymentTitle = '${_paymentMethods[_selectedPaymentIndex]['title']} (${_paymentMethods[_selectedPaymentIndex]['subtitle']})';
+    ReceiptController.instance.addReceipt(
+      OrderReceipt(
+        orderId: '#DF-8924',
+        restaurantName: 'Artisan Burger Co.',
+        storeAddress: '108 Downtown Market St, Metro City',
+        vatNumber: 'VAT-94819402',
+        orderDate: DateTime.now(),
+        deliveryAddress: _addressController.activeAddress.fullAddress,
+        courierName: 'Alex Vance',
+        paymentMethod: paymentTitle,
+        items: _cart.items.isNotEmpty
+            ? _cart.items
+                .map((i) => OrderReceiptItem(
+                      name: i.name,
+                      quantity: i.quantity,
+                      unitPrice: i.basePrice,
+                      modifiers: i.selectedModifiers.map((m) => m.name).toList(),
+                    ))
+                .toList()
+            : const [
+                OrderReceiptItem(
+                  name: 'Truffle & Bacon Wagyu Burger',
+                  quantity: 1,
+                  unitPrice: 16.50,
+                  modifiers: ['Extra Smoked Gouda', 'Well Done'],
+                ),
+                OrderReceiptItem(
+                  name: 'Parmesan Herb Truffle Fries',
+                  quantity: 1,
+                  unitPrice: 7.00,
+                ),
+              ],
+        subtotal: isGroup ? (groupSession?.groupSubtotal ?? _cart.subtotal) : _cart.subtotal,
+        deliveryFee: _cart.deliveryFee,
+        serviceFee: _cart.serviceFee,
+        tip: _cart.tip,
+        discount: _cart.promoDiscount +
+            (_repeatWeekly ? _cart.grandTotal * 0.15 : 0.0) +
+            (!_isScheduled && EcoDispatchController.instance.isEcoSaver ? 1.50 : 0.0),
+      ),
+    );
 
     String notifTitle;
     String notifMessage;
@@ -790,21 +844,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             padding: const EdgeInsets.all(AppDimensions.space16),
             child: Column(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text('Subtotal', style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
-                    Text('\$${_cart.subtotal.toStringAsFixed(2)}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text('Delivery Fee', style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
-                    Text('\$${_cart.deliveryFee.toStringAsFixed(2)}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-                  ],
-                ),
+                if (_group.isGroupOrderActive) ...[
+                  ..._buildGroupOrderBreakdownRows(),
+                ] else ...[
+                  ..._buildStandardOrderBreakdownRows(),
+                ],
                 if (!_isScheduled && EcoDispatchController.instance.isEcoSaver) ...[
                   const SizedBox(height: 6),
                   const Row(
@@ -843,7 +887,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Total to Pay', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                    Text(
+                      _group.isGroupOrderActive
+                          ? (_group.session!.paymentPolicy == PaymentPolicy.hostPaysAll
+                              ? 'Total to Pay (Host)'
+                              : _group.session!.paymentPolicy == PaymentPolicy.splitEvenly
+                                  ? 'Total to Pay (Split)'
+                                  : 'Total to Pay (Your Share)')
+                          : 'Total to Pay',
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                    ),
                     Text(
                       '\$${_finalTotal.toStringAsFixed(2)}',
                       style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.primary),
@@ -918,6 +971,87 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  List<Widget> _buildStandardOrderBreakdownRows() {
+    return [
+      _buildBreakdownRow('Subtotal', '\$${_cart.subtotal.toStringAsFixed(2)}'),
+      const SizedBox(height: 6),
+      _buildBreakdownRow('Delivery Fee', '\$${_cart.deliveryFee.toStringAsFixed(2)}'),
+      if (_cart.serviceFee > 0) ...[
+        const SizedBox(height: 6),
+        _buildBreakdownRow('Estimated Taxes & Service Fee', '\$${_cart.serviceFee.toStringAsFixed(2)}'),
+      ],
+      if (_cart.tip > 0) ...[
+        const SizedBox(height: 6),
+        _buildBreakdownRow('Courier Tip', '\$${_cart.tip.toStringAsFixed(2)}'),
+      ],
+      if (_cart.promoDiscount > 0) ...[
+        const SizedBox(height: 6),
+        _buildBreakdownRow(
+          'Voucher Discount (${_cart.appliedPromo ?? 'PROMO'})',
+          '-\$${_cart.promoDiscount.toStringAsFixed(2)}',
+          color: const Color(0xFF16A34A),
+          isBold: true,
+        ),
+      ],
+      if (_isScheduled && _repeatWeekly) ...[
+        const SizedBox(height: 6),
+        _buildBreakdownRow(
+          'Meal Subscription Savings (15%)',
+          '-\$${(_cart.grandTotal * 0.15).toStringAsFixed(2)}',
+          color: const Color(0xFF7B1FA2),
+          isBold: true,
+        ),
+      ],
+    ];
+  }
+
+  List<Widget> _buildGroupOrderBreakdownRows() {
+    final session = _group.session!;
+    final memberCount = session.members.isEmpty ? 1 : session.members.length;
+    switch (session.paymentPolicy) {
+      case PaymentPolicy.hostPaysAll:
+        return [
+          _buildBreakdownRow('Group Subtotal (${session.members.length} members)', '\$${session.groupSubtotal.toStringAsFixed(2)}'),
+          const SizedBox(height: 6),
+          _buildBreakdownRow('Delivery Fee', '\$${_cart.deliveryFee.toStringAsFixed(2)}'),
+          if (_cart.serviceFee > 0) ...[
+            const SizedBox(height: 6),
+            _buildBreakdownRow('Estimated Taxes & Service Fee', '\$${_cart.serviceFee.toStringAsFixed(2)}'),
+          ],
+        ];
+      case PaymentPolicy.splitEvenly:
+        return [
+          _buildBreakdownRow('Your Equal Share (1 of $memberCount)', '\$${session.splitPerPerson.toStringAsFixed(2)}'),
+          const SizedBox(height: 6),
+          _buildBreakdownRow('Split Delivery & Fees', '\$${((_cart.deliveryFee + _cart.serviceFee) / memberCount).toStringAsFixed(2)}'),
+        ];
+      case PaymentPolicy.payForSelf:
+        final myTotal = session.members.isNotEmpty ? session.members.first.memberTotal : 0.0;
+        return [
+          _buildBreakdownRow('Your Items Subtotal', '\$${myTotal.toStringAsFixed(2)}'),
+          const SizedBox(height: 6),
+          _buildBreakdownRow('Split Delivery & Fees', '\$${((_cart.deliveryFee + _cart.serviceFee) / memberCount).toStringAsFixed(2)}'),
+        ];
+    }
+  }
+
+  Widget _buildBreakdownRow(String label, String value, {Color? color, bool isBold = false}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(label, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: isBold ? FontWeight.w700 : FontWeight.w600,
+            color: color ?? AppColors.textPrimary,
+          ),
+        ),
+      ],
     );
   }
 }
