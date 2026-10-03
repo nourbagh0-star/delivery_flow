@@ -91,6 +91,13 @@ void main() {
     });
 
     testWidgets('CheckoutScreen supports Scheduled Delivery timing and window selection', (tester) async {
+      tester.view.physicalSize = const Size(800, 1600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.lightTheme,
