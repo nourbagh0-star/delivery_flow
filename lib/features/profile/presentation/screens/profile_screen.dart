@@ -16,6 +16,8 @@ import 'package:delivery_flow/features/address/presentation/controllers/address_
 import 'package:delivery_flow/features/address/presentation/screens/saved_addresses_screen.dart';
 import 'package:delivery_flow/features/dietary/presentation/controllers/dietary_controller.dart';
 import 'package:delivery_flow/features/dietary/presentation/widgets/allergen_preference_sheet.dart';
+import 'package:delivery_flow/features/eco_dispatch/presentation/controllers/eco_dispatch_controller.dart';
+import 'package:delivery_flow/features/eco_dispatch/presentation/widgets/sustainability_impact_sheet.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -59,6 +61,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     RefundController.instance.addListener(_onThemeChanged);
     AddressController.instance.addListener(_onThemeChanged);
     DietaryController.instance.addListener(_onThemeChanged);
+    EcoDispatchController.instance.addListener(_onThemeChanged);
   }
 
   @override
@@ -67,6 +70,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     RefundController.instance.removeListener(_onThemeChanged);
     AddressController.instance.removeListener(_onThemeChanged);
     DietaryController.instance.removeListener(_onThemeChanged);
+    EcoDispatchController.instance.removeListener(_onThemeChanged);
     super.dispose();
   }
 
@@ -315,6 +319,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ? '${DietaryController.instance.activeAllergens.length} Allergies • ${DietaryController.instance.activeDietaryTags.length} Preferences'
                 : 'Configure safety alerts & chef instructions',
             onTap: () => AllergenPreferenceSheet.show(context),
+          ),
+          _buildSettingTile(
+            Icons.energy_savings_leaf_outlined,
+            'Sustainability & Carbon Impact',
+            '${EcoDispatchController.instance.ecoProfile.kgCo2Saved.toStringAsFixed(1)} kg CO2 saved • ${EcoDispatchController.instance.ecoProfile.badgeRank}',
+            onTap: () => SustainabilityImpactSheet.show(context),
           ),
           _buildSettingTile(
             Icons.notifications_none_rounded,

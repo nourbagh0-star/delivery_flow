@@ -17,6 +17,8 @@ import 'package:delivery_flow/features/schedule/presentation/screens/scheduled_d
 import 'package:delivery_flow/features/dietary/presentation/widgets/allergen_safety_banner.dart';
 import 'package:delivery_flow/features/safedrop/presentation/widgets/drop_off_preference_selector.dart';
 import 'package:delivery_flow/features/safedrop/presentation/controllers/safedrop_controller.dart';
+import 'package:delivery_flow/features/eco_dispatch/presentation/controllers/eco_dispatch_controller.dart';
+import 'package:delivery_flow/features/eco_dispatch/presentation/widgets/delivery_speed_tier_selector.dart';
 import '../widgets/slide_to_pay_button.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -32,7 +34,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final AddressController _addressController = AddressController.instance;
 
   int _selectedPaymentIndex = 0;
-  bool _isPriorityDelivery = false;
   bool _includeUtensils = false;
 
   // Scheduled Delivery State
@@ -109,7 +110,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       base = base * 0.85;
     }
 
-    return base + (!_isScheduled && _isPriorityDelivery ? 1.99 : 0.0);
+    final tierAdj = !_isScheduled ? EcoDispatchController.instance.currentTierAdjustment : 0.0;
+    final total = base + tierAdj;
+    return total > 0 ? total : 0.0;
   }
 
   Future<void> _processOrder() async {
@@ -152,6 +155,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       customInstructions: SafeDropController.instance.currentSession.customInstructions,
       doNotRingBell: SafeDropController.instance.currentSession.doNotRingBell,
     );
+
+    // Record eco impact analytics
+    EcoDispatchController.instance.recordCompletedOrder(EcoDispatchController.instance.selectedTier);
 
     String notifTitle;
     String notifMessage;
@@ -691,30 +697,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ),
             ),
           ] else ...[
-            const Text('Delivery Speed', style: AppTypography.titleMedium),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: _buildSpeedCard(
-                    title: 'Standard',
-                    subtitle: '20-30 mins',
-                    price: 'Included',
-                    isSelected: !_isPriorityDelivery,
-                    onTap: () => setState(() => _isPriorityDelivery = false),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _buildSpeedCard(
-                    title: 'Priority ⚡',
-                    subtitle: '15-20 mins',
-                    price: '+\$1.99',
-                    isSelected: _isPriorityDelivery,
-                    onTap: () => setState(() => _isPriorityDelivery = true),
-                  ),
-                ),
-              ],
+            DeliverySpeedTierSelector(
+              onTierChanged: (_) => setState(() {}),
             ),
           ],
 
@@ -799,6 +783,77 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             ),
           ),
 
+          const SizedBox(height: 16),
+
+          // Order Cost Breakdown Card
+          AppCard(
+            padding: const EdgeInsets.all(AppDimensions.space16),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text('Subtotal', style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                    Text('\$${_cart.subtotal.toStringAsFixed(2)}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text('Delivery Fee', style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                    Text('\$${_cart.deliveryFee.toStringAsFixed(2)}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                  ],
+                ),
+                if (!_isScheduled && EcoDispatchController.instance.isEcoSaver) ...[
+                  const SizedBox(height: 6),
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.eco_rounded, size: 14, color: Color(0xFF16A34A)),
+                          SizedBox(width: 4),
+                          Text('Eco-Saver Green Discount', style: TextStyle(fontSize: 13, color: Color(0xFF16A34A), fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                      Text('-\$1.50', style: TextStyle(fontSize: 13, color: Color(0xFF16A34A), fontWeight: FontWeight.w700)),
+                    ],
+                  ),
+                ],
+                if (!_isScheduled && EcoDispatchController.instance.isRush) ...[
+                  const SizedBox(height: 6),
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.electric_bolt_rounded, size: 14, color: Color(0xFFD97706)),
+                          SizedBox(width: 4),
+                          Text('Direct Rush Priority', style: TextStyle(fontSize: 13, color: Color(0xFFD97706), fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                      Text('+\$2.49', style: TextStyle(fontSize: 13, color: Color(0xFFD97706), fontWeight: FontWeight.w700)),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 10),
+                const Divider(height: 1),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text('Total to Pay', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                    Text(
+                      '\$${_finalTotal.toStringAsFixed(2)}',
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.primary),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+
           const SizedBox(height: 24),
 
           // Slide To Pay Micro-Interaction
@@ -809,54 +864,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
           const SizedBox(height: 32),
         ],
-      ),
-    );
-  }
-
-  Widget _buildSpeedCard({
-    required String title,
-    required String subtitle,
-    required String price,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      borderRadius: AppDimensions.roundedLarge,
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(AppDimensions.space16),
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryLight : AppColors.surfaceLight,
-          borderRadius: AppDimensions.roundedLarge,
-          border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.borderLight,
-            width: isSelected ? 2 : 1,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 14,
-                color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(subtitle, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-            const SizedBox(height: 8),
-            Text(
-              price,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: isSelected ? AppColors.primary : AppColors.textPrimary,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

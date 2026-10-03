@@ -19,6 +19,7 @@ import '../../../bundle/presentation/widgets/multi_store_addon_card.dart';
 import '../controllers/route_telemetry_controller.dart';
 import '../../../safedrop/presentation/controllers/safedrop_controller.dart';
 import '../../../safedrop/presentation/widgets/safedrop_status_card.dart';
+import '../../../eco_dispatch/presentation/widgets/eco_courier_badge.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
   const OrderTrackingScreen({super.key});
@@ -296,13 +297,14 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       orderId: _order.id,
                     ),
 
-                    const SizedBox(height: AppDimensions.space16),
-
                     // Multi-Store Add-On DoubleDash Card (when not delivered)
                     if (_order.currentStatus != OrderStepStatus.delivered) ...[
                       const MultiStoreAddOnCard(),
                       const SizedBox(height: AppDimensions.space16),
                     ],
+
+                    // Eco-Smart Courier Fleet Dispatch Badge
+                    const EcoCourierBadge(),
 
                     const SizedBox(height: AppDimensions.space16),
 

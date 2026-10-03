@@ -10,6 +10,8 @@ import '../../../refund/presentation/screens/refund_portal_screen.dart';
 import '../../../bundle/presentation/controllers/bundle_controller.dart';
 import '../../../safedrop/presentation/controllers/safedrop_controller.dart';
 import '../../../safedrop/presentation/widgets/safedrop_photo_modal.dart';
+import '../../../eco_dispatch/data/models/eco_delivery_tier.dart';
+import '../../../eco_dispatch/presentation/controllers/eco_dispatch_controller.dart';
 
 class OrderReceiptScreen extends StatefulWidget {
   final String orderId;
@@ -233,6 +235,12 @@ class _OrderReceiptScreenState extends State<OrderReceiptScreen> {
                             ),
                           ],
                         ),
+                        const SizedBox(height: 8),
+                        _buildMetaRow('Dispatch Priority', EcoDispatchController.instance.selectedTier.label),
+                        if (EcoDispatchController.instance.isEcoSaver) ...[
+                          const SizedBox(height: 8),
+                          _buildMetaRow('Eco Carbon Impact', '380g CO2 Prevented 🌱'),
+                        ],
                       ],
                     ),
                   ),
@@ -412,6 +420,14 @@ class _OrderReceiptScreenState extends State<OrderReceiptScreen> {
                         if (receipt.discount > 0) ...[
                           const SizedBox(height: 6),
                           _buildFeeRow('Voucher Discount', '-\$${receipt.discount.toStringAsFixed(2)}', isDiscount: true),
+                        ],
+                        if (EcoDispatchController.instance.isEcoSaver) ...[
+                          const SizedBox(height: 6),
+                          _buildFeeRow('Eco-Saver Neighbor Discount 🌱', '-\$1.50', isDiscount: true),
+                        ],
+                        if (EcoDispatchController.instance.isRush) ...[
+                          const SizedBox(height: 6),
+                          _buildFeeRow('Direct Rush Priority ⚡', '+\$2.49', highlightColor: const Color(0xFFD97706)),
                         ],
                         if (BundleController.instance.isBundleAdded &&
                             BundleController.instance.session?.primaryOrderId == widget.orderId) ...[
