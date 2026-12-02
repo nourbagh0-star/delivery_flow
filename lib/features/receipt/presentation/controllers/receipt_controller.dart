@@ -14,6 +14,13 @@ class ReceiptController extends ChangeNotifier {
 
   Map<String, OrderReceipt> get receipts => Map.unmodifiable(_receipts);
 
+  /// Restores the default sample receipts (used by tests).
+  void reset() {
+    _receipts.clear();
+    _initDefaultReceipts();
+    notifyListeners();
+  }
+
   void _initDefaultReceipts() {
     _receipts['#DF-8924'] = OrderReceipt(
       orderId: '#DF-8924',

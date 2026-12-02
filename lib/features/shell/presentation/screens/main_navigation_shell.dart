@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_flow/features/tracking/data/models/delivery_order.dart';
+import 'package:delivery_flow/features/tracking/presentation/controllers/route_telemetry_controller.dart';
 import 'package:delivery_flow/core/theme/app_colors.dart';
 import 'package:delivery_flow/features/tracking/presentation/screens/order_tracking_screen.dart';
 import 'package:delivery_flow/features/explore/presentation/screens/explore_screen.dart';
@@ -43,18 +45,26 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
               left: 0,
               right: 0,
               bottom: 8,
-              child: LiveActivityBanner(
-                restaurantName: 'Artisan Burger Co.',
-                eta: '14m ETA',
-                onTap: () {
-                  setState(() {
-                    _currentIndex = 0; // Return to live tracking map tab
-                  });
-                },
-                onDismiss: () {
-                  setState(() {
-                    _showLiveBanner = false;
-                  });
+              child: ListenableBuilder(
+                listenable: RouteTelemetryController.instance,
+                builder: (context, _) {
+                  final telemetry =
+                      RouteTelemetryController.instance.currentTelemetry;
+                  return LiveActivityBanner(
+                    restaurantName:
+                        DeliveryOrder.sampleActiveOrder.restaurantName,
+                    eta: telemetry.formattedEta,
+                    onTap: () {
+                      setState(() {
+                        _currentIndex = 0; // Return to live tracking map tab
+                      });
+                    },
+                    onDismiss: () {
+                      setState(() {
+                        _showLiveBanner = false;
+                      });
+                    },
+                  );
                 },
               ),
             ),

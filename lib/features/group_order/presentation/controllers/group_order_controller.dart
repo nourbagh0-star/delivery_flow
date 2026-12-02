@@ -76,6 +76,9 @@ class GroupOrderController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Restores the initial state (no active session). Used by tests.
+  void reset() => cancelGroupOrder();
+
   void setPaymentPolicy(PaymentPolicy policy) {
     if (_session == null) return;
     _session!.paymentPolicy = policy;

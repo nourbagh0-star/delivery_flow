@@ -19,4 +19,7 @@ class ThemeController extends ChangeNotifier {
     _themeMode = mode;
     notifyListeners();
   }
+
+  /// Restores the default light theme (used by tests).
+  void reset() => setThemeMode(ThemeMode.light);
 }

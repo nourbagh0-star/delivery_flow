@@ -89,8 +89,20 @@ class NotificationController extends ChangeNotifier {
   }
 
   void clearAll() {
+    _headsUpDismissTimer?.cancel();
+    _headsUpDismissTimer = null;
     _notifications.clear();
     _latestHeadsUp = null;
+    notifyListeners();
+  }
+
+  /// Restores the initial sample notifications (used by tests).
+  void reset() {
+    _headsUpDismissTimer?.cancel();
+    _headsUpDismissTimer = null;
+    _latestHeadsUp = null;
+    _notifications.clear();
+    _initDefaultNotifications();
     notifyListeners();
   }
 

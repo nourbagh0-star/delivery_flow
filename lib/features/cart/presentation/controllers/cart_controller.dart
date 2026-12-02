@@ -24,13 +24,15 @@ class CartController extends ChangeNotifier {
   double get serviceFee => _items.isEmpty ? 0.0 : _serviceFee;
 
   double get subtotal =>
-      _items.fold(0.0, (sum, item) => sum + item.totalPrice);
+      _roundToCents(_items.fold(0.0, (sum, item) => sum + item.totalPrice));
 
   double get grandTotal {
     if (_items.isEmpty) return 0.0;
     final total = subtotal + deliveryFee + serviceFee + _tip - _promoDiscount;
-    return total > 0 ? total : 0.0;
+    return total > 0 ? _roundToCents(total) : 0.0;
   }
+
+  static double _roundToCents(double value) => (value * 100).round() / 100;
 
   void addItem(CartItem item) {
     final existingIndex = _items.indexWhere((i) =>
@@ -125,6 +127,16 @@ class CartController extends ChangeNotifier {
 
   void clearCart() {
     _items.clear();
+    _appliedPromo = null;
+    _promoDiscount = 0.0;
+    notifyListeners();
+  }
+
+  /// Restores the initial sample cart, default tip and no promo (used by tests).
+  void reset() {
+    _items.clear();
+    _loadInitialSampleData();
+    _tip = 3.50;
     _appliedPromo = null;
     _promoDiscount = 0.0;
     notifyListeners();
