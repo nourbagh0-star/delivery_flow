@@ -18,8 +18,6 @@ import 'package:delivery_flow/features/dietary/presentation/controllers/dietary_
 import 'package:delivery_flow/features/dietary/presentation/widgets/allergen_preference_sheet.dart';
 import 'package:delivery_flow/features/eco_dispatch/presentation/controllers/eco_dispatch_controller.dart';
 import 'package:delivery_flow/features/eco_dispatch/presentation/widgets/sustainability_impact_sheet.dart';
-import 'package:delivery_flow/features/flavor_engine/presentation/controllers/flavor_engine_controller.dart';
-import 'package:delivery_flow/features/flavor_engine/presentation/widgets/taste_profile_modal.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -64,7 +62,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     AddressController.instance.addListener(_onThemeChanged);
     DietaryController.instance.addListener(_onThemeChanged);
     EcoDispatchController.instance.addListener(_onThemeChanged);
-    FlavorEngineController.instance.addListener(_onThemeChanged);
   }
 
   @override
@@ -74,7 +71,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     AddressController.instance.removeListener(_onThemeChanged);
     DietaryController.instance.removeListener(_onThemeChanged);
     EcoDispatchController.instance.removeListener(_onThemeChanged);
-    FlavorEngineController.instance.removeListener(_onThemeChanged);
     super.dispose();
   }
 
@@ -329,12 +325,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             'Sustainability & Carbon Impact',
             '${EcoDispatchController.instance.ecoProfile.kgCo2Saved.toStringAsFixed(1)} kg CO2 saved • ${EcoDispatchController.instance.ecoProfile.badgeRank}',
             onTap: () => SustainabilityImpactSheet.show(context),
-          ),
-          _buildSettingTile(
-            Icons.auto_awesome_rounded,
-            'AI Taste Profile & Flavor Persona',
-            '${FlavorEngineController.instance.tasteProfile.personaTitle} • ${FlavorEngineController.instance.tasteProfile.aiMatchAccuracy.toStringAsFixed(1)}% Accuracy',
-            onTap: () => TasteProfileModal.show(context),
           ),
           _buildSettingTile(
             Icons.notifications_none_rounded,
