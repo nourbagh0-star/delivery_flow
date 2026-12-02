@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../data/models/cart_item.dart';
+import 'package:delivery_flow/features/cart/data/models/cart_item.dart';
 
 class CartController extends ChangeNotifier {
   static final CartController _instance = CartController._internal();

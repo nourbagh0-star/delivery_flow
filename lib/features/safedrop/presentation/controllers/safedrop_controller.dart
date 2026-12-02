@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import '../../data/models/safedrop_verification.dart';
+import 'package:delivery_flow/features/safedrop/data/models/safedrop_verification.dart';
 
 class SafeDropController extends ChangeNotifier {
   static final SafeDropController _instance = SafeDropController._internal();

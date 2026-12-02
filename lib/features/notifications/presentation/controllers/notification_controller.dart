@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../../data/models/app_notification.dart';
+import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
 
 class NotificationController extends ChangeNotifier {
   static final NotificationController _instance = NotificationController._internal();

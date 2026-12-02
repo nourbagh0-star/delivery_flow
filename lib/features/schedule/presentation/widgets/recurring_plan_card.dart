@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/constants/app_dimensions.dart';
-import '../../data/models/meal_subscription.dart';
-import '../controllers/schedule_controller.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
+import 'package:delivery_flow/features/schedule/data/models/meal_subscription.dart';
+import 'package:delivery_flow/features/schedule/presentation/controllers/schedule_controller.dart';
 
 class RecurringPlanCard extends StatelessWidget {
   final MealSubscriptionPlan plan;

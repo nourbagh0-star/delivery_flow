@@ -1,0 +1,16 @@
+#!/bin/sh
+# Pre-commit guard: blocks commits that break analysis or tests,
+# and catches accidentally emptied Dart files.
+# Enable once per clone with:  git config core.hooksPath tool/hooks
+
+empty=$(git diff --cached --name-only --diff-filter=AM -- '*.dart' | while read -r f; do
+  [ -f "$f" ] && [ ! -s "$f" ] && echo "$f"
+done)
+if [ -n "$empty" ]; then
+  echo "pre-commit: refusing to commit empty Dart files:"
+  echo "$empty"
+  exit 1
+fi
+
+flutter analyze --fatal-infos || { echo "pre-commit: flutter analyze failed"; exit 1; }
+flutter test || { echo "pre-commit: tests failed"; exit 1; }

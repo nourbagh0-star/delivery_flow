@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/constants/app_dimensions.dart';
-import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/app_button.dart';
-import '../../data/models/order_receipt.dart';
-import '../controllers/receipt_controller.dart';
-import '../widgets/courier_tip_sheet.dart';
-import '../../../refund/presentation/screens/refund_portal_screen.dart';
-import '../../../bundle/presentation/controllers/bundle_controller.dart';
-import '../../../safedrop/presentation/controllers/safedrop_controller.dart';
-import '../../../safedrop/presentation/widgets/safedrop_photo_modal.dart';
-import '../../../eco_dispatch/data/models/eco_delivery_tier.dart';
-import '../../../eco_dispatch/presentation/controllers/eco_dispatch_controller.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
+import 'package:delivery_flow/core/widgets/app_card.dart';
+import 'package:delivery_flow/core/widgets/app_button.dart';
+import 'package:delivery_flow/features/receipt/data/models/order_receipt.dart';
+import 'package:delivery_flow/features/receipt/presentation/controllers/receipt_controller.dart';
+import 'package:delivery_flow/features/receipt/presentation/widgets/courier_tip_sheet.dart';
+import 'package:delivery_flow/features/refund/presentation/screens/refund_portal_screen.dart';
+import 'package:delivery_flow/features/bundle/presentation/controllers/bundle_controller.dart';
+import 'package:delivery_flow/features/safedrop/presentation/controllers/safedrop_controller.dart';
+import 'package:delivery_flow/features/safedrop/presentation/widgets/safedrop_photo_modal.dart';
+import 'package:delivery_flow/features/eco_dispatch/data/models/eco_delivery_tier.dart';
+import 'package:delivery_flow/features/eco_dispatch/presentation/controllers/eco_dispatch_controller.dart';
 
 class OrderReceiptScreen extends StatefulWidget {
   final String orderId;

@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../data/models/eco_delivery_tier.dart';
+import 'package:delivery_flow/features/eco_dispatch/data/models/eco_delivery_tier.dart';
 
 class EcoDispatchController extends ChangeNotifier {
   static final EcoDispatchController _instance = EcoDispatchController._internal();

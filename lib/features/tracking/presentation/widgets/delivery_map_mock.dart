@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../controllers/route_telemetry_controller.dart';
-import '../../data/models/route_telemetry.dart';
-import 'route_telemetry_hud.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/features/tracking/presentation/controllers/route_telemetry_controller.dart';
+import 'package:delivery_flow/features/tracking/data/models/route_telemetry.dart';
+import 'package:delivery_flow/features/tracking/presentation/widgets/route_telemetry_hud.dart';
 
 /// A stylized vector-painted map canvas simulating a GPS delivery route
 /// with live telemetry, heading rotation, dynamic detour routing, and HUD guidance.

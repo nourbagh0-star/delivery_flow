@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'app_colors.dart';
-import 'app_typography.dart';
-import '../constants/app_dimensions.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/theme/app_typography.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {

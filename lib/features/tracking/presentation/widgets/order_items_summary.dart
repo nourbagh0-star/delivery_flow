@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/constants/app_dimensions.dart';
-import '../../../../core/widgets/app_card.dart';
-import '../../data/models/delivery_order.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
+import 'package:delivery_flow/core/widgets/app_card.dart';
+import 'package:delivery_flow/features/tracking/data/models/delivery_order.dart';
 
 class OrderItemsSummary extends StatefulWidget {
   final DeliveryOrder order;

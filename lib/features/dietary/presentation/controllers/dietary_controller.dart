@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import '../../data/models/dietary_profile.dart';
-import '../../../cart/data/models/cart_item.dart';
-import '../../../cart/presentation/controllers/cart_controller.dart';
+import 'package:delivery_flow/features/dietary/data/models/dietary_profile.dart';
+import 'package:delivery_flow/features/cart/data/models/cart_item.dart';
+import 'package:delivery_flow/features/cart/presentation/controllers/cart_controller.dart';
 
 class DietaryController extends ChangeNotifier {
   static final DietaryController _instance = DietaryController._internal();

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/constants/app_dimensions.dart';
-import '../../../../core/widgets/app_card.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/theme/app_typography.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
+import 'package:delivery_flow/core/widgets/app_card.dart';
 import 'package:delivery_flow/features/cart/presentation/controllers/cart_controller.dart';
 import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
 import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
@@ -21,7 +21,7 @@ import 'package:delivery_flow/features/safedrop/presentation/widgets/drop_off_pr
 import 'package:delivery_flow/features/safedrop/presentation/controllers/safedrop_controller.dart';
 import 'package:delivery_flow/features/eco_dispatch/presentation/controllers/eco_dispatch_controller.dart';
 import 'package:delivery_flow/features/eco_dispatch/presentation/widgets/delivery_speed_tier_selector.dart';
-import '../widgets/slide_to_pay_button.dart';
+import 'package:delivery_flow/features/checkout/presentation/widgets/slide_to_pay_button.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});

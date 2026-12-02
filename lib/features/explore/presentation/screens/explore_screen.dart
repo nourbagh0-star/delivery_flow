@@ -8,8 +8,8 @@ import 'package:delivery_flow/features/cart/presentation/controllers/cart_contro
 import 'package:delivery_flow/features/cart/presentation/screens/cart_screen.dart';
 import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
 import 'package:delivery_flow/features/notifications/presentation/screens/notifications_screen.dart';
-import '../widgets/item_customization_sheet.dart';
-import 'restaurant_detail_screen.dart';
+import 'package:delivery_flow/features/explore/presentation/widgets/item_customization_sheet.dart';
+import 'package:delivery_flow/features/explore/presentation/screens/restaurant_detail_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});

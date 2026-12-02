@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/constants/app_dimensions.dart';
-import '../../../../core/widgets/app_card.dart';
-import '../../data/models/safedrop_verification.dart';
-import '../controllers/safedrop_controller.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/theme/app_typography.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
+import 'package:delivery_flow/core/widgets/app_card.dart';
+import 'package:delivery_flow/features/safedrop/data/models/safedrop_verification.dart';
+import 'package:delivery_flow/features/safedrop/presentation/controllers/safedrop_controller.dart';
 
 class DropOffPreferenceSelector extends StatefulWidget {
   const DropOffPreferenceSelector({super.key});

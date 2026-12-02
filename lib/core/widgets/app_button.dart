@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme/app_colors.dart';
-import '../constants/app_dimensions.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
 
 enum ButtonVariant { primary, secondary, outline, text }
 

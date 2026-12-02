@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/constants/app_dimensions.dart';
-import '../../../../core/widgets/pulse_indicator.dart';
-import '../controllers/route_telemetry_controller.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
+import 'package:delivery_flow/core/widgets/pulse_indicator.dart';
+import 'package:delivery_flow/features/tracking/presentation/controllers/route_telemetry_controller.dart';
 
 class RouteTelemetryHud extends StatefulWidget {
   final VoidCallback? onRecenter;

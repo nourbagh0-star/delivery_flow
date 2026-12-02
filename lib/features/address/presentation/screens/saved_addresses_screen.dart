@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/constants/app_dimensions.dart';
-import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/app_button.dart';
-import '../../data/models/delivery_address.dart';
-import '../controllers/address_controller.dart';
-import '../widgets/add_edit_address_sheet.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/theme/app_typography.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
+import 'package:delivery_flow/core/widgets/app_card.dart';
+import 'package:delivery_flow/core/widgets/app_button.dart';
+import 'package:delivery_flow/features/address/data/models/delivery_address.dart';
+import 'package:delivery_flow/features/address/presentation/controllers/address_controller.dart';
+import 'package:delivery_flow/features/address/presentation/widgets/add_edit_address_sheet.dart';
 
 class SavedAddressesScreen extends StatefulWidget {
   final bool isSelectionMode;

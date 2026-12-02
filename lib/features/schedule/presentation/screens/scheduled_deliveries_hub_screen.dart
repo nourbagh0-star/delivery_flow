@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/constants/app_dimensions.dart';
-import '../controllers/schedule_controller.dart';
-import '../widgets/scheduled_order_card.dart';
-import '../widgets/recurring_plan_card.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/theme/app_typography.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
+import 'package:delivery_flow/features/schedule/presentation/controllers/schedule_controller.dart';
+import 'package:delivery_flow/features/schedule/presentation/widgets/scheduled_order_card.dart';
+import 'package:delivery_flow/features/schedule/presentation/widgets/recurring_plan_card.dart';
 
 class ScheduledDeliveriesHubScreen extends StatefulWidget {
   const ScheduledDeliveriesHubScreen({super.key});

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'app_colors.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
 
 /// App typography definitions following modern mobile design standards.
 class AppTypography {

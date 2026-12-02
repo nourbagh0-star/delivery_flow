@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'core/theme/app_theme.dart';
-import 'core/theme/theme_controller.dart';
-import 'features/shell/presentation/screens/main_navigation_shell.dart';
+import 'package:delivery_flow/core/theme/app_theme.dart';
+import 'package:delivery_flow/core/theme/theme_controller.dart';
+import 'package:delivery_flow/features/shell/presentation/screens/main_navigation_shell.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

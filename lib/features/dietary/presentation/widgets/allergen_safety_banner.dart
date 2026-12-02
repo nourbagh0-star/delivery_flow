@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/constants/app_dimensions.dart';
-import '../../../../core/widgets/app_card.dart';
-import '../../../cart/presentation/controllers/cart_controller.dart';
-import '../../data/models/dietary_profile.dart';
-import '../controllers/dietary_controller.dart';
-import 'allergen_preference_sheet.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/core/constants/app_dimensions.dart';
+import 'package:delivery_flow/core/widgets/app_card.dart';
+import 'package:delivery_flow/features/cart/presentation/controllers/cart_controller.dart';
+import 'package:delivery_flow/features/dietary/data/models/dietary_profile.dart';
+import 'package:delivery_flow/features/dietary/presentation/controllers/dietary_controller.dart';
+import 'package:delivery_flow/features/dietary/presentation/widgets/allergen_preference_sheet.dart';
 
 class AllergenSafetyBanner extends StatefulWidget {
   final bool initiallyExpanded;

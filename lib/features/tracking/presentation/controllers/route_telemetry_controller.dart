@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
-import '../../data/models/route_telemetry.dart';
-import '../../../bundle/presentation/controllers/bundle_controller.dart';
-import '../../../notifications/presentation/controllers/notification_controller.dart';
+import 'package:delivery_flow/features/tracking/data/models/route_telemetry.dart';
+import 'package:delivery_flow/features/bundle/presentation/controllers/bundle_controller.dart';
+import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
 
 class RouteTelemetryController extends ChangeNotifier {
   static RouteTelemetryController _instance = RouteTelemetryController._internal();

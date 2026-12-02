@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
 
 enum ScheduledOrderStatus {
   scheduled,

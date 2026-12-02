@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../tracking/presentation/screens/order_tracking_screen.dart';
-import '../../../explore/presentation/screens/explore_screen.dart';
-import '../../../history/presentation/screens/order_history_screen.dart';
-import '../../../profile/presentation/screens/profile_screen.dart';
-import '../widgets/live_activity_banner.dart';
+import 'package:delivery_flow/core/theme/app_colors.dart';
+import 'package:delivery_flow/features/tracking/presentation/screens/order_tracking_screen.dart';
+import 'package:delivery_flow/features/explore/presentation/screens/explore_screen.dart';
+import 'package:delivery_flow/features/history/presentation/screens/order_history_screen.dart';
+import 'package:delivery_flow/features/profile/presentation/screens/profile_screen.dart';
+import 'package:delivery_flow/features/shell/presentation/widgets/live_activity_banner.dart';
 import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
 import 'package:delivery_flow/features/notifications/presentation/widgets/heads_up_notification_banner.dart';
 import 'package:delivery_flow/features/notifications/presentation/screens/notifications_screen.dart';

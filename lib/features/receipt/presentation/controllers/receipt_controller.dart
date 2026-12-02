@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../data/models/order_receipt.dart';
+import 'package:delivery_flow/features/receipt/data/models/order_receipt.dart';
 
 class ReceiptController extends ChangeNotifier {
   static final ReceiptController _instance = ReceiptController._internal();

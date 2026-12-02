@@ -1,4 +1,4 @@
-import 'order_status.dart';
+import 'package:delivery_flow/features/tracking/data/models/order_status.dart';
 
 class Courier {
   final String name;

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../data/models/scheduled_order.dart';
-import '../../data/models/meal_subscription.dart';
-import '../../../notifications/presentation/controllers/notification_controller.dart';
-import '../../../notifications/data/models/app_notification.dart';
+import 'package:delivery_flow/features/schedule/data/models/scheduled_order.dart';
+import 'package:delivery_flow/features/schedule/data/models/meal_subscription.dart';
+import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
+import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
 
 class ScheduleController extends ChangeNotifier {
   static ScheduleController _instance = ScheduleController._internal();

@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../../data/models/bundle_store.dart';
-import '../../../notifications/presentation/controllers/notification_controller.dart';
-import '../../../notifications/data/models/app_notification.dart';
+import 'package:delivery_flow/features/bundle/data/models/bundle_store.dart';
+import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
+import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
 
 class BundleController extends ChangeNotifier {
   static final BundleController _instance = BundleController._internal();

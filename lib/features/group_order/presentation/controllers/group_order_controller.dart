@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import '../../data/models/group_order_session.dart';
+import 'package:delivery_flow/features/group_order/data/models/group_order_session.dart';
 import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
 import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../data/models/delivery_address.dart';
+import 'package:delivery_flow/features/address/data/models/delivery_address.dart';
 
 class AddressController extends ChangeNotifier {
   static final AddressController _instance = AddressController._internal();
