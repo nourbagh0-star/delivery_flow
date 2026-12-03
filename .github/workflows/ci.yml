@@ -12,6 +12,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.44.8 # keep in sync with local `flutter --version`
           cache: true
       - run: flutter pub get
       - run: flutter analyze --fatal-infos
