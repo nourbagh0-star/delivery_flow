@@ -7,10 +7,7 @@ import 'package:delivery_flow/features/tracking/data/models/order_status.dart';
 class OrderTimelineStepper extends StatelessWidget {
   final OrderStepStatus currentStatus;
 
-  const OrderTimelineStepper({
-    super.key,
-    required this.currentStatus,
-  });
+  const OrderTimelineStepper({super.key, required this.currentStatus});
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +34,9 @@ class OrderTimelineStepper extends StatelessWidget {
                     Container(
                       width: 2.5,
                       height: 38,
-                      color: isCompleted ? AppColors.statusSuccess : AppColors.borderLight,
+                      color: isCompleted
+                          ? AppColors.statusSuccess
+                          : AppColors.borderLight,
                     ),
                 ],
               ),
@@ -58,10 +57,16 @@ class OrderTimelineStepper extends StatelessWidget {
                           step.title,
                           style: TextStyle(
                             fontSize: 14,
-                            fontWeight: isCurrent ? FontWeight.w700 : (isCompleted ? FontWeight.w600 : FontWeight.w500),
+                            fontWeight: isCurrent
+                                ? FontWeight.w700
+                                : (isCompleted
+                                      ? FontWeight.w600
+                                      : FontWeight.w500),
                             color: isCurrent
                                 ? AppColors.primary
-                                : (isCompleted ? AppColors.textPrimary : AppColors.textMuted),
+                                : (isCompleted
+                                      ? AppColors.textPrimary
+                                      : AppColors.textMuted),
                           ),
                         ),
                         if (isCompleted)
@@ -75,7 +80,10 @@ class OrderTimelineStepper extends StatelessWidget {
                           )
                         else if (isCurrent)
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.primaryLight,
                               borderRadius: AppDimensions.roundedFull,
@@ -109,7 +117,11 @@ class OrderTimelineStepper extends StatelessWidget {
     );
   }
 
-  Widget _buildStepNode(bool isCompleted, bool isCurrent, OrderStepStatus step) {
+  Widget _buildStepNode(
+    bool isCompleted,
+    bool isCurrent,
+    OrderStepStatus step,
+  ) {
     if (isCompleted) {
       return Container(
         width: 28,

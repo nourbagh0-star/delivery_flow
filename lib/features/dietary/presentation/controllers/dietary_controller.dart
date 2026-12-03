@@ -74,7 +74,10 @@ class DietaryController extends ChangeNotifier {
   }
 
   bool _matchesKeyword(String text, String keyword) {
-    final pattern = RegExp(r'\b' + RegExp.escape(keyword) + r'\b', caseSensitive: false);
+    final pattern = RegExp(
+      r'\b' + RegExp.escape(keyword) + r'\b',
+      caseSensitive: false,
+    );
     return pattern.hasMatch(text);
   }
 
@@ -89,7 +92,9 @@ class DietaryController extends ChangeNotifier {
 
     final detectedAllergens = <AllergenType>[];
     for (final allergen in _profile.allergens) {
-      final matches = allergen.keywords.any((kw) => _matchesKeyword(fullText, kw));
+      final matches = allergen.keywords.any(
+        (kw) => _matchesKeyword(fullText, kw),
+      );
       if (matches) {
         detectedAllergens.add(allergen);
       }
@@ -97,7 +102,9 @@ class DietaryController extends ChangeNotifier {
 
     final violatedTags = <DietaryTag>[];
     for (final tag in _profile.dietaryTags) {
-      final matches = tag.violatingKeywords.any((kw) => _matchesKeyword(fullText, kw));
+      final matches = tag.violatingKeywords.any(
+        (kw) => _matchesKeyword(fullText, kw),
+      );
       if (matches) {
         violatedTags.add(tag);
       }
@@ -122,13 +129,19 @@ class DietaryController extends ChangeNotifier {
     // Suggested chef note
     final details = <String>[];
     if (detectedAllergens.isNotEmpty) {
-      details.add('Allergy: Contains ${detectedAllergens.map((a) => a.label).join(", ")}');
+      details.add(
+        'Allergy: Contains ${detectedAllergens.map((a) => a.label).join(", ")}',
+      );
     }
     if (violatedTags.isNotEmpty) {
-      details.add('Dietary: Conflicts with ${violatedTags.map((t) => t.label).join(", ")}');
+      details.add(
+        'Dietary: Conflicts with ${violatedTags.map((t) => t.label).join(", ")}',
+      );
     }
 
-    final topSub = substitutions.isNotEmpty ? substitutions.first : 'Omit allergen ingredients';
+    final topSub = substitutions.isNotEmpty
+        ? substitutions.first
+        : 'Omit allergen ingredients';
     final suggestedNote = '${details.join(". ")}. Recommendation: $topSub.';
 
     return DietaryConflict(
@@ -154,7 +167,8 @@ class DietaryController extends ChangeNotifier {
     return conflicts;
   }
 
-  bool hasCartConflicts(List<CartItem> items) => checkCartConflicts(items).isNotEmpty;
+  bool hasCartConflicts(List<CartItem> items) =>
+      checkCartConflicts(items).isNotEmpty;
 
   String generateChefAllergyNotes(List<CartItem> items) {
     final conflicts = checkCartConflicts(items);
@@ -162,29 +176,40 @@ class DietaryController extends ChangeNotifier {
 
     final buffer = StringBuffer();
     if (_profile.strictSanitizationNotice) {
-      buffer.writeln('⚠️ KITCHEN ALLERGY NOTICE: Sanitize preparation surfaces and utensils.');
+      buffer.writeln(
+        '⚠️ KITCHEN ALLERGY NOTICE: Sanitize preparation surfaces and utensils.',
+      );
     }
 
     if (activeAllergens.isNotEmpty) {
-      buffer.writeln('Customer declared severe allergies: ${activeAllergens.map((a) => a.label).join(", ")}.');
+      buffer.writeln(
+        'Customer declared severe allergies: ${activeAllergens.map((a) => a.label).join(", ")}.',
+      );
     }
 
     if (activeDietaryTags.isNotEmpty) {
-      buffer.writeln('Lifestyle Dietary Preferences: ${activeDietaryTags.map((t) => t.label).join(", ")}.');
+      buffer.writeln(
+        'Lifestyle Dietary Preferences: ${activeDietaryTags.map((t) => t.label).join(", ")}.',
+      );
     }
 
     for (final conflict in conflicts) {
       buffer.writeln('• ${conflict.itemName}: ${conflict.suggestedChefNote}');
     }
 
-    if (_profile.customAllergyNotes != null && _profile.customAllergyNotes!.trim().isNotEmpty) {
+    if (_profile.customAllergyNotes != null &&
+        _profile.customAllergyNotes!.trim().isNotEmpty) {
       buffer.writeln('Customer Note: ${_profile.customAllergyNotes!.trim()}');
     }
 
     return buffer.toString().trim();
   }
 
-  bool applySafeSubstitution(String itemId, String substitution, {CartController? cartController}) {
+  bool applySafeSubstitution(
+    String itemId,
+    String substitution, {
+    CartController? cartController,
+  }) {
     final cart = cartController ?? CartController();
     final index = cart.items.indexWhere((i) => i.id == itemId);
     if (index == -1) return false;

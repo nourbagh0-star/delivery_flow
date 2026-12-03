@@ -74,9 +74,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Edit Profile'),
-      ),
+      appBar: AppBar(title: const Text('Edit Profile')),
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.space20),
         children: [
@@ -87,7 +85,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 const CircleAvatar(
                   radius: 46,
                   backgroundColor: AppColors.primary,
-                  child: Text('N', style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.bold)),
+                  child: Text(
+                    'N',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 36,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
                 Positioned(
                   bottom: 0,
@@ -99,7 +104,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.white, width: 2),
                     ),
-                    child: const Icon(Icons.camera_alt_rounded, size: 16, color: Colors.white),
+                    child: const Icon(
+                      Icons.camera_alt_rounded,
+                      size: 16,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ],
@@ -111,16 +120,33 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           const Text('Personal Information', style: AppTypography.titleMedium),
           const SizedBox(height: 12),
 
-          _buildInputField('Full Name', _nameController, Icons.person_outline_rounded),
+          _buildInputField(
+            'Full Name',
+            _nameController,
+            Icons.person_outline_rounded,
+          ),
           const SizedBox(height: 14),
-          _buildInputField('Email Address', _emailController, Icons.email_outlined, keyboardType: TextInputType.emailAddress),
+          _buildInputField(
+            'Email Address',
+            _emailController,
+            Icons.email_outlined,
+            keyboardType: TextInputType.emailAddress,
+          ),
           const SizedBox(height: 14),
-          _buildInputField('Phone Number', _phoneController, Icons.phone_outlined, keyboardType: TextInputType.phone),
+          _buildInputField(
+            'Phone Number',
+            _phoneController,
+            Icons.phone_outlined,
+            keyboardType: TextInputType.phone,
+          ),
 
           const SizedBox(height: 28),
 
           // Dietary Preferences & Allergies
-          const Text('Dietary Preferences & Allergens', style: AppTypography.titleMedium),
+          const Text(
+            'Dietary Preferences & Allergens',
+            style: AppTypography.titleMedium,
+          ),
           const SizedBox(height: 4),
           const Text(
             'We will prioritize dishes and restaurants matching your preferences.',
@@ -142,12 +168,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   labelStyle: TextStyle(
                     fontSize: 12,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                    color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                    color: isSelected
+                        ? AppColors.primary
+                        : AppColors.textPrimary,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: AppDimensions.roundedFull,
                     side: BorderSide(
-                      color: isSelected ? AppColors.primary : AppColors.borderLight,
+                      color: isSelected
+                          ? AppColors.primary
+                          : AppColors.borderLight,
                     ),
                   ),
                   onSelected: (val) {
@@ -166,10 +196,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
           const SizedBox(height: 32),
 
-          AppButton(
-            label: 'Save Changes',
-            onPressed: _saveProfile,
-          ),
+          AppButton(label: 'Save Changes', onPressed: _saveProfile),
 
           const SizedBox(height: 24),
         ],
@@ -186,7 +213,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: AppColors.textPrimary,
+          ),
+        ),
         const SizedBox(height: 6),
         Container(
           height: 48,

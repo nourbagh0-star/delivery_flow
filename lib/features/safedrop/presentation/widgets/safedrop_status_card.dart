@@ -34,7 +34,10 @@ class SafeDropStatusCard extends StatelessWidget {
     );
   }
 
-  Widget _buildDeliveredCard(BuildContext context, SafeDropVerification verification) {
+  Widget _buildDeliveredCard(
+    BuildContext context,
+    SafeDropVerification verification,
+  ) {
     return AppCard(
       padding: const EdgeInsets.all(14),
       child: Column(
@@ -48,7 +51,11 @@ class SafeDropStatusCard extends StatelessWidget {
                   color: Color(0xFFDCFCE7),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.verified_user_rounded, color: Color(0xFF16A34A), size: 20),
+                child: const Icon(
+                  Icons.verified_user_rounded,
+                  color: Color(0xFF16A34A),
+                  size: 20,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -57,23 +64,40 @@ class SafeDropStatusCard extends StatelessWidget {
                   children: [
                     const Text(
                       'SafeDrop™ Verified Drop-Off',
-                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: Color(0xFF15803D)),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        color: Color(0xFF15803D),
+                      ),
                     ),
                     Text(
                       'Photo proof & GPS audit recorded by ${verification.courierName}',
-                      style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
               ),
               if (verification.customerConfirmed)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFE0F2FE),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Text('Confirmed ✓', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF0284C7))),
+                  child: const Text(
+                    'Confirmed ✓',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF0284C7),
+                    ),
+                  ),
                 ),
             ],
           ),
@@ -99,7 +123,11 @@ class SafeDropStatusCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(color: Colors.white24),
                     ),
-                    child: const Icon(Icons.door_sliding_outlined, color: Colors.amberAccent, size: 24),
+                    child: const Icon(
+                      Icons.door_sliding_outlined,
+                      color: Colors.amberAccent,
+                      size: 24,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   const Expanded(
@@ -108,7 +136,11 @@ class SafeDropStatusCard extends StatelessWidget {
                       children: [
                         Text(
                           'Doorstep Delivery Photo Captured',
-                          style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                         SizedBox(height: 2),
                         Text(
@@ -118,7 +150,11 @@ class SafeDropStatusCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white70, size: 14),
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    color: Colors.white70,
+                    size: 14,
+                  ),
                 ],
               ),
             ),
@@ -132,12 +168,22 @@ class SafeDropStatusCard extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 side: const BorderSide(color: Color(0xFF16A34A)),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
-              icon: const Icon(Icons.camera_alt_outlined, size: 16, color: Color(0xFF16A34A)),
+              icon: const Icon(
+                Icons.camera_alt_outlined,
+                size: 16,
+                color: Color(0xFF16A34A),
+              ),
               label: const Text(
                 'View Delivery Proof & Watermark',
-                style: TextStyle(color: Color(0xFF16A34A), fontWeight: FontWeight.w700, fontSize: 12),
+                style: TextStyle(
+                  color: Color(0xFF16A34A),
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
+                ),
               ),
               onPressed: () => SafeDropPhotoModal.show(context, verification),
             ),
@@ -147,7 +193,10 @@ class SafeDropStatusCard extends StatelessWidget {
     );
   }
 
-  Widget _buildInTransitCard(BuildContext context, SafeDropVerification verification) {
+  Widget _buildInTransitCard(
+    BuildContext context,
+    SafeDropVerification verification,
+  ) {
     return AppCard(
       padding: const EdgeInsets.all(14),
       child: Column(
@@ -161,7 +210,11 @@ class SafeDropStatusCard extends StatelessWidget {
                   color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(verification.method.icon, color: AppColors.primary, size: 20),
+                child: Icon(
+                  verification.method.icon,
+                  color: AppColors.primary,
+                  size: 20,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -170,18 +223,27 @@ class SafeDropStatusCard extends StatelessWidget {
                   children: [
                     Text(
                       'Drop-Off: ${verification.method.label}',
-                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
                     ),
                     Text(
                       verification.method.subtitle,
-                      style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
               ),
               if (verification.doNotRingBell)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFEF3C7),
                     borderRadius: BorderRadius.circular(10),
@@ -189,9 +251,20 @@ class SafeDropStatusCard extends StatelessWidget {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.notifications_off_outlined, size: 12, color: Color(0xFFD97706)),
+                      Icon(
+                        Icons.notifications_off_outlined,
+                        size: 12,
+                        color: Color(0xFFD97706),
+                      ),
                       SizedBox(width: 3),
-                      Text('Silent', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFFD97706))),
+                      Text(
+                        'Silent',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFD97706),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -199,7 +272,8 @@ class SafeDropStatusCard extends StatelessWidget {
           ),
 
           // Handover PIN Section (if required)
-          if (verification.requiresPin || verification.method == DropOffMethod.handToMeWithPin) ...[
+          if (verification.requiresPin ||
+              verification.method == DropOffMethod.handToMeWithPin) ...[
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(12),
@@ -213,14 +287,30 @@ class SafeDropStatusCard extends StatelessWidget {
                   const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Secure Handover PIN', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                      Text('Share with courier upon arrival', style: TextStyle(fontSize: 10, color: AppColors.textSecondary)),
+                      Text(
+                        'Secure Handover PIN',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      Text(
+                        'Share with courier upon arrival',
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                     ],
                   ),
                   const Spacer(),
                   // 4 Digits
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.primaryDark,
                       borderRadius: BorderRadius.circular(8),
@@ -237,14 +327,23 @@ class SafeDropStatusCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   IconButton(
-                    icon: const Icon(Icons.copy_rounded, size: 16, color: AppColors.textSecondary),
+                    icon: const Icon(
+                      Icons.copy_rounded,
+                      size: 16,
+                      color: AppColors.textSecondary,
+                    ),
                     tooltip: 'Copy PIN',
                     constraints: const BoxConstraints(),
                     padding: const EdgeInsets.all(4),
                     onPressed: () {
-                      Clipboard.setData(ClipboardData(text: verification.handoverPin));
+                      Clipboard.setData(
+                        ClipboardData(text: verification.handoverPin),
+                      );
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Handover PIN copied to clipboard!'), duration: Duration(seconds: 2)),
+                        const SnackBar(
+                          content: Text('Handover PIN copied to clipboard!'),
+                          duration: Duration(seconds: 2),
+                        ),
                       );
                     },
                   ),
@@ -254,15 +353,20 @@ class SafeDropStatusCard extends StatelessWidget {
           ],
 
           // Gate Code & Notes
-          if (verification.gateCode != null || verification.customInstructions != null) ...[
+          if (verification.gateCode != null ||
+              verification.customInstructions != null) ...[
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
               runSpacing: 6,
               children: [
-                if (verification.gateCode != null && verification.gateCode!.isNotEmpty)
+                if (verification.gateCode != null &&
+                    verification.gateCode!.isNotEmpty)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.backgroundLight,
                       borderRadius: BorderRadius.circular(6),
@@ -271,15 +375,29 @@ class SafeDropStatusCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.lock_outline_rounded, size: 12, color: AppColors.textSecondary),
+                        const Icon(
+                          Icons.lock_outline_rounded,
+                          size: 12,
+                          color: AppColors.textSecondary,
+                        ),
                         const SizedBox(width: 4),
-                        Text('Gate: ${verification.gateCode}', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+                        Text(
+                          'Gate: ${verification.gateCode}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                if (verification.customInstructions != null && verification.customInstructions!.isNotEmpty)
+                if (verification.customInstructions != null &&
+                    verification.customInstructions!.isNotEmpty)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.backgroundLight,
                       borderRadius: BorderRadius.circular(6),
@@ -288,9 +406,19 @@ class SafeDropStatusCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.notes_rounded, size: 12, color: AppColors.textSecondary),
+                        const Icon(
+                          Icons.notes_rounded,
+                          size: 12,
+                          color: AppColors.textSecondary,
+                        ),
                         const SizedBox(width: 4),
-                        Text(verification.customInstructions!, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text(
+                          verification.customInstructions!,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                       ],
                     ),
                   ),

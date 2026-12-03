@@ -10,7 +10,8 @@ class DropOffPreferenceSelector extends StatefulWidget {
   const DropOffPreferenceSelector({super.key});
 
   @override
-  State<DropOffPreferenceSelector> createState() => _DropOffPreferenceSelectorState();
+  State<DropOffPreferenceSelector> createState() =>
+      _DropOffPreferenceSelectorState();
 }
 
 class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
@@ -31,7 +32,9 @@ class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
     _requiresPin = session.requiresPin;
     _doNotRingBell = session.doNotRingBell;
     _gateCodeController = TextEditingController(text: session.gateCode ?? '');
-    _instructionsController = TextEditingController(text: session.customInstructions ?? '');
+    _instructionsController = TextEditingController(
+      text: session.customInstructions ?? '',
+    );
   }
 
   @override
@@ -46,8 +49,12 @@ class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
       method: _selectedMethod,
       requiresPin: _requiresPin,
       doNotRingBell: _doNotRingBell,
-      gateCode: _gateCodeController.text.trim().isEmpty ? null : _gateCodeController.text.trim(),
-      customInstructions: _instructionsController.text.trim().isEmpty ? null : _instructionsController.text.trim(),
+      gateCode: _gateCodeController.text.trim().isEmpty
+          ? null
+          : _gateCodeController.text.trim(),
+      customInstructions: _instructionsController.text.trim().isEmpty
+          ? null
+          : _instructionsController.text.trim(),
     );
   }
 
@@ -70,24 +77,44 @@ class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
                       color: AppColors.primaryLight,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Icon(Icons.shield_outlined, color: AppColors.primary, size: 20),
+                    child: const Icon(
+                      Icons.shield_outlined,
+                      color: AppColors.primary,
+                      size: 20,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('SafeDrop™ Delivery Options', style: AppTypography.titleMedium),
-                      Text('Contactless proof & secure drop-off', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                      Text(
+                        'SafeDrop™ Delivery Options',
+                        style: AppTypography.titleMedium,
+                      ),
+                      Text(
+                        'Contactless proof & secure drop-off',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                     ],
                   ),
                 ],
               ),
               TextButton(
-                style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero),
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: Size.zero,
+                ),
                 onPressed: () => setState(() => _isExpanded = !_isExpanded),
                 child: Text(
                   _isExpanded ? 'Collapse' : 'Customize',
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
             ],
@@ -109,37 +136,62 @@ class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
                 Expanded(
                   child: Text(
                     '${_selectedMethod.label}${_requiresPin ? " • PIN Required" : ""}${_doNotRingBell ? " • Silent Drop" : ""}',
-                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
                 if (!_isExpanded)
-                  const Icon(Icons.check_circle_rounded, color: AppColors.statusSuccess, size: 16),
+                  const Icon(
+                    Icons.check_circle_rounded,
+                    color: AppColors.statusSuccess,
+                    size: 16,
+                  ),
               ],
             ),
           ),
 
           if (_isExpanded) ...[
             const SizedBox(height: 16),
-            const Text('Drop-Off Location', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
+            const Text(
+              'Drop-Off Location',
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+            ),
             const SizedBox(height: 8),
 
             // DropOffMethod Cards using collection-for
-            for (final method in DropOffMethod.values)
-              _buildMethodCard(method),
+            for (final method in DropOffMethod.values) _buildMethodCard(method),
 
             const SizedBox(height: 8),
 
             // PIN Verification Switch
             Row(
               children: [
-                const Icon(Icons.pin_outlined, size: 20, color: AppColors.primary),
+                const Icon(
+                  Icons.pin_outlined,
+                  size: 20,
+                  color: AppColors.primary,
+                ),
                 const SizedBox(width: 10),
                 const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Require 4-Digit Handover PIN', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-                      Text('Courier must enter your code to complete delivery', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                      Text(
+                        'Require 4-Digit Handover PIN',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
+                      Text(
+                        'Courier must enter your code to complete delivery',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -158,14 +210,30 @@ class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
             // Silent Drop-Off Switch
             Row(
               children: [
-                const Icon(Icons.notifications_off_outlined, size: 20, color: Color(0xFFD97706)),
+                const Icon(
+                  Icons.notifications_off_outlined,
+                  size: 20,
+                  color: Color(0xFFD97706),
+                ),
                 const SizedBox(width: 10),
                 const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Silent Drop-off (Do Not Knock/Ring)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-                      Text('Quiet drop-off for sleeping children or pets', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                      Text(
+                        'Silent Drop-off (Do Not Knock/Ring)',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
+                      Text(
+                        'Quiet drop-off for sleeping children or pets',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -191,9 +259,17 @@ class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
                     decoration: InputDecoration(
                       labelText: 'Gate / Entry Code',
                       hintText: '#4012',
-                      prefixIcon: const Icon(Icons.lock_outline_rounded, size: 16),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      prefixIcon: const Icon(
+                        Icons.lock_outline_rounded,
+                        size: 16,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 8,
+                      ),
                     ),
                     onChanged: (_) => _syncState(),
                   ),
@@ -207,8 +283,13 @@ class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
                       labelText: 'Delivery Notes',
                       hintText: 'Leave on porch bench',
                       prefixIcon: const Icon(Icons.notes_rounded, size: 16),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 8,
+                      ),
                     ),
                     onChanged: (_) => _syncState(),
                   ),
@@ -239,7 +320,9 @@ class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.primaryLight.withValues(alpha: 0.4) : Colors.white,
+            color: isSelected
+                ? AppColors.primaryLight.withValues(alpha: 0.4)
+                : Colors.white,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: isSelected ? AppColors.primary : AppColors.borderLight,
@@ -248,7 +331,11 @@ class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
           ),
           child: Row(
             children: [
-              Icon(method.icon, size: 20, color: isSelected ? AppColors.primary : AppColors.textSecondary),
+              Icon(
+                method.icon,
+                size: 20,
+                color: isSelected ? AppColors.primary : AppColors.textSecondary,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -259,18 +346,25 @@ class _DropOffPreferenceSelectorState extends State<DropOffPreferenceSelector> {
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
-                        color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
+                        color: isSelected
+                            ? AppColors.primaryDark
+                            : AppColors.textPrimary,
                       ),
                     ),
                     Text(
                       method.subtitle,
-                      style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
               ),
               Icon(
-                isSelected ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded,
+                isSelected
+                    ? Icons.radio_button_checked_rounded
+                    : Icons.radio_button_off_rounded,
                 color: isSelected ? AppColors.primary : AppColors.borderLight,
                 size: 20,
               ),

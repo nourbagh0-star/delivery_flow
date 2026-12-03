@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
 
 class NotificationController extends ChangeNotifier {
-  static final NotificationController _instance = NotificationController._internal();
+  static final NotificationController _instance =
+      NotificationController._internal();
   factory NotificationController() => _instance;
   static NotificationController get instance => _instance;
 
@@ -25,7 +26,8 @@ class NotificationController extends ChangeNotifier {
       AppNotification(
         id: 'notif_1',
         title: 'Order En Route! 🛵',
-        message: 'Alex Vance is cruising towards your address with Artisan Burger Co.',
+        message:
+            'Alex Vance is cruising towards your address with Artisan Burger Co.',
         timestamp: DateTime.now().subtract(const Duration(minutes: 6)),
         category: NotificationCategory.order,
         isRead: false,
@@ -33,7 +35,8 @@ class NotificationController extends ChangeNotifier {
       AppNotification(
         id: 'notif_2',
         title: 'Flash Sale: 20% OFF 🍔',
-        message: 'Save 20% on any burger craving today. Use promo code TASTY20.',
+        message:
+            'Save 20% on any burger craving today. Use promo code TASTY20.',
         timestamp: DateTime.now().subtract(const Duration(hours: 2)),
         category: NotificationCategory.promo,
         isRead: false,
@@ -43,7 +46,8 @@ class NotificationController extends ChangeNotifier {
       AppNotification(
         id: 'notif_3',
         title: 'VIP Gold Points Added 🌟',
-        message: 'You earned 120 loyalty points from your previous order at Trattoria Bella!',
+        message:
+            'You earned 120 loyalty points from your previous order at Trattoria Bella!',
         timestamp: DateTime.now().subtract(const Duration(days: 1)),
         category: NotificationCategory.loyalty,
         isRead: true,
@@ -51,7 +55,8 @@ class NotificationController extends ChangeNotifier {
       AppNotification(
         id: 'notif_4',
         title: 'Eco Delivery Update 🌱',
-        message: 'Your cutlery opt-out saved 45g of single-use plastic this month. Thank you!',
+        message:
+            'Your cutlery opt-out saved 45g of single-use plastic this month. Thank you!',
         timestamp: DateTime.now().subtract(const Duration(days: 3)),
         category: NotificationCategory.system,
         isRead: true,
@@ -147,10 +152,14 @@ class NotificationController extends ChangeNotifier {
     }
   }
 
-  void notifyDriverApproaching({required String courierName, required int minutesAway}) {
+  void notifyDriverApproaching({
+    required String courierName,
+    required int minutesAway,
+  }) {
     pushNotification(
       title: '$courierName is $minutesAway mins away! 🛵',
-      message: 'Your courier is approaching your drop-off location. Please be ready at your door.',
+      message:
+          'Your courier is approaching your drop-off location. Please be ready at your door.',
       category: NotificationCategory.order,
       showHeadsUp: true,
     );
@@ -160,7 +169,8 @@ class NotificationController extends ChangeNotifier {
   void simulateCourierAlert() {
     pushNotification(
       title: 'Alex Vance is 2 mins away! 🛵',
-      message: 'Your courier is approaching 102 Sunset Boulevard. Please be ready to receive your order.',
+      message:
+          'Your courier is approaching 102 Sunset Boulevard. Please be ready to receive your order.',
       category: NotificationCategory.order,
       showHeadsUp: true,
     );
@@ -169,7 +179,8 @@ class NotificationController extends ChangeNotifier {
   void simulatePromoAlert() {
     pushNotification(
       title: 'Weekend Special: 15% OFF Pizza! 🍕',
-      message: 'Get 15% discount on woodfired pizzas. Use code CHEESE15 at checkout.',
+      message:
+          'Get 15% discount on woodfired pizzas. Use code CHEESE15 at checkout.',
       category: NotificationCategory.promo,
       promoCode: 'CHEESE15',
       actionText: 'Apply Code',
@@ -180,7 +191,8 @@ class NotificationController extends ChangeNotifier {
   void simulateDeliveredAlert() {
     pushNotification(
       title: 'Order Delivered! 🎉',
-      message: 'Your food has been delivered by Alex Vance. Tap to leave a rating and review.',
+      message:
+          'Your food has been delivered by Alex Vance. Tap to leave a rating and review.',
       category: NotificationCategory.order,
       showHeadsUp: true,
     );

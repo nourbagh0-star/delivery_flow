@@ -6,7 +6,8 @@ import 'package:delivery_flow/features/bundle/presentation/controllers/bundle_co
 import 'package:delivery_flow/features/notifications/presentation/controllers/notification_controller.dart';
 
 class RouteTelemetryController extends ChangeNotifier {
-  static RouteTelemetryController _instance = RouteTelemetryController._internal();
+  static RouteTelemetryController _instance =
+      RouteTelemetryController._internal();
   static RouteTelemetryController get instance => _instance;
 
   @visibleForTesting
@@ -154,7 +155,9 @@ class RouteTelemetryController extends ChangeNotifier {
 
     if (autoTick) {
       // 50ms ticks for fluid 20fps telemetry updates
-      _simulationTimer = Timer.periodic(const Duration(milliseconds: 50), (timer) {
+      _simulationTimer = Timer.periodic(const Duration(milliseconds: 50), (
+        timer,
+      ) {
         if (!_isPlaying) {
           timer.cancel();
           return;
@@ -250,7 +253,9 @@ class RouteTelemetryController extends ChangeNotifier {
     for (int i = 0; i < segmentDists.length; i++) {
       if (accumulated + segmentDists[i] >= targetDist) {
         activeSegment = i;
-        segmentRatio = segmentDists[i] > 0 ? (targetDist - accumulated) / segmentDists[i] : 0.0;
+        segmentRatio = segmentDists[i] > 0
+            ? (targetDist - accumulated) / segmentDists[i]
+            : 0.0;
         break;
       }
       accumulated += segmentDists[i];
@@ -317,7 +322,8 @@ class RouteTelemetryController extends ChangeNotifier {
         turn: NavigationTurn.stopover,
         streetName: '4th Avenue',
         distanceMeters: ((1.0 - segmentRatio) * 350).round(),
-        text: 'Stop 1: Corner QuickMart in ${((1.0 - segmentRatio) * 350).round()}m',
+        text:
+            'Stop 1: Corner QuickMart in ${((1.0 - segmentRatio) * 350).round()}m',
       );
     } else if (hasDetour && activeSegment == 2) {
       instruction = const NavigationInstruction(
@@ -331,14 +337,16 @@ class RouteTelemetryController extends ChangeNotifier {
         turn: NavigationTurn.turnRight,
         streetName: '5th Avenue',
         distanceMeters: ((1.0 - segmentRatio) * 500).round(),
-        text: 'Turn right on 5th Ave in ${((1.0 - segmentRatio) * 500).round()}m',
+        text:
+            'Turn right on 5th Ave in ${((1.0 - segmentRatio) * 500).round()}m',
       );
     } else {
       instruction = NavigationInstruction(
         turn: NavigationTurn.straight,
         streetName: 'Market Street',
         distanceMeters: ((1.0 - segmentRatio) * 600).round(),
-        text: 'Continue straight on Market St for ${((1.0 - segmentRatio) * 600).round()}m',
+        text:
+            'Continue straight on Market St for ${((1.0 - segmentRatio) * 600).round()}m',
       );
     }
 
@@ -376,7 +384,9 @@ class RouteTelemetryController extends ChangeNotifier {
 
     for (int i = 0; i < segmentDists.length; i++) {
       if (accumulated + segmentDists[i] >= targetDist) {
-        final ratio = segmentDists[i] > 0 ? (targetDist - accumulated) / segmentDists[i] : 0.0;
+        final ratio = segmentDists[i] > 0
+            ? (targetDist - accumulated) / segmentDists[i]
+            : 0.0;
         return Offset.lerp(points[i], points[i + 1], ratio)!;
       }
       accumulated += segmentDists[i];

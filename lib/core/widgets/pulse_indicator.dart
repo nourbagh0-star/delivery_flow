@@ -15,7 +15,8 @@ class PulseIndicator extends StatefulWidget {
   State<PulseIndicator> createState() => _PulseIndicatorState();
 }
 
-class _PulseIndicatorState extends State<PulseIndicator> with SingleTickerProviderStateMixin {
+class _PulseIndicatorState extends State<PulseIndicator>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
@@ -27,9 +28,10 @@ class _PulseIndicatorState extends State<PulseIndicator> with SingleTickerProvid
       duration: const Duration(milliseconds: 1400),
     )..repeat();
 
-    _animation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
-    );
+    _animation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
   }
 
   @override
@@ -54,7 +56,9 @@ class _PulseIndicatorState extends State<PulseIndicator> with SingleTickerProvid
                 height: widget.size + (widget.size * 1.4 * _animation.value),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: widget.color.withValues(alpha: (1.0 - _animation.value) * 0.4),
+                  color: widget.color.withValues(
+                    alpha: (1.0 - _animation.value) * 0.4,
+                  ),
                 ),
               ),
               Container(

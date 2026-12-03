@@ -48,7 +48,9 @@ class _WalletScreenState extends State<WalletScreen> {
               showDialog(
                 context: context,
                 builder: (ctx) => AlertDialog(
-                  shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedLarge),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: AppDimensions.roundedLarge,
+                  ),
                   title: const Text('About Wallet Credits'),
                   content: const Text(
                     'DeliveryFlow Wallet holds your instant compensation credits from reported order issues, as well as VIP promotional rewards. Wallet credits never expire and are automatically applied towards checkout totals.',
@@ -101,7 +103,11 @@ class _WalletScreenState extends State<WalletScreen> {
                             color: Colors.white.withValues(alpha: 0.15),
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.account_balance_wallet_rounded, color: Colors.white, size: 18),
+                          child: const Icon(
+                            Icons.account_balance_wallet_rounded,
+                            color: Colors.white,
+                            size: 18,
+                          ),
                         ),
                         const SizedBox(width: 8),
                         const Text(
@@ -116,16 +122,25 @@ class _WalletScreenState extends State<WalletScreen> {
                       ],
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.statusSuccess.withValues(alpha: 0.25),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.statusSuccess.withValues(alpha: 0.6)),
+                        border: Border.all(
+                          color: AppColors.statusSuccess.withValues(alpha: 0.6),
+                        ),
                       ),
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.bolt_rounded, color: AppColors.statusSuccess, size: 14),
+                          Icon(
+                            Icons.bolt_rounded,
+                            color: AppColors.statusSuccess,
+                            size: 14,
+                          ),
                           SizedBox(width: 4),
                           Text(
                             'READY TO SPEND',
@@ -160,12 +175,20 @@ class _WalletScreenState extends State<WalletScreen> {
                 const SizedBox(height: 16),
                 Row(
                   children: [
-                    const Icon(Icons.check_circle_outline_rounded, color: AppColors.statusSuccess, size: 16),
+                    const Icon(
+                      Icons.check_circle_outline_rounded,
+                      color: AppColors.statusSuccess,
+                      size: 16,
+                    ),
                     const SizedBox(width: 8),
                     const Expanded(
                       child: Text(
                         'Automatically deducts from order checkout',
-                        style: TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
@@ -183,7 +206,10 @@ class _WalletScreenState extends State<WalletScreen> {
               const Text('Wallet Activity', style: AppTypography.titleMedium),
               Text(
                 '${transactions.length} Transactions',
-                style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 12,
+                ),
               ),
             ],
           ),
@@ -193,14 +219,20 @@ class _WalletScreenState extends State<WalletScreen> {
             Container(
               padding: const EdgeInsets.all(32),
               alignment: Alignment.center,
-              child: const Text('No transactions yet.', style: TextStyle(color: AppColors.textSecondary)),
+              child: const Text(
+                'No transactions yet.',
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
             ),
           ] else ...[
             ...transactions.map((txn) {
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: AppCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
                   child: Row(
                     children: [
                       Container(
@@ -212,8 +244,12 @@ class _WalletScreenState extends State<WalletScreen> {
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
-                          txn.isCredit ? Icons.add_rounded : Icons.remove_rounded,
-                          color: txn.isCredit ? AppColors.statusSuccess : AppColors.statusError,
+                          txn.isCredit
+                              ? Icons.add_rounded
+                              : Icons.remove_rounded,
+                          color: txn.isCredit
+                              ? AppColors.statusSuccess
+                              : AppColors.statusError,
                           size: 20,
                         ),
                       ),
@@ -224,17 +260,26 @@ class _WalletScreenState extends State<WalletScreen> {
                           children: [
                             Text(
                               txn.title,
-                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               txn.subtitle,
-                              style: const TextStyle(color: AppColors.textSecondary, fontSize: 11),
+                              style: const TextStyle(
+                                color: AppColors.textSecondary,
+                                fontSize: 11,
+                              ),
                             ),
                             if (txn.relatedCaseId != null) ...[
                               const SizedBox(height: 4),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
                                 decoration: BoxDecoration(
                                   color: AppColors.primaryLight,
                                   borderRadius: BorderRadius.circular(4),
@@ -260,13 +305,18 @@ class _WalletScreenState extends State<WalletScreen> {
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
-                              color: txn.isCredit ? AppColors.statusSuccess : AppColors.textPrimary,
+                              color: txn.isCredit
+                                  ? AppColors.statusSuccess
+                                  : AppColors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             '${txn.date.month}/${txn.date.day}',
-                            style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
+                            style: const TextStyle(
+                              color: AppColors.textMuted,
+                              fontSize: 11,
+                            ),
                           ),
                         ],
                       ),

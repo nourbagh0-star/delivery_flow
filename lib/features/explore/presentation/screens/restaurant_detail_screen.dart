@@ -83,27 +83,43 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                 leading: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: CircleAvatar(
-                    backgroundColor: AppColors.surfaceLight.withValues(alpha: 0.9),
+                    backgroundColor: AppColors.surfaceLight.withValues(
+                      alpha: 0.9,
+                    ),
                     child: IconButton(
-                      icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 16, color: AppColors.textPrimary),
+                      icon: const Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        size: 16,
+                        color: AppColors.textPrimary,
+                      ),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ),
                 ),
                 actions: [
                   CircleAvatar(
-                    backgroundColor: AppColors.surfaceLight.withValues(alpha: 0.9),
+                    backgroundColor: AppColors.surfaceLight.withValues(
+                      alpha: 0.9,
+                    ),
                     child: IconButton(
                       icon: Icon(
-                        _isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-                        color: _isFavorite ? AppColors.statusError : AppColors.textPrimary,
+                        _isFavorite
+                            ? Icons.favorite_rounded
+                            : Icons.favorite_border_rounded,
+                        color: _isFavorite
+                            ? AppColors.statusError
+                            : AppColors.textPrimary,
                         size: 20,
                       ),
                       onPressed: () {
                         setState(() => _isFavorite = !_isFavorite);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text(_isFavorite ? 'Saved to Favorites!' : 'Removed from Favorites'),
+                            content: Text(
+                              _isFavorite
+                                  ? 'Saved to Favorites!'
+                                  : 'Removed from Favorites',
+                            ),
                             duration: const Duration(seconds: 1),
                             behavior: SnackBarBehavior.floating,
                           ),
@@ -113,15 +129,23 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                   ),
                   const SizedBox(width: 8),
                   CircleAvatar(
-                    backgroundColor: AppColors.surfaceLight.withValues(alpha: 0.9),
+                    backgroundColor: AppColors.surfaceLight.withValues(
+                      alpha: 0.9,
+                    ),
                     child: IconButton(
                       tooltip: 'Group Order',
-                      icon: const Icon(Icons.groups_rounded, size: 20, color: AppColors.primary),
+                      icon: const Icon(
+                        Icons.groups_rounded,
+                        size: 20,
+                        color: AppColors.primary,
+                      ),
                       onPressed: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => GroupOrderScreen(restaurantName: widget.restaurantName),
+                            builder: (_) => GroupOrderScreen(
+                              restaurantName: widget.restaurantName,
+                            ),
                           ),
                         );
                       },
@@ -129,12 +153,22 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                   ),
                   const SizedBox(width: 8),
                   CircleAvatar(
-                    backgroundColor: AppColors.surfaceLight.withValues(alpha: 0.9),
+                    backgroundColor: AppColors.surfaceLight.withValues(
+                      alpha: 0.9,
+                    ),
                     child: IconButton(
-                      icon: const Icon(Icons.share_outlined, size: 20, color: AppColors.textPrimary),
+                      icon: const Icon(
+                        Icons.share_outlined,
+                        size: 20,
+                        color: AppColors.textPrimary,
+                      ),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Restaurant link copied to clipboard!')),
+                          const SnackBar(
+                            content: Text(
+                              'Restaurant link copied to clipboard!',
+                            ),
+                          ),
                         );
                       },
                     ),
@@ -175,21 +209,41 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                         child: Row(
                           children: [
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
                                 color: AppColors.primary,
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: const Text('Top Rated', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
+                              child: const Text(
+                                'Top Rated',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                             ),
                             const SizedBox(width: 8),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
                                 color: Colors.white.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: const Text('Free Delivery Available', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
+                              child: const Text(
+                                'Free Delivery Available',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -206,7 +260,10 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(widget.restaurantName, style: AppTypography.displayMedium),
+                      Text(
+                        widget.restaurantName,
+                        style: AppTypography.displayMedium,
+                      ),
                       const SizedBox(height: 6),
                       Text(widget.category, style: AppTypography.bodyMedium),
                       const SizedBox(height: 14),
@@ -214,11 +271,26 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                       // Metadata Row
                       Row(
                         children: [
-                          _buildBadge(Icons.star_rounded, widget.rating, Colors.amber, AppColors.textPrimary),
+                          _buildBadge(
+                            Icons.star_rounded,
+                            widget.rating,
+                            Colors.amber,
+                            AppColors.textPrimary,
+                          ),
                           const SizedBox(width: 8),
-                          _buildBadge(Icons.access_time_rounded, widget.eta, AppColors.textSecondary, AppColors.textPrimary),
+                          _buildBadge(
+                            Icons.access_time_rounded,
+                            widget.eta,
+                            AppColors.textSecondary,
+                            AppColors.textPrimary,
+                          ),
                           const SizedBox(width: 8),
-                          _buildBadge(Icons.delivery_dining_rounded, widget.deliveryFee, AppColors.statusSuccess, AppColors.statusSuccess),
+                          _buildBadge(
+                            Icons.delivery_dining_rounded,
+                            widget.deliveryFee,
+                            AppColors.statusSuccess,
+                            AppColors.statusSuccess,
+                          ),
                         ],
                       ),
                       const SizedBox(height: 14),
@@ -229,29 +301,48 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => GroupOrderScreen(restaurantName: widget.restaurantName),
+                              builder: (_) => GroupOrderScreen(
+                                restaurantName: widget.restaurantName,
+                              ),
                             ),
                           );
                         },
                         borderRadius: AppDimensions.roundedMedium,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.primaryLight,
                             borderRadius: AppDimensions.roundedMedium,
-                            border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+                            border: Border.all(
+                              color: AppColors.primary.withValues(alpha: 0.2),
+                            ),
                           ),
                           child: const Row(
                             children: [
-                              Icon(Icons.groups_rounded, size: 18, color: AppColors.primary),
+                              Icon(
+                                Icons.groups_rounded,
+                                size: 18,
+                                color: AppColors.primary,
+                              ),
                               SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   'Start a Group Order to invite friends & split the bill',
-                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primaryDark),
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.primaryDark,
+                                  ),
                                 ),
                               ),
-                              Icon(Icons.arrow_forward_ios_rounded, size: 12, color: AppColors.primary),
+                              Icon(
+                                Icons.arrow_forward_ios_rounded,
+                                size: 12,
+                                color: AppColors.primary,
+                              ),
                             ],
                           ),
                         ),
@@ -275,7 +366,10 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                     unselectedLabelColor: AppColors.textSecondary,
                     indicatorColor: AppColors.primary,
                     indicatorWeight: 3,
-                    labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                    labelStyle: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                    ),
                     tabs: _categories.map((cat) => Tab(text: cat)).toList(),
                   ),
                 ),
@@ -294,7 +388,8 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                     _buildMenuItem(
                       id: 'menu_wagyu_burger',
                       name: 'Truffle & Bacon Wagyu Burger',
-                      description: 'Double smashed wagyu patties, smoked gouda, black truffle mayo, brioche bun',
+                      description:
+                          'Double smashed wagyu patties, smoked gouda, black truffle mayo, brioche bun',
                       price: 16.50,
                       isPopular: true,
                     ),
@@ -302,7 +397,8 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                     _buildMenuItem(
                       id: 'menu_crispy_chicken',
                       name: 'Nashville Hot Crispy Chicken',
-                      description: 'Spicy buttermilk fried chicken breast, sweet pickle slaw, habanero drizzle',
+                      description:
+                          'Spicy buttermilk fried chicken breast, sweet pickle slaw, habanero drizzle',
                       price: 13.50,
                       isPopular: true,
                     ),
@@ -310,7 +406,8 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                     _buildMenuItem(
                       id: 'menu_truffle_fries',
                       name: 'Parmesan Herb Truffle Fries',
-                      description: 'Crispy skin-on russet potatoes tossed in white truffle oil and aged parmesan',
+                      description:
+                          'Crispy skin-on russet potatoes tossed in white truffle oil and aged parmesan',
                       price: 7.00,
                       isPopular: false,
                     ),
@@ -318,7 +415,8 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                     _buildMenuItem(
                       id: 'menu_onion_rings',
                       name: 'Beer-Battered Onion Rings',
-                      description: 'Hand-cut jumbo sweet onions in crisp IPA batter with house ranch dip',
+                      description:
+                          'Hand-cut jumbo sweet onions in crisp IPA batter with house ranch dip',
                       price: 6.50,
                       isPopular: false,
                     ),
@@ -326,7 +424,8 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                     _buildMenuItem(
                       id: 'menu_cold_brew_shake',
                       name: 'Craft Cold Brew Milkshake',
-                      description: 'Artisan cold brew espresso blended with premium Madagascar vanilla custard',
+                      description:
+                          'Artisan cold brew espresso blended with premium Madagascar vanilla custard',
                       price: 6.50,
                       isPopular: true,
                     ),
@@ -334,7 +433,8 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                     _buildMenuItem(
                       id: 'menu_caramel_churros',
                       name: 'Cinnamon Salted Caramel Churros',
-                      description: 'Fresh fried golden churro loops dusted with cinnamon sugar & dulce de leche',
+                      description:
+                          'Fresh fried golden churro loops dusted with cinnamon sugar & dulce de leche',
                       price: 5.50,
                       isPopular: false,
                     ),
@@ -354,7 +454,10 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                 borderRadius: AppDimensions.roundedFull,
                 onTap: _openCart,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 14,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.textPrimary,
                     borderRadius: AppDimensions.roundedFull,
@@ -366,26 +469,41 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
                       Row(
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.primary,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
                               '${_cart.itemCount}',
-                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 12,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 12),
                           const Text(
                             'View Basket',
-                            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15),
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 15,
+                            ),
                           ),
                         ],
                       ),
                       Text(
                         '\$${_cart.grandTotal.toStringAsFixed(2)}',
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
                       ),
                     ],
                   ),
@@ -397,7 +515,12 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
     );
   }
 
-  Widget _buildBadge(IconData icon, String text, Color iconColor, Color textColor) {
+  Widget _buildBadge(
+    IconData icon,
+    String text,
+    Color iconColor,
+    Color textColor,
+  ) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
@@ -410,7 +533,14 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
         children: [
           Icon(icon, size: 14, color: iconColor),
           const SizedBox(width: 5),
-          Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: textColor)),
+          Text(
+            text,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: textColor,
+            ),
+          ),
         ],
       ),
     );
@@ -440,13 +570,23 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
               children: [
                 if (isPopular) ...[
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
                     margin: const EdgeInsets.only(bottom: 6),
                     decoration: BoxDecoration(
                       color: AppColors.primaryLight,
                       borderRadius: BorderRadius.circular(4),
                     ),
-                    child: const Text('Popular', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                    child: const Text(
+                      'Popular',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary,
+                      ),
+                    ),
                   ),
                 ],
                 Text(name, style: AppTypography.titleSmall),
@@ -477,7 +617,11 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
               color: AppColors.primaryLight,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.add_rounded, color: AppColors.primary, size: 26),
+            child: const Icon(
+              Icons.add_rounded,
+              color: AppColors.primary,
+              size: 26,
+            ),
           ),
         ],
       ),
@@ -497,11 +641,12 @@ class _StickyTabBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => tabBar.preferredSize.height;
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      color: AppColors.surfaceLight,
-      child: tabBar,
-    );
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    return Container(color: AppColors.surfaceLight, child: tabBar);
   }
 
   @override

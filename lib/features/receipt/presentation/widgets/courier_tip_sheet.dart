@@ -31,7 +31,10 @@ class _CourierTipSheetState extends State<CourierTipSheet> {
     '📍 Followed Door Instructions',
     '🛡️ Handled with Care',
   ];
-  final Set<String> _selectedCompliments = {'⚡ Super Fast Delivery', '🌟 Friendly & Polite'};
+  final Set<String> _selectedCompliments = {
+    '⚡ Super Fast Delivery',
+    '🌟 Friendly & Polite',
+  };
 
   void _submitExtraTip() {
     ReceiptController.instance.addExtraTip(
@@ -42,7 +45,8 @@ class _CourierTipSheetState extends State<CourierTipSheet> {
 
     NotificationController.instance.pushNotification(
       title: 'Extra Tip Sent! ❤️',
-      message: 'You tipped ${widget.courierName} an extra \$${_selectedTip.toStringAsFixed(2)}. They appreciate it!',
+      message:
+          'You tipped ${widget.courierName} an extra \$${_selectedTip.toStringAsFixed(2)}. They appreciate it!',
       category: NotificationCategory.order,
       showHeadsUp: true,
     );
@@ -50,7 +54,9 @@ class _CourierTipSheetState extends State<CourierTipSheet> {
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Sent \$${_selectedTip.toStringAsFixed(2)} tip to ${widget.courierName}!'),
+        content: Text(
+          'Sent \$${_selectedTip.toStringAsFixed(2)} tip to ${widget.courierName}!',
+        ),
         backgroundColor: AppColors.statusSuccess,
         behavior: SnackBarBehavior.floating,
       ),
@@ -88,17 +94,27 @@ class _CourierTipSheetState extends State<CourierTipSheet> {
                 CircleAvatar(
                   radius: 24,
                   backgroundColor: AppColors.primaryLight,
-                  child: const Icon(Icons.two_wheeler_rounded, color: AppColors.primary, size: 28),
+                  child: const Icon(
+                    Icons.two_wheeler_rounded,
+                    color: AppColors.primary,
+                    size: 28,
+                  ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Tip & Compliment ${widget.courierName}', style: AppTypography.titleMedium),
+                      Text(
+                        'Tip & Compliment ${widget.courierName}',
+                        style: AppTypography.titleMedium,
+                      ),
                       const Text(
                         '100% of your tip goes directly to the courier.',
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ],
                   ),
@@ -109,7 +125,10 @@ class _CourierTipSheetState extends State<CourierTipSheet> {
             const SizedBox(height: 20),
 
             // Tip Option Buttons
-            const Text('Add Extra Tip Amount', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+            const Text(
+              'Add Extra Tip Amount',
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+            ),
             const SizedBox(height: 10),
             Row(
               children: _tipOptions.map((amount) {
@@ -123,10 +142,14 @@ class _CourierTipSheetState extends State<CourierTipSheet> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         decoration: BoxDecoration(
-                          color: isSelected ? AppColors.primary : AppColors.surfaceLight,
+                          color: isSelected
+                              ? AppColors.primary
+                              : AppColors.surfaceLight,
                           borderRadius: AppDimensions.roundedMedium,
                           border: Border.all(
-                            color: isSelected ? AppColors.primary : AppColors.borderLight,
+                            color: isSelected
+                                ? AppColors.primary
+                                : AppColors.borderLight,
                             width: 1.5,
                           ),
                         ),
@@ -134,7 +157,9 @@ class _CourierTipSheetState extends State<CourierTipSheet> {
                           child: Text(
                             '+\$${amount.toStringAsFixed(0)}',
                             style: TextStyle(
-                              color: isSelected ? Colors.white : AppColors.textPrimary,
+                              color: isSelected
+                                  ? Colors.white
+                                  : AppColors.textPrimary,
                               fontWeight: FontWeight.w800,
                               fontSize: 14,
                             ),
@@ -150,7 +175,10 @@ class _CourierTipSheetState extends State<CourierTipSheet> {
             const SizedBox(height: 20),
 
             // Compliment Chips
-            const Text('Leave a Courier Compliment', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+            const Text(
+              'Leave a Courier Compliment',
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+            ),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
@@ -166,7 +194,9 @@ class _CourierTipSheetState extends State<CourierTipSheet> {
                   labelStyle: TextStyle(
                     fontSize: 11,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                    color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
+                    color: isSelected
+                        ? AppColors.primaryDark
+                        : AppColors.textPrimary,
                   ),
                   onSelected: (val) {
                     setState(() {
@@ -185,7 +215,8 @@ class _CourierTipSheetState extends State<CourierTipSheet> {
 
             // Submit Button
             AppButton(
-              label: 'Send +\$${_selectedTip.toStringAsFixed(2)} Tip & Compliments',
+              label:
+                  'Send +\$${_selectedTip.toStringAsFixed(2)} Tip & Compliments',
               icon: const Icon(Icons.favorite_rounded, size: 18),
               onPressed: _submitExtraTip,
             ),

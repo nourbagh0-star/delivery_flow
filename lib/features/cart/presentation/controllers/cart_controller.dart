@@ -35,10 +35,14 @@ class CartController extends ChangeNotifier {
   static double _roundToCents(double value) => (value * 100).round() / 100;
 
   void addItem(CartItem item) {
-    final existingIndex = _items.indexWhere((i) =>
-        i.id == item.id &&
-        listEquals(i.selectedModifiers.map((m) => m.id).toList()..sort(),
-            item.selectedModifiers.map((m) => m.id).toList()..sort()));
+    final existingIndex = _items.indexWhere(
+      (i) =>
+          i.id == item.id &&
+          listEquals(
+            i.selectedModifiers.map((m) => m.id).toList()..sort(),
+            item.selectedModifiers.map((m) => m.id).toList()..sort(),
+          ),
+    );
 
     if (existingIndex != -1) {
       final current = _items[existingIndex];
@@ -147,7 +151,8 @@ class CartController extends ChangeNotifier {
       const CartItem(
         id: 'item_1',
         name: 'Truffle & Bacon Wagyu Burger',
-        description: 'Double smashed wagyu patties, smoked gouda, black truffle mayo',
+        description:
+            'Double smashed wagyu patties, smoked gouda, black truffle mayo',
         basePrice: 16.50,
         imageUrl: '',
         quantity: 2,
@@ -159,7 +164,8 @@ class CartController extends ChangeNotifier {
       const CartItem(
         id: 'item_2',
         name: 'Parmesan Herb Truffle Fries',
-        description: 'Crispy skin-on russet potatoes with rosemary and truffle oil',
+        description:
+            'Crispy skin-on russet potatoes with rosemary and truffle oil',
         basePrice: 7.00,
         imageUrl: '',
         quantity: 1,

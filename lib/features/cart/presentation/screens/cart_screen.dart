@@ -53,11 +53,17 @@ class _CartScreenState extends State<CartScreen> {
             TextButton(
               onPressed: () {
                 _cart.clearCart();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Cart cleared')),
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(const SnackBar(content: Text('Cart cleared')));
               },
-              child: const Text('Clear', style: TextStyle(color: AppColors.statusError, fontWeight: FontWeight.w600)),
+              child: const Text(
+                'Clear',
+                style: TextStyle(
+                  color: AppColors.statusError,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
         ],
       ),
@@ -68,14 +74,21 @@ class _CartScreenState extends State<CartScreen> {
               children: [
                 // Restaurant Header Pill
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.primaryLight,
                     borderRadius: AppDimensions.roundedMedium,
                   ),
                   child: const Row(
                     children: [
-                      Icon(Icons.storefront_rounded, color: AppColors.primary, size: 20),
+                      Icon(
+                        Icons.storefront_rounded,
+                        color: AppColors.primary,
+                        size: 20,
+                      ),
                       SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -83,11 +96,18 @@ class _CartScreenState extends State<CartScreen> {
                           children: [
                             Text(
                               'Artisan Burger Co.',
-                              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: AppColors.primaryDark),
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                                color: AppColors.primaryDark,
+                              ),
                             ),
                             Text(
                               'Delivering to Apt 4B, 102 Sunset Blvd',
-                              style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -99,7 +119,10 @@ class _CartScreenState extends State<CartScreen> {
 
                 // Group Order Banner
                 AppCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
                   child: Row(
                     children: [
                       Container(
@@ -127,13 +150,19 @@ class _CartScreenState extends State<CartScreen> {
                               _group.isGroupOrderActive
                                   ? 'Group Order: ${_group.session!.groupCode}'
                                   : 'Ordering with friends?',
-                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
                             ),
                             Text(
                               _group.isGroupOrderActive
                                   ? '${_group.session!.members.length} members • ${_group.session!.totalItemsCount} items'
                                   : 'Start a group cart to split the bill',
-                              style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -142,22 +171,32 @@ class _CartScreenState extends State<CartScreen> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
                           minimumSize: Size.zero,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                           elevation: 0,
                         ),
                         onPressed: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => const GroupOrderScreen(restaurantName: 'Artisan Burger Co.'),
+                              builder: (_) => const GroupOrderScreen(
+                                restaurantName: 'Artisan Burger Co.',
+                              ),
                             ),
                           );
                         },
                         child: Text(
                           _group.isGroupOrderActive ? 'Manage' : 'Start Group',
-                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 11),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 11,
+                          ),
                         ),
                       ),
                     ],
@@ -185,21 +224,33 @@ class _CartScreenState extends State<CartScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(item.name, style: AppTypography.titleSmall),
+                                    Text(
+                                      item.name,
+                                      style: AppTypography.titleSmall,
+                                    ),
                                     if (item.selectedModifiers.isNotEmpty) ...[
                                       const SizedBox(height: 4),
                                       Wrap(
                                         spacing: 6,
-                                        children: item.selectedModifiers.map((m) {
+                                        children: item.selectedModifiers.map((
+                                          m,
+                                        ) {
                                           return Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                              vertical: 2,
+                                            ),
                                             decoration: BoxDecoration(
                                               color: const Color(0xFFF3F4F6),
-                                              borderRadius: BorderRadius.circular(4),
+                                              borderRadius:
+                                                  BorderRadius.circular(4),
                                             ),
                                             child: Text(
                                               '+ ${m.name} (\$${m.price.toStringAsFixed(2)})',
-                                              style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                              style: const TextStyle(
+                                                fontSize: 11,
+                                                color: AppColors.textSecondary,
+                                              ),
                                             ),
                                           );
                                         }).toList(),
@@ -209,7 +260,11 @@ class _CartScreenState extends State<CartScreen> {
                                       const SizedBox(height: 4),
                                       Text(
                                         'Note: ${item.specialInstructions}',
-                                        style: const TextStyle(fontSize: 11, fontStyle: FontStyle.italic, color: AppColors.textMuted),
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          fontStyle: FontStyle.italic,
+                                          color: AppColors.textMuted,
+                                        ),
                                       ),
                                     ],
                                   ],
@@ -235,35 +290,64 @@ class _CartScreenState extends State<CartScreen> {
                                 decoration: BoxDecoration(
                                   color: AppColors.backgroundLight,
                                   borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: AppColors.borderLight),
+                                  border: Border.all(
+                                    color: AppColors.borderLight,
+                                  ),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     IconButton(
-                                      icon: const Icon(Icons.remove_rounded, size: 16),
+                                      icon: const Icon(
+                                        Icons.remove_rounded,
+                                        size: 16,
+                                      ),
                                       padding: EdgeInsets.zero,
-                                      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                                      onPressed: () => _cart.updateQuantity(index, item.quantity - 1),
+                                      constraints: const BoxConstraints(
+                                        minWidth: 32,
+                                        minHeight: 32,
+                                      ),
+                                      onPressed: () => _cart.updateQuantity(
+                                        index,
+                                        item.quantity - 1,
+                                      ),
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8.0,
+                                      ),
                                       child: Text(
                                         '${item.quantity}',
-                                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                                        style: const TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w700,
+                                        ),
                                       ),
                                     ),
                                     IconButton(
-                                      icon: const Icon(Icons.add_rounded, size: 16),
+                                      icon: const Icon(
+                                        Icons.add_rounded,
+                                        size: 16,
+                                      ),
                                       padding: EdgeInsets.zero,
-                                      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                                      onPressed: () => _cart.updateQuantity(index, item.quantity + 1),
+                                      constraints: const BoxConstraints(
+                                        minWidth: 32,
+                                        minHeight: 32,
+                                      ),
+                                      onPressed: () => _cart.updateQuantity(
+                                        index,
+                                        item.quantity + 1,
+                                      ),
                                     ),
                                   ],
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.delete_outline_rounded, size: 20, color: AppColors.textMuted),
+                                icon: const Icon(
+                                  Icons.delete_outline_rounded,
+                                  size: 20,
+                                  color: AppColors.textMuted,
+                                ),
                                 onPressed: () => _cart.removeItem(index),
                               ),
                             ],
@@ -294,7 +378,9 @@ class _CartScreenState extends State<CartScreen> {
                     if (!success) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Invalid code. Try "SAVE5" or "DELIVERYFREE"'),
+                          content: Text(
+                            'Invalid code. Try "SAVE5" or "DELIVERYFREE"',
+                          ),
                           backgroundColor: AppColors.statusError,
                         ),
                       );
@@ -309,25 +395,51 @@ class _CartScreenState extends State<CartScreen> {
                 AppCard(
                   child: Column(
                     children: [
-                      _buildCostRow('Subtotal', '\$${_cart.subtotal.toStringAsFixed(2)}'),
+                      _buildCostRow(
+                        'Subtotal',
+                        '\$${_cart.subtotal.toStringAsFixed(2)}',
+                      ),
                       const SizedBox(height: 6),
-                      _buildCostRow('Delivery Fee', '\$${_cart.deliveryFee.toStringAsFixed(2)}'),
+                      _buildCostRow(
+                        'Delivery Fee',
+                        '\$${_cart.deliveryFee.toStringAsFixed(2)}',
+                      ),
                       const SizedBox(height: 6),
-                      _buildCostRow('Estimated Taxes & Fees', '\$${_cart.serviceFee.toStringAsFixed(2)}'),
+                      _buildCostRow(
+                        'Estimated Taxes & Fees',
+                        '\$${_cart.serviceFee.toStringAsFixed(2)}',
+                      ),
                       const SizedBox(height: 6),
-                      _buildCostRow('Courier Tip', '\$${_cart.tip.toStringAsFixed(2)}'),
+                      _buildCostRow(
+                        'Courier Tip',
+                        '\$${_cart.tip.toStringAsFixed(2)}',
+                      ),
                       if (_cart.promoDiscount > 0) ...[
                         const SizedBox(height: 6),
-                        _buildCostRow('Promo Discount', '-\$${_cart.promoDiscount.toStringAsFixed(2)}', isDiscount: true),
+                        _buildCostRow(
+                          'Promo Discount',
+                          '-\$${_cart.promoDiscount.toStringAsFixed(2)}',
+                          isDiscount: true,
+                        ),
                       ],
                       const Divider(height: 24),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Grand Total', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                          const Text(
+                            'Grand Total',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
                           Text(
                             '\$${_cart.grandTotal.toStringAsFixed(2)}',
-                            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.primary),
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.primary,
+                            ),
                           ),
                         ],
                       ),
@@ -349,14 +461,13 @@ class _CartScreenState extends State<CartScreen> {
               ),
               child: SafeArea(
                 child: AppButton(
-                  label: 'Proceed to Checkout • \$${_cart.grandTotal.toStringAsFixed(2)}',
+                  label:
+                      'Proceed to Checkout • \$${_cart.grandTotal.toStringAsFixed(2)}',
                   icon: const Icon(Icons.arrow_forward_rounded, size: 18),
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (_) => const CheckoutScreen(),
-                      ),
+                      MaterialPageRoute(builder: (_) => const CheckoutScreen()),
                     );
                   },
                 ),
@@ -369,7 +480,10 @@ class _CartScreenState extends State<CartScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+        ),
         Text(
           value,
           style: TextStyle(
@@ -395,7 +509,11 @@ class _CartScreenState extends State<CartScreen> {
                 color: AppColors.primaryLight,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.shopping_bag_outlined, size: 48, color: AppColors.primary),
+              child: const Icon(
+                Icons.shopping_bag_outlined,
+                size: 48,
+                color: AppColors.primary,
+              ),
             ),
             const SizedBox(height: 20),
             const Text('Your Basket is Empty', style: AppTypography.titleLarge),

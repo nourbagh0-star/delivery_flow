@@ -75,7 +75,11 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
                   color: const Color(0xFFFF8F00),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.electric_bolt_rounded, color: Colors.white, size: 20),
+                child: const Icon(
+                  Icons.electric_bolt_rounded,
+                  color: Colors.white,
+                  size: 20,
+                ),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -84,11 +88,18 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
                   children: [
                     const Text(
                       'DoubleDash™ Multi-Store Add-On',
-                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: Color(0xFFE65100)),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14,
+                        color: Color(0xFFE65100),
+                      ),
                     ),
                     Text(
                       'Courier is at ${session?.primaryStoreName ?? "restaurant"}. Add snacks with \$0 delivery fee!',
-                      style: const TextStyle(fontSize: 11, color: Color(0xFF5D4037)),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF5D4037),
+                      ),
                     ),
                   ],
                 ),
@@ -102,7 +113,11 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.timer_outlined, size: 12, color: Colors.white),
+                    const Icon(
+                      Icons.timer_outlined,
+                      size: 12,
+                      color: Colors.white,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       _controller.formattedRemainingTime,
@@ -138,7 +153,11 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
                     const SizedBox(width: 4),
                     Text(
                       store.name,
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF4E342E)),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF4E342E),
+                      ),
                     ),
                   ],
                 ),
@@ -155,7 +174,9 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
                 backgroundColor: const Color(0xFFE65100),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+                shape: RoundedRectangleBorder(
+                  borderRadius: AppDimensions.roundedMedium,
+                ),
                 elevation: 0,
               ),
               icon: const Icon(Icons.storefront_rounded, size: 18),
@@ -201,7 +222,11 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
                         color: AppColors.statusSuccess.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(Icons.check_circle_rounded, color: AppColors.statusSuccess, size: 18),
+                      child: const Icon(
+                        Icons.check_circle_rounded,
+                        color: AppColors.statusSuccess,
+                        size: 18,
+                      ),
                     ),
                     const SizedBox(width: 8),
                     const Expanded(
@@ -209,7 +234,11 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
                         'Multi-Store Detour Active',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: AppColors.textPrimary),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 13,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
                     ),
                   ],
@@ -224,7 +253,11 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
                 ),
                 child: const Text(
                   'Bundled • \$0 Fee',
-                  style: TextStyle(fontSize: 10, color: Colors.white, fontWeight: FontWeight.w800),
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
             ],
@@ -253,7 +286,11 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
                 ),
                 child: Text(
                   '${item?.emoji ?? "📦"} ${item?.name ?? "Item"} x${entry.value}',
-                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               );
             }).toList(),
@@ -269,12 +306,20 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
             ),
             child: Row(
               children: [
-                const Icon(Icons.route_rounded, size: 16, color: AppColors.primary),
+                const Icon(
+                  Icons.route_rounded,
+                  size: 16,
+                  color: AppColors.primary,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'Stop 1: ${session?.primaryStoreName ?? "Artisan Burger Co."} ➔ Stop 2: ${store?.name ?? "Corner Store"} ➔ Your Door',
-                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                 ),
               ],
@@ -288,14 +333,25 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
               Expanded(
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 8,
+                      horizontal: 4,
+                    ),
                     side: const BorderSide(color: AppColors.borderLight),
-                    shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: AppDimensions.roundedMedium,
+                    ),
                   ),
                   icon: const Icon(Icons.edit_note_rounded, size: 16),
                   label: const FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text('Edit Items', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                    child: Text(
+                      'Edit Items',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                   onPressed: () => DualMerchantHubSheet.show(context),
                 ),
@@ -304,30 +360,51 @@ class _MultiStoreAddOnCardState extends State<MultiStoreAddOnCard> {
               Expanded(
                 child: TextButton.icon(
                   style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 8,
+                      horizontal: 4,
+                    ),
                     foregroundColor: AppColors.statusError,
                   ),
                   icon: const Icon(Icons.close_rounded, size: 16),
                   label: const FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text('Remove Bundle', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                    child: Text(
+                      'Remove Bundle',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                   onPressed: () {
                     showDialog(
                       context: context,
                       builder: (ctx) => AlertDialog(
-                        shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedLarge),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: AppDimensions.roundedLarge,
+                        ),
                         title: const Text('Cancel Bundle Add-On?'),
-                        content: const Text('Remove secondary store items from this delivery run? You will forfeit the \$0 delivery fee waiver.'),
+                        content: const Text(
+                          'Remove secondary store items from this delivery run? You will forfeit the \$0 delivery fee waiver.',
+                        ),
                         actions: [
-                          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Keep Bundle')),
+                          TextButton(
+                            onPressed: () => Navigator.pop(ctx),
+                            child: const Text('Keep Bundle'),
+                          ),
                           ElevatedButton(
-                            style: ElevatedButton.styleFrom(backgroundColor: AppColors.statusError),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.statusError,
+                            ),
                             onPressed: () {
                               _controller.cancelBundle();
                               Navigator.pop(ctx);
                             },
-                            child: const Text('Remove', style: TextStyle(color: Colors.white)),
+                            child: const Text(
+                              'Remove',
+                              style: TextStyle(color: Colors.white),
+                            ),
                           ),
                         ],
                       ),

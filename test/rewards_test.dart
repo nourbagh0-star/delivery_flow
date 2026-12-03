@@ -3,12 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:delivery_flow/features/profile/presentation/screens/rewards_screen.dart';
 
 void main() {
-  testWidgets('RewardsScreen renders VIP gold card and redeemable vouchers', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: RewardsScreen(),
-      ),
-    );
+  testWidgets('RewardsScreen renders VIP gold card and redeemable vouchers', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: RewardsScreen()));
 
     expect(find.text('VIP GOLD TIER'), findsOneWidget);
     expect(find.text('1420'), findsOneWidget);

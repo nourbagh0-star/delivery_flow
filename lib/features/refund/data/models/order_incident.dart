@@ -53,11 +53,7 @@ extension IncidentTypeX on IncidentType {
   }
 }
 
-enum ResolutionOption {
-  walletCredit,
-  originalPayment,
-  priorityRedelivery,
-}
+enum ResolutionOption { walletCredit, originalPayment, priorityRedelivery }
 
 extension ResolutionOptionX on ResolutionOption {
   String get title {
@@ -94,11 +90,7 @@ extension ResolutionOptionX on ResolutionOption {
   }
 }
 
-enum IncidentStatus {
-  resolved,
-  underReview,
-  redeliveryDispatched,
-}
+enum IncidentStatus { resolved, underReview, redeliveryDispatched }
 
 class IncidentAffectedItem {
   final String name;

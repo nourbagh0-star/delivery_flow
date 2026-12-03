@@ -123,7 +123,8 @@ class BundleStore {
           name: 'Double Fudge Brownie Slice',
           price: 4.50,
           emoji: '🍰',
-          description: 'Decadent chocolate brownie topped with chocolate drizzle.',
+          description:
+              'Decadent chocolate brownie topped with chocolate drizzle.',
           category: 'Dessert',
         ),
         BundleItem(
@@ -155,7 +156,8 @@ class BundleStore {
           name: 'Brown Sugar Tiger Milk Tea',
           price: 5.75,
           emoji: '🧋',
-          description: 'Organic whole milk, warm brown sugar pearls, cream mousse.',
+          description:
+              'Organic whole milk, warm brown sugar pearls, cream mousse.',
           category: 'Boba',
         ),
         BundleItem(
@@ -192,8 +194,8 @@ class BundleSession {
     required this.bundleExpiresAt,
     this.isLocked = false,
     this.isAddedToRoute = false,
-  })  : selectedItems = selectedItems ?? {},
-        itemDetails = itemDetails ?? {};
+  }) : selectedItems = selectedItems ?? {},
+       itemDetails = itemDetails ?? {};
 
   int get totalItemsCount =>
       selectedItems.values.fold(0, (sum, count) => sum + count);
@@ -209,8 +211,7 @@ class BundleSession {
     return double.parse(sum.toStringAsFixed(2));
   }
 
-  double get savedDeliveryFee =>
-      secondaryStore?.standardDeliveryFee ?? 3.49;
+  double get savedDeliveryFee => secondaryStore?.standardDeliveryFee ?? 3.49;
 
   bool get isExpired => DateTime.now().isAfter(bundleExpiresAt);
 

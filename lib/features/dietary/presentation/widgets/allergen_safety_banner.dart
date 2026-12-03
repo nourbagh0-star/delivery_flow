@@ -11,10 +11,7 @@ import 'package:delivery_flow/features/dietary/presentation/widgets/allergen_pre
 class AllergenSafetyBanner extends StatefulWidget {
   final bool initiallyExpanded;
 
-  const AllergenSafetyBanner({
-    super.key,
-    this.initiallyExpanded = true,
-  });
+  const AllergenSafetyBanner({super.key, this.initiallyExpanded = true});
 
   @override
   State<AllergenSafetyBanner> createState() => _AllergenSafetyBannerState();
@@ -71,7 +68,11 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
               color: AppColors.primaryLight,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Icon(Icons.health_and_safety_outlined, color: AppColors.primary, size: 20),
+            child: const Icon(
+              Icons.health_and_safety_outlined,
+              color: AppColors.primary,
+              size: 20,
+            ),
           ),
           const SizedBox(width: 12),
           const Expanded(
@@ -84,7 +85,10 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
                 ),
                 Text(
                   'Set allergies to receive automatic safety alerts',
-                  style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ],
             ),
@@ -94,10 +98,19 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               minimumSize: Size.zero,
               side: const BorderSide(color: AppColors.primary),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
+              ),
             ),
             onPressed: () => AllergenPreferenceSheet.show(context),
-            child: const Text('Setup', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary)),
+            child: const Text(
+              'Setup',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
+            ),
           ),
         ],
       ),
@@ -124,7 +137,11 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
               color: Color(0xFFDCFCE7),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 18),
+            child: const Icon(
+              Icons.check_circle_rounded,
+              color: Color(0xFF16A34A),
+              size: 18,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -133,13 +150,20 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
               children: [
                 const Text(
                   'Allergen Safe • 0 Conflicts',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12, color: Color(0xFF15803D)),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                    color: Color(0xFF15803D),
+                  ),
                 ),
                 Text(
                   'Cart verified against: $summary',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 11, color: Color(0xFF166534)),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF166534),
+                  ),
                 ),
               ],
             ),
@@ -150,7 +174,14 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
               minimumSize: Size.zero,
             ),
             onPressed: () => AllergenPreferenceSheet.show(context),
-            child: const Text('Edit', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF15803D))),
+            child: const Text(
+              'Edit',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF15803D),
+              ),
+            ),
           ),
         ],
       ),
@@ -158,10 +189,18 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
   }
 
   Widget _buildConflictWarningCard(List<DietaryConflict> conflicts) {
-    final hasCritical = conflicts.any((c) => c.severity == ConflictSeverity.critical);
-    final borderColor = hasCritical ? const Color(0xFFFCA5A5) : const Color(0xFFFCD34D);
-    final bgColor = hasCritical ? const Color(0xFFFEF2F2) : const Color(0xFFFFFBEB);
-    final iconColor = hasCritical ? AppColors.statusError : const Color(0xFFD97706);
+    final hasCritical = conflicts.any(
+      (c) => c.severity == ConflictSeverity.critical,
+    );
+    final borderColor = hasCritical
+        ? const Color(0xFFFCA5A5)
+        : const Color(0xFFFCD34D);
+    final bgColor = hasCritical
+        ? const Color(0xFFFEF2F2)
+        : const Color(0xFFFFFBEB);
+    final iconColor = hasCritical
+        ? AppColors.statusError
+        : const Color(0xFFD97706);
 
     return Container(
       decoration: BoxDecoration(
@@ -193,7 +232,11 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
                       color: iconColor.withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.warning_amber_rounded, color: iconColor, size: 20),
+                    child: Icon(
+                      Icons.warning_amber_rounded,
+                      color: iconColor,
+                      size: 20,
+                    ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -203,7 +246,9 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
                         Row(
                           children: [
                             Text(
-                              hasCritical ? '⚠️ Allergen Warning' : '⚡ Dietary Alert',
+                              hasCritical
+                                  ? '⚠️ Allergen Warning'
+                                  : '⚡ Dietary Alert',
                               style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 fontSize: 13,
@@ -212,27 +257,43 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
                             ),
                             const SizedBox(width: 6),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 1,
+                              ),
                               decoration: BoxDecoration(
                                 color: iconColor,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text(
                                 '${conflicts.length} ${conflicts.length == 1 ? "item" : "items"}',
-                                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white),
+                                style: const TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
                           ],
                         ),
                         Text(
                           'Conflicts detected with your profile preferences',
-                          style: TextStyle(fontSize: 11, color: iconColor.withValues(alpha: 0.85)),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: iconColor.withValues(alpha: 0.85),
+                          ),
                         ),
                       ],
                     ),
                   ),
                   IconButton(
-                    icon: Icon(_isExpanded ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: iconColor, size: 22),
+                    icon: Icon(
+                      _isExpanded
+                          ? Icons.expand_less_rounded
+                          : Icons.expand_more_rounded,
+                      color: iconColor,
+                      size: 22,
+                    ),
                     onPressed: () => setState(() => _isExpanded = !_isExpanded),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
@@ -249,7 +310,9 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ...conflicts.map((conflict) => _buildConflictItemRow(conflict)),
+                  ...conflicts.map(
+                    (conflict) => _buildConflictItemRow(conflict),
+                  ),
                   const SizedBox(height: 10),
 
                   // Actions row: One-Tap Copy Kitchen Note & Manage Preferences
@@ -259,21 +322,38 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
                         child: OutlinedButton.icon(
                           style: OutlinedButton.styleFrom(
                             backgroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 8,
+                              horizontal: 8,
+                            ),
                             side: BorderSide(color: borderColor),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
-                          icon: const Icon(Icons.copy_rounded, size: 14, color: AppColors.textPrimary),
+                          icon: const Icon(
+                            Icons.copy_rounded,
+                            size: 14,
+                            color: AppColors.textPrimary,
+                          ),
                           label: const Text(
                             'Copy Kitchen Note',
-                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.textPrimary,
+                            ),
                           ),
                           onPressed: () {
-                            final note = _dietary.generateChefAllergyNotes(_cart.items);
+                            final note = _dietary.generateChefAllergyNotes(
+                              _cart.items,
+                            );
                             Clipboard.setData(ClipboardData(text: note));
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text('Chef kitchen allergy notes copied to clipboard!'),
+                                content: Text(
+                                  'Chef kitchen allergy notes copied to clipboard!',
+                                ),
                                 duration: Duration(seconds: 2),
                               ),
                             );
@@ -284,14 +364,27 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
                       OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
                           backgroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 8,
+                            horizontal: 10,
+                          ),
                           side: BorderSide(color: borderColor),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
-                        icon: const Icon(Icons.tune_rounded, size: 14, color: AppColors.primary),
+                        icon: const Icon(
+                          Icons.tune_rounded,
+                          size: 14,
+                          color: AppColors.primary,
+                        ),
                         label: const Text(
                           'Preferences',
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
                         ),
                         onPressed: () => AllergenPreferenceSheet.show(context),
                       ),
@@ -324,34 +417,55 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
               Expanded(
                 child: Text(
                   conflict.itemName,
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                  ),
                 ),
               ),
               Wrap(
                 spacing: 4,
                 children: [
-                  ...conflict.detectedAllergens.map((a) => Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFFEBEE),
-                          borderRadius: BorderRadius.circular(4),
+                  ...conflict.detectedAllergens.map(
+                    (a) => Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFEBEE),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Text(
+                        a.chipText,
+                        style: const TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.statusError,
                         ),
-                        child: Text(
-                          a.chipText,
-                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.statusError),
+                      ),
+                    ),
+                  ),
+                  ...conflict.violatedTags.map(
+                    (t) => Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFEF3C7),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Text(
+                        '${t.emoji} Not ${t.label}',
+                        style: const TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFD97706),
                         ),
-                      )),
-                  ...conflict.violatedTags.map((t) => Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFEF3C7),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          '${t.emoji} Not ${t.label}',
-                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFFD97706)),
-                        ),
-                      )),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ],
@@ -359,13 +473,21 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
           const SizedBox(height: 6),
           Text(
             'Suggested Note: ${conflict.suggestedChefNote}',
-            style: const TextStyle(fontSize: 11, color: AppColors.textSecondary, fontStyle: FontStyle.italic),
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textSecondary,
+              fontStyle: FontStyle.italic,
+            ),
           ),
           if (conflict.recommendedSubstitutions.isNotEmpty) ...[
             const SizedBox(height: 6),
             const Text(
               '1-Tap Safe Substitutions:',
-              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+              ),
             ),
             const SizedBox(height: 4),
             Wrap(
@@ -373,14 +495,25 @@ class _AllergenSafetyBannerState extends State<AllergenSafetyBanner> {
               runSpacing: 4,
               children: conflict.recommendedSubstitutions.take(3).map((sub) {
                 return ActionChip(
-                  avatar: const Icon(Icons.add_task_rounded, size: 12, color: AppColors.primary),
+                  avatar: const Icon(
+                    Icons.add_task_rounded,
+                    size: 12,
+                    color: AppColors.primary,
+                  ),
                   label: Text(sub),
-                  labelStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.primaryDark),
+                  labelStyle: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primaryDark,
+                  ),
                   backgroundColor: AppColors.primaryLight,
                   padding: EdgeInsets.zero,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   onPressed: () {
-                    final applied = _dietary.applySafeSubstitution(conflict.itemId, sub);
+                    final applied = _dietary.applySafeSubstitution(
+                      conflict.itemId,
+                      sub,
+                    );
                     if (applied) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(

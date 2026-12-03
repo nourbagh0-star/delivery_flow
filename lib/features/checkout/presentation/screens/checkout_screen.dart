@@ -104,10 +104,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           base = session.groupSubtotal + _cart.deliveryFee + _cart.serviceFee;
           break;
         case PaymentPolicy.splitEvenly:
-          base = session.splitPerPerson + ((_cart.deliveryFee + _cart.serviceFee) / memberCount);
+          base =
+              session.splitPerPerson +
+              ((_cart.deliveryFee + _cart.serviceFee) / memberCount);
           break;
         case PaymentPolicy.payForSelf:
-          base = (session.members.isNotEmpty ? session.members.first.memberTotal : 0.0) +
+          base =
+              (session.members.isNotEmpty
+                  ? session.members.first.memberTotal
+                  : 0.0) +
               ((_cart.deliveryFee + _cart.serviceFee) / memberCount);
           break;
       }
@@ -120,7 +125,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       base = base * 0.85;
     }
 
-    final tierAdj = !_isScheduled ? EcoDispatchController.instance.currentTierAdjustment : 0.0;
+    final tierAdj = !_isScheduled
+        ? EcoDispatchController.instance.currentTierAdjustment
+        : 0.0;
     final total = base + tierAdj;
     return total > 0 ? total : 0.0;
   }
@@ -139,7 +146,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         : null;
 
     if (_isScheduled) {
-      final scheduledDate = DateTime.now().add(Duration(days: _selectedDayIndex));
+      final scheduledDate = DateTime.now().add(
+        Duration(days: _selectedDayIndex),
+      );
       ScheduleController.instance.scheduleOrder(
         restaurantName: 'Artisan Burger Co.',
         restaurantAddress: '742 Evergreen Terrace',
@@ -162,15 +171,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       method: SafeDropController.instance.currentSession.method,
       requiresPin: SafeDropController.instance.currentSession.requiresPin,
       gateCode: SafeDropController.instance.currentSession.gateCode,
-      customInstructions: SafeDropController.instance.currentSession.customInstructions,
+      customInstructions:
+          SafeDropController.instance.currentSession.customInstructions,
       doNotRingBell: SafeDropController.instance.currentSession.doNotRingBell,
     );
 
     // Record eco impact analytics
-    EcoDispatchController.instance.recordCompletedOrder(EcoDispatchController.instance.selectedTier);
+    EcoDispatchController.instance.recordCompletedOrder(
+      EcoDispatchController.instance.selectedTier,
+    );
 
     // Register active order receipt for digital VAT invoice
-    final paymentTitle = '${_paymentMethods[_selectedPaymentIndex]['title']} (${_paymentMethods[_selectedPaymentIndex]['subtitle']})';
+    final paymentTitle =
+        '${_paymentMethods[_selectedPaymentIndex]['title']} (${_paymentMethods[_selectedPaymentIndex]['subtitle']})';
     ReceiptController.instance.addReceipt(
       OrderReceipt(
         orderId: '#DF-8924',
@@ -183,13 +196,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         paymentMethod: paymentTitle,
         items: _cart.items.isNotEmpty
             ? _cart.items
-                .map((i) => OrderReceiptItem(
+                  .map(
+                    (i) => OrderReceiptItem(
                       name: i.name,
                       quantity: i.quantity,
                       unitPrice: i.basePrice,
-                      modifiers: i.selectedModifiers.map((m) => m.name).toList(),
-                    ))
-                .toList()
+                      modifiers: i.selectedModifiers
+                          .map((m) => m.name)
+                          .toList(),
+                    ),
+                  )
+                  .toList()
             : const [
                 OrderReceiptItem(
                   name: 'Truffle & Bacon Wagyu Burger',
@@ -203,13 +220,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   unitPrice: 7.00,
                 ),
               ],
-        subtotal: isGroup ? (groupSession?.groupSubtotal ?? _cart.subtotal) : _cart.subtotal,
+        subtotal: isGroup
+            ? (groupSession?.groupSubtotal ?? _cart.subtotal)
+            : _cart.subtotal,
         deliveryFee: _cart.deliveryFee,
         serviceFee: _cart.serviceFee,
         tip: _cart.tip,
-        discount: _cart.promoDiscount +
+        discount:
+            _cart.promoDiscount +
             (_repeatWeekly ? _cart.grandTotal * 0.15 : 0.0) +
-            (!_isScheduled && EcoDispatchController.instance.isEcoSaver ? 1.50 : 0.0),
+            (!_isScheduled && EcoDispatchController.instance.isEcoSaver
+                ? 1.50
+                : 0.0),
       ),
     );
 
@@ -217,10 +239,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     String notifMessage;
     if (isGroup) {
       notifTitle = 'Group Order Placed! 👥';
-      notifMessage = 'Group order ${groupSession?.groupCode} with ${groupSession?.members.length} members confirmed at Artisan Burger Co.';
+      notifMessage =
+          'Group order ${groupSession?.groupCode} with ${groupSession?.members.length} members confirmed at Artisan Burger Co.';
     } else if (_isScheduled) {
-      notifTitle = _repeatWeekly ? 'Meal Subscription Active! 🍱' : 'Order Scheduled! 🗓️';
-      notifMessage = 'Your order with Artisan Burger Co. is set for $scheduledSummary.';
+      notifTitle = _repeatWeekly
+          ? 'Meal Subscription Active! 🍱'
+          : 'Order Scheduled! 🗓️';
+      notifMessage =
+          'Your order with Artisan Burger Co. is set for $scheduledSummary.';
     } else {
       notifTitle = 'Order Confirmed! 🍔';
       notifMessage = 'Artisan Burger Co. has begun preparing your food.';
@@ -255,16 +281,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               decoration: BoxDecoration(
                 color: isGroup
                     ? const Color(0xFFF3E5F5)
-                    : (_isScheduled ? const Color(0xFFE3F2FD) : const Color(0xFFE8F5E9)),
+                    : (_isScheduled
+                          ? const Color(0xFFE3F2FD)
+                          : const Color(0xFFE8F5E9)),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 isGroup
                     ? Icons.groups_rounded
-                    : (_isScheduled ? Icons.calendar_today_rounded : Icons.check_circle_rounded),
+                    : (_isScheduled
+                          ? Icons.calendar_today_rounded
+                          : Icons.check_circle_rounded),
                 color: isGroup
                     ? const Color(0xFF8E24AA)
-                    : (_isScheduled ? const Color(0xFF1976D2) : AppColors.statusSuccess),
+                    : (_isScheduled
+                          ? const Color(0xFF1976D2)
+                          : AppColors.statusSuccess),
                 size: 40,
               ),
             ),
@@ -272,7 +304,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             Text(
               isGroup
                   ? 'Group Order Placed!'
-                  : (_isScheduled ? (_repeatWeekly ? 'Meal Plan Subscribed!' : 'Order Scheduled!') : 'Order Confirmed!'),
+                  : (_isScheduled
+                        ? (_repeatWeekly
+                              ? 'Meal Plan Subscribed!'
+                              : 'Order Scheduled!')
+                        : 'Order Confirmed!'),
               style: AppTypography.displayMedium,
             ),
             const SizedBox(height: 8),
@@ -280,10 +316,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               isGroup
                   ? 'Group ${groupSession?.groupCode} with ${groupSession?.members.length} friends (${groupSession?.totalItemsCount} items) has been received.'
                   : (_isScheduled
-                      ? 'Artisan Burger Co. will prepare your order for delivery on $scheduledSummary.'
-                      : 'Artisan Burger Co. has received your order and started cooking.'),
+                        ? 'Artisan Burger Co. will prepare your order for delivery on $scheduledSummary.'
+                        : 'Artisan Burger Co. has received your order and started cooking.'),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 14,
+              ),
             ),
             const SizedBox(height: 24),
             Row(
@@ -292,11 +331,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   child: OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: AppDimensions.roundedMedium,
+                      ),
                       side: const BorderSide(color: AppColors.borderLight),
                     ),
                     icon: const Icon(Icons.receipt_long_rounded, size: 16),
-                    label: const Text('Receipt', style: TextStyle(fontWeight: FontWeight.w700)),
+                    label: const Text(
+                      'Receipt',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
                     onPressed: () {
                       _cart.clearCart();
                       _group.cancelGroupOrder();
@@ -304,7 +348,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const OrderReceiptScreen(orderId: '#DF-8924'),
+                          builder: (_) =>
+                              const OrderReceiptScreen(orderId: '#DF-8924'),
                         ),
                       );
                     },
@@ -316,17 +361,24 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: AppDimensions.roundedMedium,
+                      ),
                     ),
                     onPressed: () {
                       _cart.clearCart();
                       _group.cancelGroupOrder();
                       Navigator.of(ctx).pop(); // dismiss modal
-                      Navigator.of(context).popUntil((route) => route.isFirst); // back to root tracking screen
+                      Navigator.of(context).popUntil(
+                        (route) => route.isFirst,
+                      ); // back to root tracking screen
                     },
                     child: Text(
                       _isScheduled ? 'Done' : 'Track Live',
-                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
@@ -340,12 +392,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     side: const BorderSide(color: Color(0xFF1976D2)),
-                    shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: AppDimensions.roundedMedium,
+                    ),
                   ),
-                  icon: const Icon(Icons.calendar_month_rounded, size: 18, color: Color(0xFF1976D2)),
+                  icon: const Icon(
+                    Icons.calendar_month_rounded,
+                    size: 18,
+                    color: Color(0xFF1976D2),
+                  ),
                   label: const Text(
                     'View in Scheduled Deliveries Hub',
-                    style: TextStyle(color: Color(0xFF1976D2), fontWeight: FontWeight.w700, fontSize: 13),
+                    style: TextStyle(
+                      color: Color(0xFF1976D2),
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                    ),
                   ),
                   onPressed: () {
                     _cart.clearCart();
@@ -353,7 +415,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     Navigator.of(ctx).pop();
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const ScheduledDeliveriesHubScreen()),
+                      MaterialPageRoute(
+                        builder: (_) => const ScheduledDeliveriesHubScreen(),
+                      ),
                     );
                   },
                 ),
@@ -378,7 +442,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const ScheduledDeliveriesHubScreen()),
+                MaterialPageRoute(
+                  builder: (_) => const ScheduledDeliveriesHubScreen(),
+                ),
               );
             },
           ),
@@ -404,23 +470,38 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.groups_rounded, color: Color(0xFF7B1FA2), size: 20),
+                          const Icon(
+                            Icons.groups_rounded,
+                            color: Color(0xFF7B1FA2),
+                            size: 20,
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             'Group Order: ${_group.session!.groupCode}',
-                            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: Color(0xFF4A148C)),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 13,
+                              color: Color(0xFF4A148C),
+                            ),
                           ),
                         ],
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
                           _group.session!.paymentPolicy.label,
-                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF7B1FA2)),
+                          style: const TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF7B1FA2),
+                          ),
                         ),
                       ),
                     ],
@@ -428,7 +509,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   const SizedBox(height: 6),
                   Text(
                     '${_group.session!.members.length} members • ${_group.session!.totalItemsCount} items • Subtotal: \$${_group.session!.groupSubtotal.toStringAsFixed(2)}',
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF6A1B9A)),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF6A1B9A),
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Wrap(
@@ -438,10 +522,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       return Chip(
                         avatar: CircleAvatar(
                           backgroundColor: m.avatarColor,
-                          child: Text(m.name[0], style: const TextStyle(fontSize: 10, color: Colors.white, fontWeight: FontWeight.w700)),
+                          child: Text(
+                            m.name[0],
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                         ),
-                        label: Text('${m.name} (\$${m.memberTotal.toStringAsFixed(2)})'),
-                        labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                        label: Text(
+                          '${m.name} (\$${m.memberTotal.toStringAsFixed(2)})',
+                        ),
+                        labelStyle: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
                         backgroundColor: Colors.white,
                         padding: EdgeInsets.zero,
                         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -461,13 +557,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               const Text('Delivery Address', style: AppTypography.titleMedium),
               TextButton.icon(
                 style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                icon: const Icon(Icons.add_location_alt_outlined, size: 16, color: AppColors.primary),
-                label: const Text('Manage', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12, color: AppColors.primary)),
+                icon: const Icon(
+                  Icons.add_location_alt_outlined,
+                  size: 16,
+                  color: AppColors.primary,
+                ),
+                label: const Text(
+                  'Manage',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                    color: AppColors.primary,
+                  ),
+                ),
                 onPressed: () {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => const SavedAddressesScreen(isSelectionMode: true),
+                      builder: (_) =>
+                          const SavedAddressesScreen(isSelectionMode: true),
                     ),
                   );
                 },
@@ -480,8 +588,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               children: [
                 ...(() {
                   final active = _addressController.activeAddress;
-                  final others = _addressController.addresses.where((a) => a.id != active.id).toList();
-                  final displayed = [active, if (others.isNotEmpty) others.first];
+                  final others = _addressController.addresses
+                      .where((a) => a.id != active.id)
+                      .toList();
+                  final displayed = [
+                    active,
+                    if (others.isNotEmpty) others.first,
+                  ];
                   return List.generate(displayed.length, (index) {
                     final addr = displayed[index];
                     final isSelected = active.id == addr.id;
@@ -499,7 +612,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: isSelected ? AppColors.primary : AppColors.borderLight,
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : AppColors.borderLight,
                                   width: isSelected ? 6 : 2,
                                 ),
                               ),
@@ -511,18 +626,39 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 children: [
                                   Row(
                                     children: [
-                                      Text(addr.type.iconEmoji, style: const TextStyle(fontSize: 14)),
+                                      Text(
+                                        addr.type.iconEmoji,
+                                        style: const TextStyle(fontSize: 14),
+                                      ),
                                       const SizedBox(width: 6),
-                                      Text(addr.label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                                      Text(
+                                        addr.label,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 14,
+                                        ),
+                                      ),
                                       if (isSelected) ...[
                                         const SizedBox(width: 8),
                                         Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 6,
+                                            vertical: 2,
+                                          ),
                                           decoration: BoxDecoration(
                                             color: AppColors.primaryLight,
-                                            borderRadius: BorderRadius.circular(4),
+                                            borderRadius: BorderRadius.circular(
+                                              4,
+                                            ),
                                           ),
-                                          child: const Text('Selected', style: TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.w700)),
+                                          child: const Text(
+                                            'Selected',
+                                            style: TextStyle(
+                                              fontSize: 10,
+                                              color: AppColors.primary,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
                                         ),
                                       ],
                                     ],
@@ -532,25 +668,43 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                     addr.fullAddress,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.textSecondary,
+                                    ),
                                   ),
                                   const SizedBox(height: 4),
                                   Row(
                                     children: [
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 6,
+                                          vertical: 2,
+                                        ),
                                         decoration: BoxDecoration(
                                           color: AppColors.backgroundLight,
-                                          borderRadius: BorderRadius.circular(4),
+                                          borderRadius: BorderRadius.circular(
+                                            4,
+                                          ),
                                         ),
                                         child: Text(
                                           addr.dropOffPreference.badge,
-                                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
+                                          style: const TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w600,
+                                          ),
                                         ),
                                       ),
-                                      if (addr.gateCode != null && addr.gateCode!.isNotEmpty) ...[
+                                      if (addr.gateCode != null &&
+                                          addr.gateCode!.isNotEmpty) ...[
                                         const SizedBox(width: 6),
-                                        Text('Gate: ${addr.gateCode}', style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
+                                        Text(
+                                          'Gate: ${addr.gateCode}',
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            color: AppColors.textMuted,
+                                          ),
+                                        ),
                                       ],
                                     ],
                                   ),
@@ -570,7 +724,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const SavedAddressesScreen(isSelectionMode: true),
+                          builder: (_) =>
+                              const SavedAddressesScreen(isSelectionMode: true),
                         ),
                       );
                     },
@@ -581,10 +736,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         children: [
                           Text(
                             '+ ${_addressController.addresses.length - 2} more saved locations',
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.primary,
+                            ),
                           ),
                           const SizedBox(width: 4),
-                          const Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.primary),
+                          const Icon(
+                            Icons.chevron_right_rounded,
+                            size: 16,
+                            color: AppColors.primary,
+                          ),
                         ],
                       ),
                     ),
@@ -637,7 +800,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Select Delivery Date', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                  const Text(
+                    'Select Delivery Date',
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                  ),
                   const SizedBox(height: 8),
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
@@ -651,19 +817,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             selected: isSel,
                             selectedColor: AppColors.primary,
                             labelStyle: TextStyle(
-                              color: isSel ? Colors.white : AppColors.textPrimary,
+                              color: isSel
+                                  ? Colors.white
+                                  : AppColors.textPrimary,
                               fontWeight: FontWeight.w700,
                               fontSize: 12,
                             ),
                             backgroundColor: AppColors.surfaceLight,
-                            onSelected: (_) => setState(() => _selectedDayIndex = idx),
+                            onSelected: (_) =>
+                                setState(() => _selectedDayIndex = idx),
                           ),
                         );
                       }),
                     ),
                   ),
                   const SizedBox(height: 14),
-                  const Text('Select Delivery Window', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                  const Text(
+                    'Select Delivery Window',
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                  ),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -680,7 +852,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           fontSize: 12,
                         ),
                         backgroundColor: AppColors.surfaceLight,
-                        onSelected: (_) => setState(() => _selectedTimeSlotIndex = idx),
+                        onSelected: (_) =>
+                            setState(() => _selectedTimeSlotIndex = idx),
                       );
                     }),
                   ),
@@ -692,18 +865,28 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     children: [
                       const Row(
                         children: [
-                          Icon(Icons.repeat_rounded, size: 18, color: Color(0xFF7B1FA2)),
+                          Icon(
+                            Icons.repeat_rounded,
+                            size: 18,
+                            color: Color(0xFF7B1FA2),
+                          ),
                           SizedBox(width: 8),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 'Repeat Weekly',
-                                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13,
+                                ),
                               ),
                               Text(
                                 'Save 15% on recurring subscription',
-                                style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: AppColors.textSecondary,
+                                ),
                               ),
                             ],
                           ),
@@ -718,42 +901,51 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   ),
                   if (_repeatWeekly) ...[
                     const SizedBox(height: 10),
-                    const Text('Recurring Delivery Days', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
+                    const Text(
+                      'Recurring Delivery Days',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                      ),
+                    ),
                     const SizedBox(height: 6),
                     Wrap(
                       spacing: 6,
-                      children: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) {
-                        final isSel = _recurringDays.contains(day);
-                        return FilterChip(
-                          label: Text(day),
-                          selected: isSel,
-                          selectedColor: const Color(0xFFE1BEE7),
-                          checkmarkColor: const Color(0xFF7B1FA2),
-                          labelStyle: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: isSel ? const Color(0xFF4A148C) : AppColors.textPrimary,
-                          ),
-                          onSelected: (selected) {
-                            setState(() {
-                              if (selected) {
-                                _recurringDays.add(day);
-                              } else if (_recurringDays.length > 1) {
-                                _recurringDays.remove(day);
-                              }
-                            });
-                          },
-                        );
-                      }).toList(),
+                      children:
+                          ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(
+                            (day) {
+                              final isSel = _recurringDays.contains(day);
+                              return FilterChip(
+                                label: Text(day),
+                                selected: isSel,
+                                selectedColor: const Color(0xFFE1BEE7),
+                                checkmarkColor: const Color(0xFF7B1FA2),
+                                labelStyle: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: isSel
+                                      ? const Color(0xFF4A148C)
+                                      : AppColors.textPrimary,
+                                ),
+                                onSelected: (selected) {
+                                  setState(() {
+                                    if (selected) {
+                                      _recurringDays.add(day);
+                                    } else if (_recurringDays.length > 1) {
+                                      _recurringDays.remove(day);
+                                    }
+                                  });
+                                },
+                              );
+                            },
+                          ).toList(),
                     ),
                   ],
                 ],
               ),
             ),
           ] else ...[
-            DeliverySpeedTierSelector(
-              onTierChanged: (_) => setState(() {}),
-            ),
+            DeliverySpeedTierSelector(onTierChanged: (_) => setState(() {})),
           ],
 
           const SizedBox(height: 20),
@@ -777,14 +969,30 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 6.0),
                     child: Row(
                       children: [
-                        Icon(payment['icon'] as IconData, size: 24, color: AppColors.textPrimary),
+                        Icon(
+                          payment['icon'] as IconData,
+                          size: 24,
+                          color: AppColors.textPrimary,
+                        ),
                         const SizedBox(width: 14),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(payment['title'] as String, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                              Text(payment['subtitle'] as String, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                              Text(
+                                payment['title'] as String,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                payment['subtitle'] as String,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -794,7 +1002,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: isSelected ? AppColors.primary : AppColors.borderLight,
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : AppColors.borderLight,
                               width: isSelected ? 6 : 2,
                             ),
                           ),
@@ -817,13 +1027,29 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.eco_outlined, color: AppColors.statusSuccess, size: 22),
+                    Icon(
+                      Icons.eco_outlined,
+                      color: AppColors.statusSuccess,
+                      size: 22,
+                    ),
                     SizedBox(width: 12),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Include Cutlery & Napkins', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
-                        Text('Zero plastic waste initiative', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text(
+                          'Include Cutlery & Napkins',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 13,
+                          ),
+                        ),
+                        Text(
+                          'Zero plastic waste initiative',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -849,19 +1075,38 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ] else ...[
                   ..._buildStandardOrderBreakdownRows(),
                 ],
-                if (!_isScheduled && EcoDispatchController.instance.isEcoSaver) ...[
+                if (!_isScheduled &&
+                    EcoDispatchController.instance.isEcoSaver) ...[
                   const SizedBox(height: 6),
                   const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.eco_rounded, size: 14, color: Color(0xFF16A34A)),
+                          Icon(
+                            Icons.eco_rounded,
+                            size: 14,
+                            color: Color(0xFF16A34A),
+                          ),
                           SizedBox(width: 4),
-                          Text('Eco-Saver Green Discount', style: TextStyle(fontSize: 13, color: Color(0xFF16A34A), fontWeight: FontWeight.w600)),
+                          Text(
+                            'Eco-Saver Green Discount',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Color(0xFF16A34A),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ],
                       ),
-                      Text('-\$1.50', style: TextStyle(fontSize: 13, color: Color(0xFF16A34A), fontWeight: FontWeight.w700)),
+                      Text(
+                        '-\$1.50',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Color(0xFF16A34A),
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -872,12 +1117,30 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.electric_bolt_rounded, size: 14, color: Color(0xFFD97706)),
+                          Icon(
+                            Icons.electric_bolt_rounded,
+                            size: 14,
+                            color: Color(0xFFD97706),
+                          ),
                           SizedBox(width: 4),
-                          Text('Direct Rush Priority', style: TextStyle(fontSize: 13, color: Color(0xFFD97706), fontWeight: FontWeight.w600)),
+                          Text(
+                            'Direct Rush Priority',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Color(0xFFD97706),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ],
                       ),
-                      Text('+\$2.49', style: TextStyle(fontSize: 13, color: Color(0xFFD97706), fontWeight: FontWeight.w700)),
+                      Text(
+                        '+\$2.49',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Color(0xFFD97706),
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -889,17 +1152,26 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   children: [
                     Text(
                       _group.isGroupOrderActive
-                          ? (_group.session!.paymentPolicy == PaymentPolicy.hostPaysAll
-                              ? 'Total to Pay (Host)'
-                              : _group.session!.paymentPolicy == PaymentPolicy.splitEvenly
-                                  ? 'Total to Pay (Split)'
-                                  : 'Total to Pay (Your Share)')
+                          ? (_group.session!.paymentPolicy ==
+                                    PaymentPolicy.hostPaysAll
+                                ? 'Total to Pay (Host)'
+                                : _group.session!.paymentPolicy ==
+                                      PaymentPolicy.splitEvenly
+                                ? 'Total to Pay (Split)'
+                                : 'Total to Pay (Your Share)')
                           : 'Total to Pay',
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                     Text(
                       '\$${_finalTotal.toStringAsFixed(2)}',
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.primary),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ],
                 ),
@@ -958,12 +1230,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
-                      color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
+                      color: isSelected
+                          ? AppColors.primaryDark
+                          : AppColors.textPrimary,
                     ),
                   ),
                   Text(
                     subtitle,
-                    style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -978,10 +1255,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return [
       _buildBreakdownRow('Subtotal', '\$${_cart.subtotal.toStringAsFixed(2)}'),
       const SizedBox(height: 6),
-      _buildBreakdownRow('Delivery Fee', '\$${_cart.deliveryFee.toStringAsFixed(2)}'),
+      _buildBreakdownRow(
+        'Delivery Fee',
+        '\$${_cart.deliveryFee.toStringAsFixed(2)}',
+      ),
       if (_cart.serviceFee > 0) ...[
         const SizedBox(height: 6),
-        _buildBreakdownRow('Estimated Taxes & Service Fee', '\$${_cart.serviceFee.toStringAsFixed(2)}'),
+        _buildBreakdownRow(
+          'Estimated Taxes & Service Fee',
+          '\$${_cart.serviceFee.toStringAsFixed(2)}',
+        ),
       ],
       if (_cart.tip > 0) ...[
         const SizedBox(height: 6),
@@ -1014,35 +1297,66 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     switch (session.paymentPolicy) {
       case PaymentPolicy.hostPaysAll:
         return [
-          _buildBreakdownRow('Group Subtotal (${session.members.length} members)', '\$${session.groupSubtotal.toStringAsFixed(2)}'),
+          _buildBreakdownRow(
+            'Group Subtotal (${session.members.length} members)',
+            '\$${session.groupSubtotal.toStringAsFixed(2)}',
+          ),
           const SizedBox(height: 6),
-          _buildBreakdownRow('Delivery Fee', '\$${_cart.deliveryFee.toStringAsFixed(2)}'),
+          _buildBreakdownRow(
+            'Delivery Fee',
+            '\$${_cart.deliveryFee.toStringAsFixed(2)}',
+          ),
           if (_cart.serviceFee > 0) ...[
             const SizedBox(height: 6),
-            _buildBreakdownRow('Estimated Taxes & Service Fee', '\$${_cart.serviceFee.toStringAsFixed(2)}'),
+            _buildBreakdownRow(
+              'Estimated Taxes & Service Fee',
+              '\$${_cart.serviceFee.toStringAsFixed(2)}',
+            ),
           ],
         ];
       case PaymentPolicy.splitEvenly:
         return [
-          _buildBreakdownRow('Your Equal Share (1 of $memberCount)', '\$${session.splitPerPerson.toStringAsFixed(2)}'),
+          _buildBreakdownRow(
+            'Your Equal Share (1 of $memberCount)',
+            '\$${session.splitPerPerson.toStringAsFixed(2)}',
+          ),
           const SizedBox(height: 6),
-          _buildBreakdownRow('Split Delivery & Fees', '\$${((_cart.deliveryFee + _cart.serviceFee) / memberCount).toStringAsFixed(2)}'),
+          _buildBreakdownRow(
+            'Split Delivery & Fees',
+            '\$${((_cart.deliveryFee + _cart.serviceFee) / memberCount).toStringAsFixed(2)}',
+          ),
         ];
       case PaymentPolicy.payForSelf:
-        final myTotal = session.members.isNotEmpty ? session.members.first.memberTotal : 0.0;
+        final myTotal = session.members.isNotEmpty
+            ? session.members.first.memberTotal
+            : 0.0;
         return [
-          _buildBreakdownRow('Your Items Subtotal', '\$${myTotal.toStringAsFixed(2)}'),
+          _buildBreakdownRow(
+            'Your Items Subtotal',
+            '\$${myTotal.toStringAsFixed(2)}',
+          ),
           const SizedBox(height: 6),
-          _buildBreakdownRow('Split Delivery & Fees', '\$${((_cart.deliveryFee + _cart.serviceFee) / memberCount).toStringAsFixed(2)}'),
+          _buildBreakdownRow(
+            'Split Delivery & Fees',
+            '\$${((_cart.deliveryFee + _cart.serviceFee) / memberCount).toStringAsFixed(2)}',
+          ),
         ];
     }
   }
 
-  Widget _buildBreakdownRow(String label, String value, {Color? color, bool isBold = false}) {
+  Widget _buildBreakdownRow(
+    String label,
+    String value, {
+    Color? color,
+    bool isBold = false,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+        ),
         Text(
           value,
           style: TextStyle(

@@ -11,10 +11,7 @@ import 'package:delivery_flow/features/address/presentation/widgets/add_edit_add
 class SavedAddressesScreen extends StatefulWidget {
   final bool isSelectionMode;
 
-  const SavedAddressesScreen({
-    super.key,
-    this.isSelectionMode = false,
-  });
+  const SavedAddressesScreen({super.key, this.isSelectionMode = false});
 
   @override
   State<SavedAddressesScreen> createState() => _SavedAddressesScreenState();
@@ -65,7 +62,13 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                 ),
               );
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+            child: const Text(
+              'Delete',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         ],
       ),
@@ -80,11 +83,18 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(
-        title: Text(widget.isSelectionMode ? 'Select Delivery Address' : 'Saved Addresses'),
+        title: Text(
+          widget.isSelectionMode
+              ? 'Select Delivery Address'
+              : 'Saved Addresses',
+        ),
         actions: [
           IconButton(
             tooltip: 'Add Address',
-            icon: const Icon(Icons.add_location_alt_outlined, color: AppColors.primary),
+            icon: const Icon(
+              Icons.add_location_alt_outlined,
+              color: AppColors.primary,
+            ),
             onPressed: () => AddEditAddressSheet.show(context),
           ),
         ],
@@ -94,11 +104,24 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.location_off_outlined, size: 54, color: AppColors.textMuted),
+                  const Icon(
+                    Icons.location_off_outlined,
+                    size: 54,
+                    color: AppColors.textMuted,
+                  ),
                   const SizedBox(height: 12),
-                  const Text('No saved addresses yet', style: AppTypography.titleMedium),
+                  const Text(
+                    'No saved addresses yet',
+                    style: AppTypography.titleMedium,
+                  ),
                   const SizedBox(height: 6),
-                  const Text('Add your home or office address for 1-tap checkout.', style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                  const Text(
+                    'Add your home or office address for 1-tap checkout.',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
                   const SizedBox(height: 18),
                   AppButton(
                     label: 'Add Address',
@@ -114,7 +137,8 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
               separatorBuilder: (_, _) => const SizedBox(height: 14),
               itemBuilder: (context, index) {
                 final addr = addresses[index];
-                final isSelected = widget.isSelectionMode && activeId == addr.id;
+                final isSelected =
+                    widget.isSelectionMode && activeId == addr.id;
 
                 return AppCard(
                   padding: const EdgeInsets.all(16),
@@ -126,16 +150,25 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                         children: [
                           Row(
                             children: [
-                              Text(addr.type.iconEmoji, style: const TextStyle(fontSize: 20)),
+                              Text(
+                                addr.type.iconEmoji,
+                                style: const TextStyle(fontSize: 20),
+                              ),
                               const SizedBox(width: 8),
                               Text(
                                 addr.label,
-                                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 15,
+                                ),
                               ),
                               if (addr.isDefault) ...[
                                 const SizedBox(width: 8),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 2,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: AppColors.primaryLight,
                                     borderRadius: BorderRadius.circular(4),
@@ -158,12 +191,23 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                             children: [
                               IconButton(
                                 tooltip: 'Edit',
-                                icon: const Icon(Icons.edit_outlined, size: 18, color: AppColors.textSecondary),
-                                onPressed: () => AddEditAddressSheet.show(context, initialAddress: addr),
+                                icon: const Icon(
+                                  Icons.edit_outlined,
+                                  size: 18,
+                                  color: AppColors.textSecondary,
+                                ),
+                                onPressed: () => AddEditAddressSheet.show(
+                                  context,
+                                  initialAddress: addr,
+                                ),
                               ),
                               IconButton(
                                 tooltip: 'Delete',
-                                icon: const Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.textSecondary),
+                                icon: const Icon(
+                                  Icons.delete_outline_rounded,
+                                  size: 18,
+                                  color: AppColors.textSecondary,
+                                ),
                                 onPressed: () => _confirmDelete(addr),
                               ),
                             ],
@@ -173,7 +217,11 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                       const SizedBox(height: 6),
                       Text(
                         addr.fullAddress,
-                        style: const TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textPrimary,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       const SizedBox(height: 10),
 
@@ -183,7 +231,10 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                         runSpacing: 6,
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.backgroundLight,
                               borderRadius: BorderRadius.circular(6),
@@ -191,34 +242,56 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                             ),
                             child: Text(
                               addr.dropOffPreference.badge,
-                              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
-                          if (addr.gateCode != null && addr.gateCode!.isNotEmpty) ...[
+                          if (addr.gateCode != null &&
+                              addr.gateCode!.isNotEmpty) ...[
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
                               decoration: BoxDecoration(
                                 color: const Color(0xFFFEF3C7),
                                 borderRadius: BorderRadius.circular(6),
-                                border: Border.all(color: const Color(0xFFFDE68A)),
+                                border: Border.all(
+                                  color: const Color(0xFFFDE68A),
+                                ),
                               ),
                               child: Text(
                                 'Gate: ${addr.gateCode}',
-                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFFB45309)),
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFFB45309),
+                                ),
                               ),
                             ),
                           ],
                           if (addr.requirePhotoProof) ...[
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
                               decoration: BoxDecoration(
                                 color: const Color(0xFFE8F5E9),
                                 borderRadius: BorderRadius.circular(6),
-                                border: Border.all(color: const Color(0xFFC8E6C9)),
+                                border: Border.all(
+                                  color: const Color(0xFFC8E6C9),
+                                ),
                               ),
                               child: const Text(
                                 '📸 Photo Required',
-                                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.statusSuccess),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.statusSuccess,
+                                ),
                               ),
                             ),
                           ],
@@ -236,7 +309,11 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                           ),
                           child: Text(
                             'Note: "${addr.instructions}"',
-                            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, fontStyle: FontStyle.italic),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                              fontStyle: FontStyle.italic,
+                            ),
                           ),
                         ),
                       ],
@@ -251,17 +328,41 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                         children: [
                           if (!addr.isDefault) ...[
                             TextButton.icon(
-                              style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                              icon: const Icon(Icons.star_outline_rounded, size: 16, color: AppColors.textSecondary),
-                              label: const Text('Set as Default', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-                              onPressed: () => _addressController.setDefaultAddress(addr.id),
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.zero,
+                              ),
+                              icon: const Icon(
+                                Icons.star_outline_rounded,
+                                size: 16,
+                                color: AppColors.textSecondary,
+                              ),
+                              label: const Text(
+                                'Set as Default',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                              onPressed: () =>
+                                  _addressController.setDefaultAddress(addr.id),
                             ),
                           ] else ...[
                             const Row(
                               children: [
-                                Icon(Icons.star_rounded, size: 16, color: Colors.amber),
+                                Icon(
+                                  Icons.star_rounded,
+                                  size: 16,
+                                  color: Colors.amber,
+                                ),
                                 SizedBox(width: 4),
-                                Text('Default Address', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.amber)),
+                                Text(
+                                  'Default Address',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.amber,
+                                  ),
+                                ),
                               ],
                             ),
                           ],
@@ -274,14 +375,23 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                               },
                               borderRadius: BorderRadius.circular(8),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 8,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: isSelected ? AppColors.statusSuccess : AppColors.primary,
+                                  color: isSelected
+                                      ? AppColors.statusSuccess
+                                      : AppColors.primary,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
                                   isSelected ? 'Selected ✓' : 'Deliver Here',
-                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 12),
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 12,
+                                  ),
                                 ),
                               ),
                             ),

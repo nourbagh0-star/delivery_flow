@@ -48,7 +48,9 @@ class EcoCourierBadge extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
-                    isRush ? Icons.bolt_rounded : Icons.energy_savings_leaf_rounded,
+                    isRush
+                        ? Icons.bolt_rounded
+                        : Icons.energy_savings_leaf_rounded,
                     color: iconColor,
                     size: 16,
                   ),
@@ -62,7 +64,9 @@ class EcoCourierBadge extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            isRush ? 'Rush Direct Dispatch' : 'Eco-Smart Dispatch',
+                            isRush
+                                ? 'Rush Direct Dispatch'
+                                : 'Eco-Smart Dispatch',
                             style: TextStyle(
                               fontWeight: FontWeight.w800,
                               fontSize: 12,
@@ -71,7 +75,10 @@ class EcoCourierBadge extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 5,
+                              vertical: 1,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(6),
@@ -79,7 +86,11 @@ class EcoCourierBadge extends StatelessWidget {
                             ),
                             child: Text(
                               vehicle.badgeText,
-                              style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                              style: const TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textPrimary,
+                              ),
                             ),
                           ),
                         ],
@@ -87,16 +98,23 @@ class EcoCourierBadge extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         isRush
-                          ? 'Zero intermediate stops • Direct priority route'
-                          : (isEco
-                              ? 'Batched with 2 neighbors • ~380g CO2 saved'
-                              : 'Standard delivery route • Green efficiency'),
-                        style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                            ? 'Zero intermediate stops • Direct priority route'
+                            : (isEco
+                                  ? 'Batched with 2 neighbors • ~380g CO2 saved'
+                                  : 'Standard delivery route • Green efficiency'),
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ],
                   ),
                 ),
-                const Icon(Icons.arrow_forward_ios_rounded, size: 10, color: AppColors.textMuted),
+                const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 10,
+                  color: AppColors.textMuted,
+                ),
               ],
             ),
           ),

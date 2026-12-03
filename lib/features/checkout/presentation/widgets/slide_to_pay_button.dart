@@ -66,13 +66,14 @@ class _SlideToPayButtonState extends State<SlideToPayButton>
       }
     } else {
       // Spring back
-      _resetAnimation = Tween<double>(begin: _dragPosition, end: 0.0).animate(
-        CurvedAnimation(parent: _resetController, curve: Curves.easeOut),
-      )..addListener(() {
-          setState(() {
-            _dragPosition = _resetAnimation.value;
+      _resetAnimation =
+          Tween<double>(begin: _dragPosition, end: 0.0).animate(
+            CurvedAnimation(parent: _resetController, curve: Curves.easeOut),
+          )..addListener(() {
+            setState(() {
+              _dragPosition = _resetAnimation.value;
+            });
           });
-        });
       _resetController.forward(from: 0.0);
     }
   }
@@ -90,7 +91,9 @@ class _SlideToPayButtonState extends State<SlideToPayButton>
         return Container(
           height: height,
           decoration: BoxDecoration(
-            color: _isConfirmed ? AppColors.statusSuccess : AppColors.textPrimary,
+            color: _isConfirmed
+                ? AppColors.statusSuccess
+                : AppColors.textPrimary,
             borderRadius: BorderRadius.circular(height / 2),
             boxShadow: AppDimensions.cardShadow,
           ),
@@ -114,7 +117,11 @@ class _SlideToPayButtonState extends State<SlideToPayButton>
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Colors.white70),
+                      const Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        size: 14,
+                        color: Colors.white70,
+                      ),
                     ],
                   ),
                 ),
@@ -134,8 +141,10 @@ class _SlideToPayButtonState extends State<SlideToPayButton>
               Positioned(
                 left: padding + _dragPosition,
                 child: GestureDetector(
-                  onHorizontalDragUpdate: (details) => _onDragUpdate(details, maxDrag),
-                  onHorizontalDragEnd: (details) => _onDragEnd(details, maxDrag),
+                  onHorizontalDragUpdate: (details) =>
+                      _onDragUpdate(details, maxDrag),
+                  onHorizontalDragEnd: (details) =>
+                      _onDragEnd(details, maxDrag),
                   child: Container(
                     width: thumbSize,
                     height: thumbSize,
@@ -157,12 +166,18 @@ class _SlideToPayButtonState extends State<SlideToPayButton>
                             height: 22,
                             child: CircularProgressIndicator(
                               strokeWidth: 2.5,
-                              valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                AppColors.primary,
+                              ),
                             ),
                           )
                         : Icon(
-                            _isConfirmed ? Icons.check_rounded : Icons.keyboard_double_arrow_right_rounded,
-                            color: _isConfirmed ? AppColors.statusSuccess : AppColors.primary,
+                            _isConfirmed
+                                ? Icons.check_rounded
+                                : Icons.keyboard_double_arrow_right_rounded,
+                            color: _isConfirmed
+                                ? AppColors.statusSuccess
+                                : AppColors.primary,
                             size: 26,
                           ),
                   ),

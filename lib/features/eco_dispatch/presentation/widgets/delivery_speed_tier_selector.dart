@@ -8,10 +8,7 @@ import 'package:delivery_flow/features/eco_dispatch/presentation/controllers/eco
 class DeliverySpeedTierSelector extends StatelessWidget {
   final ValueChanged<DeliverySpeedTier>? onTierChanged;
 
-  const DeliverySpeedTierSelector({
-    super.key,
-    this.onTierChanged,
-  });
+  const DeliverySpeedTierSelector({super.key, this.onTierChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -26,10 +23,16 @@ class DeliverySpeedTierSelector extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Delivery Priority & Speed', style: AppTypography.titleMedium),
+                const Text(
+                  'Delivery Priority & Speed',
+                  style: AppTypography.titleMedium,
+                ),
                 if (currentTier == DeliverySpeedTier.ecoSaver)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFDCFCE7),
                       borderRadius: BorderRadius.circular(10),
@@ -37,9 +40,20 @@ class DeliverySpeedTierSelector extends StatelessWidget {
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.eco_rounded, size: 12, color: Color(0xFF16A34A)),
+                        Icon(
+                          Icons.eco_rounded,
+                          size: 12,
+                          color: Color(0xFF16A34A),
+                        ),
                         SizedBox(width: 4),
-                        Text('Eco Active', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF16A34A))),
+                        Text(
+                          'Eco Active',
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF16A34A),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -55,7 +69,9 @@ class DeliverySpeedTierSelector extends StatelessWidget {
                     tier: DeliverySpeedTier.rush,
                     isSelected: currentTier == DeliverySpeedTier.rush,
                     onTap: () {
-                      EcoDispatchController.instance.selectTier(DeliverySpeedTier.rush);
+                      EcoDispatchController.instance.selectTier(
+                        DeliverySpeedTier.rush,
+                      );
                       onTierChanged?.call(DeliverySpeedTier.rush);
                     },
                   ),
@@ -66,7 +82,9 @@ class DeliverySpeedTierSelector extends StatelessWidget {
                     tier: DeliverySpeedTier.standard,
                     isSelected: currentTier == DeliverySpeedTier.standard,
                     onTap: () {
-                      EcoDispatchController.instance.selectTier(DeliverySpeedTier.standard);
+                      EcoDispatchController.instance.selectTier(
+                        DeliverySpeedTier.standard,
+                      );
                       onTierChanged?.call(DeliverySpeedTier.standard);
                     },
                   ),
@@ -77,7 +95,9 @@ class DeliverySpeedTierSelector extends StatelessWidget {
                     tier: DeliverySpeedTier.ecoSaver,
                     isSelected: currentTier == DeliverySpeedTier.ecoSaver,
                     onTap: () {
-                      EcoDispatchController.instance.selectTier(DeliverySpeedTier.ecoSaver);
+                      EcoDispatchController.instance.selectTier(
+                        DeliverySpeedTier.ecoSaver,
+                      );
                       onTierChanged?.call(DeliverySpeedTier.ecoSaver);
                     },
                   ),
@@ -153,7 +173,9 @@ class DeliverySpeedTierSelector extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 fontSize: 12,
-                color: isSelected ? AppColors.textPrimary : AppColors.textSecondary,
+                color: isSelected
+                    ? AppColors.textPrimary
+                    : AppColors.textSecondary,
               ),
             ),
             const SizedBox(height: 2),
@@ -168,8 +190,8 @@ class DeliverySpeedTierSelector extends StatelessWidget {
                 color: tier == DeliverySpeedTier.ecoSaver
                     ? const Color(0xFFD1FAE5)
                     : (tier == DeliverySpeedTier.rush
-                        ? const Color(0xFFFEF3C7)
-                        : const Color(0xFFF3F4F6)),
+                          ? const Color(0xFFFEF3C7)
+                          : const Color(0xFFF3F4F6)),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
@@ -180,8 +202,8 @@ class DeliverySpeedTierSelector extends StatelessWidget {
                   color: tier == DeliverySpeedTier.ecoSaver
                       ? const Color(0xFF047857)
                       : (tier == DeliverySpeedTier.rush
-                          ? const Color(0xFFB45309)
-                          : AppColors.textPrimary),
+                            ? const Color(0xFFB45309)
+                            : AppColors.textPrimary),
                 ),
               ),
             ),
@@ -202,12 +224,20 @@ class DeliverySpeedTierSelector extends StatelessWidget {
         ),
         child: const Row(
           children: [
-            Icon(Icons.energy_savings_leaf_rounded, color: Color(0xFF059669), size: 18),
+            Icon(
+              Icons.energy_savings_leaf_rounded,
+              color: Color(0xFF059669),
+              size: 18,
+            ),
             SizedBox(width: 8),
             Expanded(
               child: Text(
                 'Neighbor Batching: Your order pairs with nearby deliveries. Save \$1.50 and reduce ~380g of carbon emissions! 🌱',
-                style: TextStyle(fontSize: 11, color: Color(0xFF065F46), height: 1.3),
+                style: TextStyle(
+                  fontSize: 11,
+                  color: Color(0xFF065F46),
+                  height: 1.3,
+                ),
               ),
             ),
           ],
@@ -228,7 +258,11 @@ class DeliverySpeedTierSelector extends StatelessWidget {
             Expanded(
               child: Text(
                 'Rush Priority: Dedicated courier routed straight to your door with zero intermediate stops or detours. ⚡',
-                style: TextStyle(fontSize: 11, color: Color(0xFF92400E), height: 1.3),
+                style: TextStyle(
+                  fontSize: 11,
+                  color: Color(0xFF92400E),
+                  height: 1.3,
+                ),
               ),
             ),
           ],

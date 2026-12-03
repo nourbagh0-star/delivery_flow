@@ -42,11 +42,21 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     final all = _controller.notifications;
     switch (tabIndex) {
       case 1:
-        return all.where((n) => n.category == NotificationCategory.order).toList();
+        return all
+            .where((n) => n.category == NotificationCategory.order)
+            .toList();
       case 2:
-        return all.where((n) => n.category == NotificationCategory.promo).toList();
+        return all
+            .where((n) => n.category == NotificationCategory.promo)
+            .toList();
       case 3:
-        return all.where((n) => n.category == NotificationCategory.loyalty || n.category == NotificationCategory.system).toList();
+        return all
+            .where(
+              (n) =>
+                  n.category == NotificationCategory.loyalty ||
+                  n.category == NotificationCategory.system,
+            )
+            .toList();
       case 0:
       default:
         return all;
@@ -78,7 +88,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               ),
             ),
             const SizedBox(height: 16),
-            const Text('Push Notification Simulator', style: AppTypography.titleLarge),
+            const Text(
+              'Push Notification Simulator',
+              style: AppTypography.titleLarge,
+            ),
             const SizedBox(height: 6),
             const Text(
               'Test in-app alert dispatching and real-time heads-up banners.',
@@ -155,12 +168,28 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-                  Text(subtitle, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.textMuted),
+            const Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: 14,
+              color: AppColors.textMuted,
+            ),
           ],
         ),
       ),
@@ -209,7 +238,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   ),
                 );
               },
-              child: const Text('Mark all read', style: TextStyle(fontWeight: FontWeight.w600)),
+              child: const Text(
+                'Mark all read',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
             ),
           IconButton(
             tooltip: 'Simulate Alerts',
@@ -223,7 +255,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
           indicatorColor: AppColors.primary,
           labelColor: AppColors.primary,
           unselectedLabelColor: AppColors.textSecondary,
-          labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+          labelStyle: const TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 13,
+          ),
           tabs: const [
             Tab(text: 'All'),
             Tab(text: 'Orders'),
@@ -239,8 +274,14 @@ class _NotificationsScreenState extends State<NotificationsScreen>
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: AppColors.primary,
         onPressed: _showSimulationBottomSheet,
-        icon: const Icon(Icons.notifications_active_rounded, color: Colors.white),
-        label: const Text('Simulate Alert', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+        icon: const Icon(
+          Icons.notifications_active_rounded,
+          color: Colors.white,
+        ),
+        label: const Text(
+          'Simulate Alert',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+        ),
       ),
     );
   }
@@ -262,10 +303,17 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   color: AppColors.primaryLight,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.notifications_off_outlined, color: AppColors.primary, size: 40),
+                child: const Icon(
+                  Icons.notifications_off_outlined,
+                  color: AppColors.primary,
+                  size: 40,
+                ),
               ),
               const SizedBox(height: 16),
-              const Text('No notifications here', style: AppTypography.titleLarge),
+              const Text(
+                'No notifications here',
+                style: AppTypography.titleLarge,
+              ),
               const SizedBox(height: 8),
               const Text(
                 'When you receive order updates, promotional perks, or courier messages, they will appear right here.',
@@ -294,7 +342,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               color: Colors.red.shade400,
               borderRadius: AppDimensions.roundedMedium,
             ),
-            child: const Icon(Icons.delete_outline_rounded, color: Colors.white),
+            child: const Icon(
+              Icons.delete_outline_rounded,
+              color: Colors.white,
+            ),
           ),
           onDismissed: (_) {
             _controller.deleteNotification(notif.id);
@@ -327,7 +378,11 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                           color: notif.categoryColor.withValues(alpha: 0.12),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(notif.icon, color: notif.categoryColor, size: 22),
+                        child: Icon(
+                          notif.icon,
+                          color: notif.categoryColor,
+                          size: 22,
+                        ),
                       ),
                       if (!notif.isRead)
                         Positioned(
@@ -357,7 +412,9 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                               child: Text(
                                 notif.title,
                                 style: TextStyle(
-                                  fontWeight: notif.isRead ? FontWeight.w600 : FontWeight.w800,
+                                  fontWeight: notif.isRead
+                                      ? FontWeight.w600
+                                      : FontWeight.w800,
                                   fontSize: 14,
                                   color: AppColors.textPrimary,
                                 ),
@@ -368,7 +425,9 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                               style: TextStyle(
                                 fontSize: 11,
                                 color: AppColors.textMuted,
-                                fontWeight: notif.isRead ? FontWeight.normal : FontWeight.w600,
+                                fontWeight: notif.isRead
+                                    ? FontWeight.normal
+                                    : FontWeight.w600,
                               ),
                             ),
                           ],
@@ -378,23 +437,35 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                           notif.message,
                           style: TextStyle(
                             fontSize: 12,
-                            color: notif.isRead ? AppColors.textSecondary : AppColors.textPrimary,
+                            color: notif.isRead
+                                ? AppColors.textSecondary
+                                : AppColors.textPrimary,
                             height: 1.35,
                           ),
                         ),
                         if (notif.promoCode != null) ...[
                           const SizedBox(height: 10),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFFFF3E0),
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: const Color(0xFFFFB74D), style: BorderStyle.solid),
+                              border: Border.all(
+                                color: const Color(0xFFFFB74D),
+                                style: BorderStyle.solid,
+                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(Icons.confirmation_number_outlined, size: 16, color: Color(0xFFE65100)),
+                                const Icon(
+                                  Icons.confirmation_number_outlined,
+                                  size: 16,
+                                  color: Color(0xFFE65100),
+                                ),
                                 const SizedBox(width: 6),
                                 Text(
                                   'CODE: ${notif.promoCode}',
@@ -407,7 +478,9 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                                 const SizedBox(width: 12),
                                 InkWell(
                                   onTap: () {
-                                    final success = _cart.applyPromoCode(notif.promoCode!);
+                                    final success = _cart.applyPromoCode(
+                                      notif.promoCode!,
+                                    );
                                     _controller.markAsRead(notif.id);
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
@@ -416,12 +489,16 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                                               ? 'Promo code ${notif.promoCode} applied to your cart!'
                                               : 'Promo code already applied!',
                                         ),
-                                        backgroundColor: AppColors.statusSuccess,
+                                        backgroundColor:
+                                            AppColors.statusSuccess,
                                       ),
                                     );
                                   },
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 3,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: const Color(0xFFE65100),
                                       borderRadius: BorderRadius.circular(6),

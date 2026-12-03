@@ -55,14 +55,15 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Order History'),
-      ),
+      appBar: AppBar(title: const Text('Order History')),
       body: Column(
         children: [
           // Filter Tabs
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppDimensions.space20, vertical: 8),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.space20,
+              vertical: 8,
+            ),
             child: Row(
               children: [
                 _buildFilterChip('All Orders', 0),
@@ -92,7 +93,9 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => const OrderTrackingScreen()),
+                        MaterialPageRoute(
+                          builder: (_) => const OrderTrackingScreen(),
+                        ),
                       );
                     },
                     onReorder: () => _reorderItem('Artisan Burger Co.'),
@@ -171,19 +174,32 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
           const SizedBox(height: 4),
           Text('$date • $id', style: AppTypography.bodySmall),
           const SizedBox(height: 10),
-          Text(items, style: const TextStyle(fontSize: 13, color: AppColors.textPrimary)),
+          Text(
+            items,
+            style: const TextStyle(fontSize: 13, color: AppColors.textPrimary),
+          ),
           const SizedBox(height: 12),
           const Divider(height: 1),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Total: $price', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+              Text(
+                'Total: $price',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               Row(
                 children: [
                   IconButton(
                     tooltip: 'View Receipt',
-                    icon: const Icon(Icons.receipt_long_outlined, size: 20, color: AppColors.textPrimary),
+                    icon: const Icon(
+                      Icons.receipt_long_outlined,
+                      size: 20,
+                      color: AppColors.textPrimary,
+                    ),
                     onPressed: () {
                       Navigator.push(
                         context,
@@ -195,7 +211,11 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                   ),
                   IconButton(
                     tooltip: 'Report Issue',
-                    icon: const Icon(Icons.help_outline_rounded, size: 20, color: AppColors.statusError),
+                    icon: const Icon(
+                      Icons.help_outline_rounded,
+                      size: 20,
+                      color: AppColors.statusError,
+                    ),
                     onPressed: () {
                       Navigator.push(
                         context,
@@ -214,12 +234,28 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                       ),
                       onPressed: onTap,
-                      child: const Text('Track Live', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                      child: const Text(
+                        'Track Live',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                   ] else ...[
                     TextButton.icon(
-                      icon: const Icon(Icons.replay_rounded, size: 16, color: AppColors.primary),
-                      label: const Text('Reorder', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.primary)),
+                      icon: const Icon(
+                        Icons.replay_rounded,
+                        size: 16,
+                        color: AppColors.primary,
+                      ),
+                      label: const Text(
+                        'Reorder',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primary,
+                        ),
+                      ),
                       onPressed: onReorder,
                     ),
                   ],

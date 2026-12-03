@@ -10,10 +10,12 @@ class ScheduledDeliveriesHubScreen extends StatefulWidget {
   const ScheduledDeliveriesHubScreen({super.key});
 
   @override
-  State<ScheduledDeliveriesHubScreen> createState() => _ScheduledDeliveriesHubScreenState();
+  State<ScheduledDeliveriesHubScreen> createState() =>
+      _ScheduledDeliveriesHubScreenState();
 }
 
-class _ScheduledDeliveriesHubScreenState extends State<ScheduledDeliveriesHubScreen> {
+class _ScheduledDeliveriesHubScreenState
+    extends State<ScheduledDeliveriesHubScreen> {
   final ScheduleController _controller = ScheduleController.instance;
   int _selectedTabIndex = 0; // 0: Upcoming, 1: Recurring Plans, 2: All
   int _selectedDayIndex = 0; // 0 to 6 days
@@ -44,7 +46,10 @@ class _ScheduledDeliveriesHubScreenState extends State<ScheduledDeliveriesHubScr
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(
-        title: const Text('Scheduled & Subscriptions', style: AppTypography.titleLarge),
+        title: const Text(
+          'Scheduled & Subscriptions',
+          style: AppTypography.titleLarge,
+        ),
         backgroundColor: AppColors.surfaceLight,
         elevation: 0,
         centerTitle: false,
@@ -73,10 +78,20 @@ class _ScheduledDeliveriesHubScreenState extends State<ScheduledDeliveriesHubScr
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Delivery Calendar', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+                    const Text(
+                      'Delivery Calendar',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                      ),
+                    ),
                     Text(
                       '${upcoming.length} upcoming deliveries',
-                      style: const TextStyle(fontSize: 11, color: AppColors.textSecondary, fontWeight: FontWeight.w600),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ],
                 ),
@@ -86,15 +101,25 @@ class _ScheduledDeliveriesHubScreenState extends State<ScheduledDeliveriesHubScr
                   child: Row(
                     children: List.generate(7, (i) {
                       final date = DateTime.now().add(Duration(days: i));
-                      final dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                      final dayNames = [
+                        'Mon',
+                        'Tue',
+                        'Wed',
+                        'Thu',
+                        'Fri',
+                        'Sat',
+                        'Sun',
+                      ];
                       final dayName = dayNames[date.weekday - 1];
                       final isSelected = _selectedDayIndex == i;
 
                       // Check if any order is scheduled for this date
-                      final hasOrder = all.any((o) =>
-                          o.scheduledDate.year == date.year &&
-                          o.scheduledDate.month == date.month &&
-                          o.scheduledDate.day == date.day);
+                      final hasOrder = all.any(
+                        (o) =>
+                            o.scheduledDate.year == date.year &&
+                            o.scheduledDate.month == date.month &&
+                            o.scheduledDate.day == date.day,
+                      );
 
                       return GestureDetector(
                         onTap: () => setState(() => _selectedDayIndex = i),
@@ -103,10 +128,14 @@ class _ScheduledDeliveriesHubScreenState extends State<ScheduledDeliveriesHubScr
                           margin: const EdgeInsets.only(right: 8),
                           padding: const EdgeInsets.symmetric(vertical: 8),
                           decoration: BoxDecoration(
-                            color: isSelected ? AppColors.primary : AppColors.backgroundLight,
+                            color: isSelected
+                                ? AppColors.primary
+                                : AppColors.backgroundLight,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: isSelected ? AppColors.primary : AppColors.borderLight,
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : AppColors.borderLight,
                             ),
                           ),
                           child: Column(
@@ -116,7 +145,9 @@ class _ScheduledDeliveriesHubScreenState extends State<ScheduledDeliveriesHubScr
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
-                                  color: isSelected ? Colors.white70 : AppColors.textMuted,
+                                  color: isSelected
+                                      ? Colors.white70
+                                      : AppColors.textMuted,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -125,7 +156,9 @@ class _ScheduledDeliveriesHubScreenState extends State<ScheduledDeliveriesHubScr
                                 style: TextStyle(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w800,
-                                  color: isSelected ? Colors.white : AppColors.textPrimary,
+                                  color: isSelected
+                                      ? Colors.white
+                                      : AppColors.textPrimary,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -135,7 +168,9 @@ class _ScheduledDeliveriesHubScreenState extends State<ScheduledDeliveriesHubScr
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   color: hasOrder
-                                      ? (isSelected ? Colors.white : AppColors.primary)
+                                      ? (isSelected
+                                            ? Colors.white
+                                            : AppColors.primary)
                                       : Colors.transparent,
                                 ),
                               ),
@@ -193,7 +228,13 @@ class _ScheduledDeliveriesHubScreenState extends State<ScheduledDeliveriesHubScr
                   if (recurring.isNotEmpty) ...[
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 8.0),
-                      child: Text('Active Recurring Orders', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+                      child: Text(
+                        'Active Recurring Orders',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 13,
+                        ),
+                      ),
                     ),
                     ...recurring.map((o) => ScheduledOrderCard(order: o)),
                   ],
@@ -249,10 +290,21 @@ class _ScheduledDeliveriesHubScreenState extends State<ScheduledDeliveriesHubScr
               color: AppColors.primaryLight,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.event_available_rounded, size: 36, color: AppColors.primary),
+            child: const Icon(
+              Icons.event_available_rounded,
+              size: 36,
+              color: AppColors.primary,
+            ),
           ),
           const SizedBox(height: 14),
-          Text(message, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.textSecondary)),
+          Text(
+            message,
+            style: const TextStyle(
+              fontWeight: FontWeight.w700,
+              fontSize: 14,
+              color: AppColors.textSecondary,
+            ),
+          ),
           const SizedBox(height: 4),
           const Text(
             'Schedule hot meals in advance or set up weekly auto-delivery.',

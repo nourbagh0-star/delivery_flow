@@ -1,12 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:delivery_flow/core/theme/app_colors.dart';
 
-enum NotificationCategory {
-  order,
-  promo,
-  loyalty,
-  system,
-}
+enum NotificationCategory { order, promo, loyalty, system }
 
 class AppNotification {
   final String id;

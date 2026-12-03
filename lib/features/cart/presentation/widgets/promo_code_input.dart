@@ -35,14 +35,20 @@ class _PromoCodeInputState extends State<PromoCodeInput> {
         decoration: BoxDecoration(
           color: const Color(0xFFE8F5E9),
           borderRadius: AppDimensions.roundedMedium,
-          border: Border.all(color: AppColors.statusSuccess.withValues(alpha: 0.3)),
+          border: Border.all(
+            color: AppColors.statusSuccess.withValues(alpha: 0.3),
+          ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
               children: [
-                const Icon(Icons.check_circle_rounded, color: AppColors.statusSuccess, size: 20),
+                const Icon(
+                  Icons.check_circle_rounded,
+                  color: AppColors.statusSuccess,
+                  size: 20,
+                ),
                 const SizedBox(width: 8),
                 Text(
                   'Promo Code "${widget.appliedPromo}" applied!',
@@ -55,7 +61,11 @@ class _PromoCodeInputState extends State<PromoCodeInput> {
               ],
             ),
             IconButton(
-              icon: const Icon(Icons.close_rounded, size: 18, color: AppColors.textSecondary),
+              icon: const Icon(
+                Icons.close_rounded,
+                size: 18,
+                color: AppColors.textSecondary,
+              ),
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(),
               onPressed: widget.onRemove,
@@ -78,7 +88,11 @@ class _PromoCodeInputState extends State<PromoCodeInput> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
               children: [
-                const Icon(Icons.confirmation_number_outlined, size: 18, color: AppColors.textMuted),
+                const Icon(
+                  Icons.confirmation_number_outlined,
+                  size: 18,
+                  color: AppColors.textMuted,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: TextField(
@@ -86,7 +100,10 @@ class _PromoCodeInputState extends State<PromoCodeInput> {
                     textCapitalization: TextCapitalization.characters,
                     decoration: const InputDecoration(
                       hintText: 'Try "SAVE5" or "DELIVERYFREE"',
-                      hintStyle: TextStyle(fontSize: 12, color: AppColors.textMuted),
+                      hintStyle: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textMuted,
+                      ),
                       border: InputBorder.none,
                       isDense: true,
                     ),
@@ -102,7 +119,9 @@ class _PromoCodeInputState extends State<PromoCodeInput> {
             backgroundColor: AppColors.textPrimary,
             foregroundColor: Colors.white,
             minimumSize: const Size(80, 48),
-            shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+            shape: RoundedRectangleBorder(
+              borderRadius: AppDimensions.roundedMedium,
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 16),
             elevation: 0,
           ),
@@ -112,7 +131,10 @@ class _PromoCodeInputState extends State<PromoCodeInput> {
               _controller.clear();
             }
           },
-          child: const Text('Apply', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+          child: const Text(
+            'Apply',
+            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+          ),
         ),
       ],
     );

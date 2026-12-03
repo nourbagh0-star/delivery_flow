@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum PaymentPolicy {
-  hostPaysAll,
-  splitEvenly,
-  payForSelf,
-}
+enum PaymentPolicy { hostPaysAll, splitEvenly, payForSelf }
 
 extension PaymentPolicyExtension on PaymentPolicy {
   String get label {
@@ -84,8 +80,7 @@ class GroupMember {
   double get memberTotal =>
       items.fold(0.0, (sum, item) => sum + item.totalPrice);
 
-  int get totalItemCount =>
-      items.fold(0, (sum, item) => sum + item.quantity);
+  int get totalItemCount => items.fold(0, (sum, item) => sum + item.quantity);
 }
 
 class GroupOrderSession {
@@ -116,6 +111,5 @@ class GroupOrderSession {
   double get splitPerPerson =>
       members.isEmpty ? 0.0 : groupSubtotal / members.length;
 
-  bool get areAllMembersReady =>
-      members.every((m) => m.isReady);
+  bool get areAllMembersReady => members.every((m) => m.isReady);
 }

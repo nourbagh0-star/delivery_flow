@@ -8,12 +8,12 @@ import 'package:delivery_flow/features/tracking/data/models/delivery_order.dart'
 class OrderReviewSheet extends StatefulWidget {
   final DeliveryOrder order;
 
-  const OrderReviewSheet({
-    super.key,
-    required this.order,
-  });
+  const OrderReviewSheet({super.key, required this.order});
 
-  static Future<void> show(BuildContext context, {required DeliveryOrder order}) {
+  static Future<void> show(
+    BuildContext context, {
+    required DeliveryOrder order,
+  }) {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -29,7 +29,10 @@ class OrderReviewSheet extends StatefulWidget {
 class _OrderReviewSheetState extends State<OrderReviewSheet> {
   int _foodRating = 5;
   int _courierRating = 5;
-  final Set<String> _selectedCompliments = {'Food was hot 🔥', 'Super fast delivery ⚡'};
+  final Set<String> _selectedCompliments = {
+    'Food was hot 🔥',
+    'Super fast delivery ⚡',
+  };
   final TextEditingController _feedbackController = TextEditingController();
 
   final List<String> _compliments = [
@@ -90,13 +93,19 @@ class _OrderReviewSheetState extends State<OrderReviewSheet> {
               padding: const EdgeInsets.all(AppDimensions.space20),
               children: [
                 const Center(
-                  child: Text('Rate Your Experience', style: AppTypography.displayMedium),
+                  child: Text(
+                    'Rate Your Experience',
+                    style: AppTypography.displayMedium,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Center(
                   child: Text(
                     'Order ${widget.order.id} from ${widget.order.restaurantName}',
-                    style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -114,7 +123,8 @@ class _OrderReviewSheetState extends State<OrderReviewSheet> {
                 // Courier Rating Section
                 _buildRatingBlock(
                   title: 'How was your delivery partner?',
-                  subtitle: '${widget.order.courier.name} (${widget.order.courier.vehicle})',
+                  subtitle:
+                      '${widget.order.courier.name} (${widget.order.courier.vehicle})',
                   rating: _courierRating,
                   onRatingChanged: (r) => setState(() => _courierRating = r),
                 ),
@@ -135,12 +145,20 @@ class _OrderReviewSheetState extends State<OrderReviewSheet> {
                       selectedColor: AppColors.primaryLight,
                       labelStyle: TextStyle(
                         fontSize: 12,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                        color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: isSelected
+                            ? AppColors.primary
+                            : AppColors.textPrimary,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: AppDimensions.roundedFull,
-                        side: BorderSide(color: isSelected ? AppColors.primary : AppColors.borderLight),
+                        side: BorderSide(
+                          color: isSelected
+                              ? AppColors.primary
+                              : AppColors.borderLight,
+                        ),
                       ),
                       onSelected: (val) {
                         setState(() {
@@ -162,17 +180,25 @@ class _OrderReviewSheetState extends State<OrderReviewSheet> {
                   controller: _feedbackController,
                   maxLines: 3,
                   decoration: InputDecoration(
-                    hintText: 'Add a note for the restaurant or driver (optional)...',
-                    hintStyle: const TextStyle(fontSize: 13, color: AppColors.textMuted),
+                    hintText:
+                        'Add a note for the restaurant or driver (optional)...',
+                    hintStyle: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textMuted,
+                    ),
                     filled: true,
                     fillColor: AppColors.backgroundLight,
                     border: OutlineInputBorder(
                       borderRadius: AppDimensions.roundedMedium,
-                      borderSide: const BorderSide(color: AppColors.borderLight),
+                      borderSide: const BorderSide(
+                        color: AppColors.borderLight,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: AppDimensions.roundedMedium,
-                      borderSide: const BorderSide(color: AppColors.borderLight),
+                      borderSide: const BorderSide(
+                        color: AppColors.borderLight,
+                      ),
                     ),
                   ),
                 ),
@@ -202,7 +228,10 @@ class _OrderReviewSheetState extends State<OrderReviewSheet> {
       children: [
         Text(title, style: AppTypography.titleMedium),
         const SizedBox(height: 2),
-        Text(subtitle, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+        Text(
+          subtitle,
+          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+        ),
         const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

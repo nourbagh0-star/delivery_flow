@@ -86,7 +86,11 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                           ),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.electric_bolt_rounded, color: Colors.white, size: 20),
+                        child: const Icon(
+                          Icons.electric_bolt_rounded,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                       ),
                       const SizedBox(width: 10),
                       const Expanded(
@@ -103,7 +107,11 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                               'Add from nearby stores • \$0 Delivery Fee',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 11, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textSecondary,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ],
                         ),
@@ -129,7 +137,11 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.timer_outlined, size: 18, color: Color(0xFFE65100)),
+                  const Icon(
+                    Icons.timer_outlined,
+                    size: 18,
+                    color: Color(0xFFE65100),
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -145,7 +157,10 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                   ),
                   const SizedBox(width: 8),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.statusSuccess,
                       borderRadius: BorderRadius.circular(6),
@@ -177,11 +192,19 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.alt_route_rounded, size: 16, color: AppColors.primary),
+                      Icon(
+                        Icons.alt_route_rounded,
+                        size: 16,
+                        color: AppColors.primary,
+                      ),
                       SizedBox(width: 6),
                       Text(
                         'Single Courier Detour Route',
-                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12, color: AppColors.textPrimary),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
                     ],
                   ),
@@ -193,16 +216,26 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                           session?.primaryStoreName ?? 'Artisan Burger Co.',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                       const Padding(
                         padding: EdgeInsets.symmetric(horizontal: 4.0),
-                        child: Icon(Icons.arrow_forward_rounded, size: 14, color: AppColors.textMuted),
+                        child: Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 14,
+                          color: AppColors.textMuted,
+                        ),
                       ),
                       Expanded(
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 3,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.primaryLight,
                             borderRadius: BorderRadius.circular(4),
@@ -221,18 +254,28 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                       ),
                       const Padding(
                         padding: EdgeInsets.symmetric(horizontal: 4.0),
-                        child: Icon(Icons.arrow_forward_rounded, size: 14, color: AppColors.textMuted),
+                        child: Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 14,
+                          color: AppColors.textMuted,
+                        ),
                       ),
                       const Text(
                         '🏠 You',
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 6),
                   Text(
                     '+${currentStore.distanceKm} km detour • +${currentStore.extraMinutes} mins to delivery',
-                    style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -253,15 +296,22 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                   return Padding(
                     padding: const EdgeInsets.only(right: 8.0),
                     child: ChoiceChip(
-                      avatar: Text(store.emoji, style: const TextStyle(fontSize: 14)),
+                      avatar: Text(
+                        store.emoji,
+                        style: const TextStyle(fontSize: 14),
+                      ),
                       label: Text(store.name),
                       selected: isSelected,
                       selectedColor: AppColors.primary,
                       backgroundColor: AppColors.backgroundLight,
                       labelStyle: TextStyle(
                         fontSize: 12,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                        color: isSelected ? Colors.white : AppColors.textPrimary,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: isSelected
+                            ? Colors.white
+                            : AppColors.textPrimary,
                       ),
                       onSelected: (_) => _controller.selectStore(store),
                     ),
@@ -280,7 +330,10 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                     'Popular at ${currentStore.name}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -288,7 +341,10 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                   '⭐ ${currentStore.rating} • ${currentStore.category}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppColors.textMuted,
+                  ),
                 ),
               ],
             ),
@@ -313,7 +369,10 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                           borderRadius: AppDimensions.roundedMedium,
                         ),
                         alignment: Alignment.center,
-                        child: Text(item.emoji, style: const TextStyle(fontSize: 24)),
+                        child: Text(
+                          item.emoji,
+                          style: const TextStyle(fontSize: 24),
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -322,14 +381,20 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                           children: [
                             Text(
                               item.name,
-                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               item.description,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textSecondary,
+                              ),
                             ),
                             const SizedBox(height: 2),
                             Text(
@@ -350,7 +415,10 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                           onTap: () => _controller.addItem(item),
                           borderRadius: BorderRadius.circular(8),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.primaryLight,
                               borderRadius: BorderRadius.circular(8),
@@ -358,7 +426,11 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                             child: const Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.add, size: 16, color: AppColors.primaryDark),
+                                Icon(
+                                  Icons.add,
+                                  size: 16,
+                                  color: AppColors.primaryDark,
+                                ),
                                 SizedBox(width: 4),
                                 Text(
                                   'Add',
@@ -387,14 +459,23 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                                 borderRadius: BorderRadius.circular(8),
                                 child: const Padding(
                                   padding: EdgeInsets.all(6.0),
-                                  child: Icon(Icons.remove, size: 16, color: AppColors.textPrimary),
+                                  child: Icon(
+                                    Icons.remove,
+                                    size: 16,
+                                    color: AppColors.textPrimary,
+                                  ),
                                 ),
                               ),
                               Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8.0,
+                                ),
                                 child: Text(
                                   '$qty',
-                                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 13,
+                                  ),
                                 ),
                               ),
                               InkWell(
@@ -402,7 +483,11 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                                 borderRadius: BorderRadius.circular(8),
                                 child: const Padding(
                                   padding: EdgeInsets.all(6.0),
-                                  child: Icon(Icons.add, size: 16, color: AppColors.primary),
+                                  child: Icon(
+                                    Icons.add,
+                                    size: 16,
+                                    color: AppColors.primary,
+                                  ),
                                 ),
                               ),
                             ],
@@ -431,7 +516,10 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                       children: [
                         Text(
                           '${session?.totalItemsCount ?? 0} Add-on items',
-                          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                          ),
                         ),
                         const SizedBox(height: 2),
                         Wrap(
@@ -440,12 +528,21 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                           children: [
                             Text(
                               '\$${session?.subtotal.toStringAsFixed(2) ?? "0.00"}',
-                              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: AppColors.textPrimary),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w900,
+                                fontSize: 18,
+                                color: AppColors.textPrimary,
+                              ),
                             ),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
-                                color: AppColors.statusSuccess.withValues(alpha: 0.15),
+                                color: AppColors.statusSuccess.withValues(
+                                  alpha: 0.15,
+                                ),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: const Text(
@@ -473,7 +570,10 @@ class _DualMerchantHubSheetState extends State<DualMerchantHubSheet> {
                           : null,
                       borderRadius: AppDimensions.roundedMedium,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 12,
+                          horizontal: 8,
+                        ),
                         decoration: BoxDecoration(
                           color: (session?.totalItemsCount ?? 0) > 0
                               ? AppColors.primary

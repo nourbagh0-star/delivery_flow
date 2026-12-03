@@ -20,7 +20,8 @@ class AllergenPreferenceSheet extends StatefulWidget {
   }
 
   @override
-  State<AllergenPreferenceSheet> createState() => _AllergenPreferenceSheetState();
+  State<AllergenPreferenceSheet> createState() =>
+      _AllergenPreferenceSheetState();
 }
 
 class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
@@ -37,7 +38,9 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
     _selectedAllergens = Set<AllergenType>.from(_controller.activeAllergens);
     _selectedTags = Set<DietaryTag>.from(_controller.activeDietaryTags);
     _strictSanitization = _controller.strictSanitizationNotice;
-    _notesController = TextEditingController(text: _controller.customAllergyNotes ?? '');
+    _notesController = TextEditingController(
+      text: _controller.customAllergyNotes ?? '',
+    );
   }
 
   @override
@@ -52,7 +55,9 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
         allergens: _selectedAllergens,
         dietaryTags: _selectedTags,
         strictSanitizationNotice: _strictSanitization,
-        customAllergyNotes: _notesController.text.trim().isEmpty ? null : _notesController.text.trim(),
+        customAllergyNotes: _notesController.text.trim().isEmpty
+            ? null
+            : _notesController.text.trim(),
       ),
     );
     Navigator.pop(context);
@@ -95,7 +100,9 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
 
           // Header
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppDimensions.space20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.space20,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -107,16 +114,26 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
                         color: AppColors.primaryLight,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(Icons.health_and_safety_rounded, color: AppColors.primary, size: 22),
+                      child: const Icon(
+                        Icons.health_and_safety_rounded,
+                        color: AppColors.primary,
+                        size: 22,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Dietary Guardrails', style: AppTypography.titleLarge),
+                        Text(
+                          'Dietary Guardrails',
+                          style: AppTypography.titleLarge,
+                        ),
                         Text(
                           'Safety filters & kitchen alert notes',
-                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
                         ),
                       ],
                     ),
@@ -151,12 +168,20 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
                   ),
                   child: const Row(
                     children: [
-                      Icon(Icons.shield_outlined, color: Color(0xFF16A34A), size: 20),
+                      Icon(
+                        Icons.shield_outlined,
+                        color: Color(0xFF16A34A),
+                        size: 20,
+                      ),
                       SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           'We actively scan cart items and menu recipes against your declared sensitivities to keep every meal safe.',
-                          style: TextStyle(fontSize: 12, color: Color(0xFF15803D), height: 1.3),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF15803D),
+                            height: 1.3,
+                          ),
                         ),
                       ),
                     ],
@@ -168,18 +193,31 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Declared Allergens', style: AppTypography.titleSmall),
+                    const Text(
+                      'Declared Allergens',
+                      style: AppTypography.titleSmall,
+                    ),
                     if (_selectedAllergens.isNotEmpty)
                       GestureDetector(
                         onTap: () => setState(() => _selectedAllergens.clear()),
-                        child: const Text('Clear All', style: TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.w600)),
+                        child: const Text(
+                          'Clear All',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 const Text(
                   'Critical warnings will trigger if any menu ingredient conflicts.',
-                  style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Wrap(
@@ -194,14 +232,23 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
                       checkmarkColor: AppColors.statusError,
                       labelStyle: TextStyle(
                         fontSize: 13,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                        color: isSelected ? AppColors.statusError : AppColors.textPrimary,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: isSelected
+                            ? AppColors.statusError
+                            : AppColors.textPrimary,
                       ),
                       side: BorderSide(
-                        color: isSelected ? AppColors.statusError : AppColors.borderLight,
+                        color: isSelected
+                            ? AppColors.statusError
+                            : AppColors.borderLight,
                       ),
                       backgroundColor: AppColors.surfaceLight,
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 2,
+                      ),
                       onSelected: (selected) {
                         setState(() {
                           if (selected) {
@@ -220,18 +267,31 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Lifestyle & Dietary Tags', style: AppTypography.titleSmall),
+                    const Text(
+                      'Lifestyle & Dietary Tags',
+                      style: AppTypography.titleSmall,
+                    ),
                     if (_selectedTags.isNotEmpty)
                       GestureDetector(
                         onTap: () => setState(() => _selectedTags.clear()),
-                        child: const Text('Clear All', style: TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.w600)),
+                        child: const Text(
+                          'Clear All',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 const Text(
                   'Preference warnings and automated substitute recommendations.',
-                  style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Wrap(
@@ -246,14 +306,23 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
                       checkmarkColor: AppColors.primary,
                       labelStyle: TextStyle(
                         fontSize: 13,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                        color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: isSelected
+                            ? AppColors.primaryDark
+                            : AppColors.textPrimary,
                       ),
                       side: BorderSide(
-                        color: isSelected ? AppColors.primary : AppColors.borderLight,
+                        color: isSelected
+                            ? AppColors.primary
+                            : AppColors.borderLight,
                       ),
                       backgroundColor: AppColors.surfaceLight,
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 2,
+                      ),
                       onSelected: (selected) {
                         setState(() {
                           if (selected) {
@@ -270,7 +339,10 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
 
                 // Kitchen Sanitization Notice Switch
                 AppCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
                   child: Row(
                     children: [
                       Container(
@@ -279,17 +351,30 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
                           color: const Color(0xFFFEF3C7),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.cleaning_services_rounded, color: Color(0xFFD97706), size: 20),
+                        child: const Icon(
+                          Icons.cleaning_services_rounded,
+                          color: Color(0xFFD97706),
+                          size: 20,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       const Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Strict Cross-Contamination Alert', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                            Text(
+                              'Strict Cross-Contamination Alert',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
+                            ),
                             Text(
                               'Request chefs sanitize cutting boards and utensils',
-                              style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -297,7 +382,8 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
                       Switch.adaptive(
                         value: _strictSanitization,
                         activeTrackColor: AppColors.primary,
-                        onChanged: (val) => setState(() => _strictSanitization = val),
+                        onChanged: (val) =>
+                            setState(() => _strictSanitization = val),
                       ),
                     ],
                   ),
@@ -305,23 +391,34 @@ class _AllergenPreferenceSheetState extends State<AllergenPreferenceSheet> {
                 const SizedBox(height: 16),
 
                 // Custom Note Field
-                const Text('Custom Chef Instructions (Optional)', style: AppTypography.titleSmall),
+                const Text(
+                  'Custom Chef Instructions (Optional)',
+                  style: AppTypography.titleSmall,
+                ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: _notesController,
                   maxLines: 2,
                   decoration: InputDecoration(
-                    hintText: 'e.g., Severe airborne peanut allergy, carry EpiPen...',
-                    hintStyle: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                    hintText:
+                        'e.g., Severe airborne peanut allergy, carry EpiPen...',
+                    hintStyle: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textMuted,
+                    ),
                     filled: true,
                     fillColor: AppColors.backgroundLight,
                     border: OutlineInputBorder(
                       borderRadius: AppDimensions.roundedMedium,
-                      borderSide: const BorderSide(color: AppColors.borderLight),
+                      borderSide: const BorderSide(
+                        color: AppColors.borderLight,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: AppDimensions.roundedMedium,
-                      borderSide: const BorderSide(color: AppColors.borderLight),
+                      borderSide: const BorderSide(
+                        color: AppColors.borderLight,
+                      ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: AppDimensions.roundedMedium,

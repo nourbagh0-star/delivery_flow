@@ -6,7 +6,9 @@ import 'package:delivery_flow/features/tracking/presentation/widgets/order_help_
 
 void main() {
   group('LiveActivityBanner and OrderHelpSheet Tests', () {
-    testWidgets('LiveActivityBanner renders delivery ETA and responds to tap', (tester) async {
+    testWidgets('LiveActivityBanner renders delivery ETA and responds to tap', (
+      tester,
+    ) async {
       bool tapped = false;
       bool dismissed = false;
 
@@ -34,13 +36,13 @@ void main() {
       expect(dismissed, isTrue);
     });
 
-    testWidgets('OrderHelpSheet renders help options and cancel action', (tester) async {
+    testWidgets('OrderHelpSheet renders help options and cancel action', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: OrderHelpSheet(
-              order: DeliveryOrder.sampleActiveOrder,
-            ),
+            body: OrderHelpSheet(order: DeliveryOrder.sampleActiveOrder),
           ),
         ),
       );

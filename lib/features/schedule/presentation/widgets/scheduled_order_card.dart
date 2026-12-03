@@ -7,10 +7,7 @@ import 'package:delivery_flow/features/schedule/presentation/controllers/schedul
 class ScheduledOrderCard extends StatelessWidget {
   final ScheduledOrder order;
 
-  const ScheduledOrderCard({
-    super.key,
-    required this.order,
-  });
+  const ScheduledOrderCard({super.key, required this.order});
 
   void _showRescheduleDialog(BuildContext context) {
     int selectedDayOffset = 1;
@@ -53,12 +50,24 @@ class ScheduledOrderCard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Reschedule ${order.restaurantName}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                    IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => Navigator.pop(ctx)),
+                    Text(
+                      'Reschedule ${order.restaurantName}',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: () => Navigator.pop(ctx),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                const Text('Choose Date', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                const Text(
+                  'Choose Date',
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                ),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -67,10 +76,13 @@ class ScheduledOrderCard extends StatelessWidget {
                       selected: selectedDayOffset == 1,
                       selectedColor: AppColors.primary,
                       labelStyle: TextStyle(
-                        color: selectedDayOffset == 1 ? Colors.white : AppColors.textPrimary,
+                        color: selectedDayOffset == 1
+                            ? Colors.white
+                            : AppColors.textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
-                      onSelected: (_) => setModalState(() => selectedDayOffset = 1),
+                      onSelected: (_) =>
+                          setModalState(() => selectedDayOffset = 1),
                     ),
                     const SizedBox(width: 8),
                     ChoiceChip(
@@ -78,10 +90,13 @@ class ScheduledOrderCard extends StatelessWidget {
                       selected: selectedDayOffset == 2,
                       selectedColor: AppColors.primary,
                       labelStyle: TextStyle(
-                        color: selectedDayOffset == 2 ? Colors.white : AppColors.textPrimary,
+                        color: selectedDayOffset == 2
+                            ? Colors.white
+                            : AppColors.textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
-                      onSelected: (_) => setModalState(() => selectedDayOffset = 2),
+                      onSelected: (_) =>
+                          setModalState(() => selectedDayOffset = 2),
                     ),
                     const SizedBox(width: 8),
                     ChoiceChip(
@@ -89,15 +104,21 @@ class ScheduledOrderCard extends StatelessWidget {
                       selected: selectedDayOffset == 3,
                       selectedColor: AppColors.primary,
                       labelStyle: TextStyle(
-                        color: selectedDayOffset == 3 ? Colors.white : AppColors.textPrimary,
+                        color: selectedDayOffset == 3
+                            ? Colors.white
+                            : AppColors.textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
-                      onSelected: (_) => setModalState(() => selectedDayOffset = 3),
+                      onSelected: (_) =>
+                          setModalState(() => selectedDayOffset = 3),
                     ),
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text('Choose Time Slot', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                const Text(
+                  'Choose Time Slot',
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -125,11 +146,19 @@ class ScheduledOrderCard extends StatelessWidget {
                       backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: AppDimensions.roundedMedium,
+                      ),
                     ),
                     onPressed: () {
-                      final newDate = DateTime.now().add(Duration(days: selectedDayOffset));
-                      ScheduleController.instance.rescheduleOrder(order.id, newDate, selectedSlot);
+                      final newDate = DateTime.now().add(
+                        Duration(days: selectedDayOffset),
+                      );
+                      ScheduleController.instance.rescheduleOrder(
+                        order.id,
+                        newDate,
+                        selectedSlot,
+                      );
                       Navigator.pop(ctx);
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
@@ -138,7 +167,13 @@ class ScheduledOrderCard extends StatelessWidget {
                         ),
                       );
                     },
-                    child: const Text('Confirm Reschedule', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                    child: const Text(
+                      'Confirm Reschedule',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -161,7 +196,9 @@ class ScheduledOrderCard extends StatelessWidget {
         border: Border.all(
           color: order.isRecurring
               ? const Color(0xFFCE93D8)
-              : (status == ScheduledOrderStatus.active ? AppColors.statusSuccess.withValues(alpha: 0.5) : AppColors.borderLight),
+              : (status == ScheduledOrderStatus.active
+                    ? AppColors.statusSuccess.withValues(alpha: 0.5)
+                    : AppColors.borderLight),
         ),
         boxShadow: AppDimensions.cardShadow,
       ),
@@ -202,7 +239,10 @@ class ScheduledOrderCard extends StatelessWidget {
                           if (order.reminderMinutesBefore > 0)
                             Text(
                               'Reminder: ${order.reminderMinutesBefore}m prior',
-                              style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textMuted,
+                              ),
                             ),
                         ],
                       ),
@@ -241,21 +281,31 @@ class ScheduledOrderCard extends StatelessWidget {
                   children: [
                     Text(
                       order.restaurantName,
-                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       order.destinationAddress,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
               ),
               Text(
                 '\$${order.totalPrice.toStringAsFixed(2)}',
-                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: AppColors.textPrimary),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w900,
+                  fontSize: 16,
+                  color: AppColors.textPrimary,
+                ),
               ),
             ],
           ),
@@ -276,7 +326,11 @@ class ScheduledOrderCard extends StatelessWidget {
                 ),
                 child: Text(
                   name,
-                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               );
             }).toList(),
@@ -294,7 +348,11 @@ class ScheduledOrderCard extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.repeat_rounded, size: 14, color: Color(0xFF7B1FA2)),
+                  const Icon(
+                    Icons.repeat_rounded,
+                    size: 14,
+                    color: Color(0xFF7B1FA2),
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     'Recurring Plan (${order.recurringDiscountPercent}% Subscriber Discount Applied)',
@@ -313,7 +371,11 @@ class ScheduledOrderCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               'Note: ${order.notes}',
-              style: const TextStyle(fontSize: 11, fontStyle: FontStyle.italic, color: AppColors.textMuted),
+              style: const TextStyle(
+                fontSize: 11,
+                fontStyle: FontStyle.italic,
+                color: AppColors.textMuted,
+              ),
             ),
           ],
 
@@ -327,70 +389,146 @@ class ScheduledOrderCard extends StatelessWidget {
               // Reschedule Button
               TextButton.icon(
                 style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   visualDensity: VisualDensity.compact,
                 ),
-                icon: const Icon(Icons.schedule_rounded, size: 15, color: AppColors.primary),
-                label: const Text('Reschedule', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                icon: const Icon(
+                  Icons.schedule_rounded,
+                  size: 15,
+                  color: AppColors.primary,
+                ),
+                label: const Text(
+                  'Reschedule',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
+                ),
                 onPressed: () => _showRescheduleDialog(context),
               ),
 
               // Pause / Resume Button
-              if (status == ScheduledOrderStatus.active || status == ScheduledOrderStatus.scheduled)
+              if (status == ScheduledOrderStatus.active ||
+                  status == ScheduledOrderStatus.scheduled)
                 TextButton.icon(
                   style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     visualDensity: VisualDensity.compact,
                   ),
-                  icon: const Icon(Icons.pause_circle_outline_rounded, size: 15, color: Color(0xFFFFA000)),
-                  label: const Text('Pause', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFFFFA000))),
-                  onPressed: () => ScheduleController.instance.pauseOrder(order.id),
+                  icon: const Icon(
+                    Icons.pause_circle_outline_rounded,
+                    size: 15,
+                    color: Color(0xFFFFA000),
+                  ),
+                  label: const Text(
+                    'Pause',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFFFFA000),
+                    ),
+                  ),
+                  onPressed: () =>
+                      ScheduleController.instance.pauseOrder(order.id),
                 )
               else if (status == ScheduledOrderStatus.paused)
                 TextButton.icon(
                   style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     visualDensity: VisualDensity.compact,
                   ),
-                  icon: const Icon(Icons.play_circle_outline_rounded, size: 15, color: AppColors.statusSuccess),
-                  label: const Text('Resume', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.statusSuccess)),
-                  onPressed: () => ScheduleController.instance.resumeOrder(order.id),
+                  icon: const Icon(
+                    Icons.play_circle_outline_rounded,
+                    size: 15,
+                    color: AppColors.statusSuccess,
+                  ),
+                  label: const Text(
+                    'Resume',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.statusSuccess,
+                    ),
+                  ),
+                  onPressed: () =>
+                      ScheduleController.instance.resumeOrder(order.id),
                 ),
 
               // Skip This Week (for recurring)
               if (order.isRecurring && status != ScheduledOrderStatus.skipped)
                 TextButton.icon(
                   style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     visualDensity: VisualDensity.compact,
                   ),
-                  icon: const Icon(Icons.skip_next_rounded, size: 15, color: Color(0xFF7B1FA2)),
-                  label: const Text('Skip Week', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF7B1FA2))),
-                  onPressed: () => ScheduleController.instance.skipNextDelivery(order.id),
+                  icon: const Icon(
+                    Icons.skip_next_rounded,
+                    size: 15,
+                    color: Color(0xFF7B1FA2),
+                  ),
+                  label: const Text(
+                    'Skip Week',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF7B1FA2),
+                    ),
+                  ),
+                  onPressed: () =>
+                      ScheduleController.instance.skipNextDelivery(order.id),
                 ),
 
               const Spacer(),
 
               // Cancel button
               IconButton(
-                icon: const Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.statusError),
+                icon: const Icon(
+                  Icons.delete_outline_rounded,
+                  size: 18,
+                  color: AppColors.statusError,
+                ),
                 tooltip: 'Cancel Order',
                 onPressed: () {
                   showDialog(
                     context: context,
                     builder: (ctx) => AlertDialog(
-                      shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedLarge),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: AppDimensions.roundedLarge,
+                      ),
                       title: const Text('Cancel Scheduled Order?'),
-                      content: Text('Cancel upcoming delivery from ${order.restaurantName}?'),
+                      content: Text(
+                        'Cancel upcoming delivery from ${order.restaurantName}?',
+                      ),
                       actions: [
-                        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Keep')),
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          child: const Text('Keep'),
+                        ),
                         ElevatedButton(
-                          style: ElevatedButton.styleFrom(backgroundColor: AppColors.statusError),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.statusError,
+                          ),
                           onPressed: () {
                             ScheduleController.instance.cancelOrder(order.id);
                             Navigator.pop(ctx);
                           },
-                          child: const Text('Cancel Order', style: TextStyle(color: Colors.white)),
+                          child: const Text(
+                            'Cancel Order',
+                            style: TextStyle(color: Colors.white),
+                          ),
                         ),
                       ],
                     ),

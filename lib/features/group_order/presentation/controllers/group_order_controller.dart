@@ -5,7 +5,8 @@ import 'package:delivery_flow/features/notifications/presentation/controllers/no
 import 'package:delivery_flow/features/notifications/data/models/app_notification.dart';
 
 class GroupOrderController extends ChangeNotifier {
-  static final GroupOrderController _instance = GroupOrderController._internal();
+  static final GroupOrderController _instance =
+      GroupOrderController._internal();
   factory GroupOrderController() => _instance;
   static GroupOrderController get instance => _instance;
 
@@ -200,7 +201,8 @@ class GroupOrderController extends ChangeNotifier {
 
     NotificationController.instance.pushNotification(
       title: '${randomGuest.name} added ${dish.name}! 🍲',
-      message: 'Your group basket now has ${_session!.totalItemsCount} items (\$${_session!.groupSubtotal.toStringAsFixed(2)}).',
+      message:
+          'Your group basket now has ${_session!.totalItemsCount} items (\$${_session!.groupSubtotal.toStringAsFixed(2)}).',
       category: NotificationCategory.order,
       showHeadsUp: true,
     );

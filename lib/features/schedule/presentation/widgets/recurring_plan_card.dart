@@ -7,10 +7,7 @@ import 'package:delivery_flow/features/schedule/presentation/controllers/schedul
 class RecurringPlanCard extends StatelessWidget {
   final MealSubscriptionPlan plan;
 
-  const RecurringPlanCard({
-    super.key,
-    required this.plan,
-  });
+  const RecurringPlanCard({super.key, required this.plan});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +17,9 @@ class RecurringPlanCard extends StatelessWidget {
         color: AppColors.surfaceLight,
         borderRadius: AppDimensions.roundedLarge,
         border: Border.all(
-          color: plan.isActive ? const Color(0xFFCE93D8) : AppColors.borderLight,
+          color: plan.isActive
+              ? const Color(0xFFCE93D8)
+              : AppColors.borderLight,
           width: plan.isActive ? 1.5 : 1.0,
         ),
         boxShadow: AppDimensions.cardShadow,
@@ -49,12 +48,20 @@ class RecurringPlanCard extends StatelessWidget {
                   children: [
                     Text(
                       plan.title,
-                      style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: AppColors.textPrimary),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 15,
+                        color: AppColors.textPrimary,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${plan.restaurantName} • \$${plan.pricePerDelivery.toStringAsFixed(2)} / meal',
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -62,7 +69,8 @@ class RecurringPlanCard extends StatelessWidget {
               Switch.adaptive(
                 value: plan.isActive,
                 activeTrackColor: const Color(0xFF7B1FA2),
-                onChanged: (_) => ScheduleController.instance.toggleSubscription(plan.id),
+                onChanged: (_) =>
+                    ScheduleController.instance.toggleSubscription(plan.id),
               ),
             ],
           ),
@@ -71,7 +79,10 @@ class RecurringPlanCard extends StatelessWidget {
 
           Text(
             plan.description,
-            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textSecondary,
+            ),
           ),
 
           const SizedBox(height: 12),
@@ -83,12 +94,19 @@ class RecurringPlanCard extends StatelessWidget {
                 spacing: 4,
                 children: plan.daysOfWeek.map((day) {
                   return Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
-                      color: plan.isActive ? const Color(0xFFF3E5F5) : AppColors.backgroundLight,
+                      color: plan.isActive
+                          ? const Color(0xFFF3E5F5)
+                          : AppColors.backgroundLight,
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(
-                        color: plan.isActive ? const Color(0xFFCE93D8) : AppColors.borderLight,
+                        color: plan.isActive
+                            ? const Color(0xFFCE93D8)
+                            : AppColors.borderLight,
                       ),
                     ),
                     child: Text(
@@ -96,7 +114,9 @@ class RecurringPlanCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: plan.isActive ? const Color(0xFF7B1FA2) : AppColors.textMuted,
+                        color: plan.isActive
+                            ? const Color(0xFF7B1FA2)
+                            : AppColors.textMuted,
                       ),
                     ),
                   );
@@ -121,7 +141,11 @@ class RecurringPlanCard extends StatelessWidget {
               const Spacer(),
               Text(
                 plan.timeSlot,
-                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.textMuted),
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textMuted,
+                ),
               ),
             ],
           ),

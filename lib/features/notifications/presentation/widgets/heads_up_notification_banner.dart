@@ -16,7 +16,8 @@ class HeadsUpNotificationBanner extends StatefulWidget {
   });
 
   @override
-  State<HeadsUpNotificationBanner> createState() => _HeadsUpNotificationBannerState();
+  State<HeadsUpNotificationBanner> createState() =>
+      _HeadsUpNotificationBannerState();
 }
 
 class _HeadsUpNotificationBannerState extends State<HeadsUpNotificationBanner>
@@ -33,13 +34,10 @@ class _HeadsUpNotificationBannerState extends State<HeadsUpNotificationBanner>
       duration: const Duration(milliseconds: 350),
     );
 
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, -0.6),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _animController,
-      curve: Curves.easeOutBack,
-    ));
+    _slideAnimation =
+        Tween<Offset>(begin: const Offset(0, -0.6), end: Offset.zero).animate(
+          CurvedAnimation(parent: _animController, curve: Curves.easeOutBack),
+        );
 
     _fadeAnimation = CurvedAnimation(
       parent: _animController,
@@ -77,12 +75,17 @@ class _HeadsUpNotificationBannerState extends State<HeadsUpNotificationBanner>
               borderRadius: AppDimensions.roundedLarge,
               onTap: widget.onTap,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceLight,
                   borderRadius: AppDimensions.roundedLarge,
                   border: Border.all(
-                    color: widget.notification.categoryColor.withValues(alpha: 0.3),
+                    color: widget.notification.categoryColor.withValues(
+                      alpha: 0.3,
+                    ),
                     width: 1.5,
                   ),
                 ),
@@ -93,7 +96,9 @@ class _HeadsUpNotificationBannerState extends State<HeadsUpNotificationBanner>
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: widget.notification.categoryColor.withValues(alpha: 0.12),
+                        color: widget.notification.categoryColor.withValues(
+                          alpha: 0.12,
+                        ),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
@@ -148,9 +153,16 @@ class _HeadsUpNotificationBannerState extends State<HeadsUpNotificationBanner>
                     ),
                     const SizedBox(width: 8),
                     IconButton(
-                      icon: const Icon(Icons.close_rounded, size: 18, color: AppColors.textMuted),
+                      icon: const Icon(
+                        Icons.close_rounded,
+                        size: 18,
+                        color: AppColors.textMuted,
+                      ),
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+                      constraints: const BoxConstraints(
+                        minWidth: 24,
+                        minHeight: 24,
+                      ),
                       onPressed: _handleDismiss,
                     ),
                   ],

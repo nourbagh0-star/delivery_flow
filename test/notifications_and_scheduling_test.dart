@@ -41,107 +41,114 @@ void main() {
 
       // Test simulation helper
       controller.simulateCourierAlert();
-      expect(controller.notifications.first.title.contains('Alex Vance'), isTrue);
+      expect(
+        controller.notifications.first.title.contains('Alex Vance'),
+        isTrue,
+      );
     });
 
-    testWidgets('NotificationsScreen renders tabs and applies promo code to CartController', (tester) async {
-      final cart = CartController();
-      final controller = NotificationController.instance;
+    testWidgets(
+      'NotificationsScreen renders tabs and applies promo code to CartController',
+      (tester) async {
+        final cart = CartController();
+        final controller = NotificationController.instance;
 
-      // Add a promo notification
-      controller.pushNotification(
-        title: 'Flash Sale: 20% OFF 🍔',
-        message: 'Save 20% on any burger craving today. Use promo code TASTY20.',
-        category: NotificationCategory.promo,
-        promoCode: 'TASTY20',
-        showHeadsUp: false,
-      );
+        // Add a promo notification
+        controller.pushNotification(
+          title: 'Flash Sale: 20% OFF 🍔',
+          message:
+              'Save 20% on any burger craving today. Use promo code TASTY20.',
+          category: NotificationCategory.promo,
+          promoCode: 'TASTY20',
+          showHeadsUp: false,
+        );
 
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const NotificationsScreen(),
-        ),
-      );
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const NotificationsScreen(),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      // Check AppBar and Tabs
-      expect(find.text('Notifications'), findsOneWidget);
-      expect(find.text('All'), findsOneWidget);
-      expect(find.text('Orders'), findsOneWidget);
-      expect(find.text('Offers'), findsOneWidget);
-      expect(find.text('Account'), findsOneWidget);
+        // Check AppBar and Tabs
+        expect(find.text('Notifications'), findsOneWidget);
+        expect(find.text('All'), findsOneWidget);
+        expect(find.text('Orders'), findsOneWidget);
+        expect(find.text('Offers'), findsOneWidget);
+        expect(find.text('Account'), findsOneWidget);
 
-      // Check Promo Card & Apply button
-      expect(find.text('CODE: TASTY20'), findsWidgets);
-      final applyButton = find.text('Apply to Cart').first;
-      expect(applyButton, findsOneWidget);
+        // Check Promo Card & Apply button
+        expect(find.text('CODE: TASTY20'), findsWidgets);
+        final applyButton = find.text('Apply to Cart').first;
+        expect(applyButton, findsOneWidget);
 
-      // Tap Apply to Cart
-      await tester.tap(applyButton);
-      await tester.pumpAndSettle();
+        // Tap Apply to Cart
+        await tester.tap(applyButton);
+        await tester.pumpAndSettle();
 
-      expect(cart.appliedPromo, equals('TASTY20'));
-      expect(cart.promoDiscount, equals(6.00));
+        expect(cart.appliedPromo, equals('TASTY20'));
+        expect(cart.promoDiscount, equals(6.00));
 
-      // Tap Offers tab
-      await tester.tap(find.text('Offers'));
-      await tester.pumpAndSettle();
-      expect(find.text('CODE: TASTY20'), findsWidgets);
-    });
+        // Tap Offers tab
+        await tester.tap(find.text('Offers'));
+        await tester.pumpAndSettle();
+        expect(find.text('CODE: TASTY20'), findsWidgets);
+      },
+    );
 
-    testWidgets('CheckoutScreen supports Scheduled Delivery timing and window selection', (tester) async {
-      tester.view.physicalSize = const Size(800, 1600);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-      });
+    testWidgets(
+      'CheckoutScreen supports Scheduled Delivery timing and window selection',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1600);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
 
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const CheckoutScreen(),
-        ),
-      );
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          MaterialApp(theme: AppTheme.lightTheme, home: const CheckoutScreen()),
+        );
+        await tester.pumpAndSettle();
 
-      // Verify Delivery Timing header and cards
-      expect(find.text('Delivery Timing'), findsOneWidget);
-      expect(find.text('Now (ASAP)'), findsOneWidget);
-      expect(find.text('Schedule Ahead'), findsOneWidget);
+        // Verify Delivery Timing header and cards
+        expect(find.text('Delivery Timing'), findsOneWidget);
+        expect(find.text('Now (ASAP)'), findsOneWidget);
+        expect(find.text('Schedule Ahead'), findsOneWidget);
 
-      // Initially in ASAP mode, so Standard & Priority cards exist
-      expect(find.text('Standard'), findsOneWidget);
-      expect(find.text('Priority ⚡'), findsOneWidget);
+        // Initially in ASAP mode, so Standard & Priority cards exist
+        expect(find.text('Standard'), findsOneWidget);
+        expect(find.text('Priority ⚡'), findsOneWidget);
 
-      // Switch to Schedule Ahead
-      await tester.tap(find.text('Schedule Ahead'));
-      await tester.pumpAndSettle();
+        // Switch to Schedule Ahead
+        await tester.tap(find.text('Schedule Ahead'));
+        await tester.pumpAndSettle();
 
-      // Standard and Priority speed cards should be hidden
-      expect(find.text('Standard'), findsNothing);
+        // Standard and Priority speed cards should be hidden
+        expect(find.text('Standard'), findsNothing);
 
-      // Date and window selectors should appear
-      expect(find.text('Select Delivery Date'), findsOneWidget);
-      expect(find.text('Select Delivery Window'), findsOneWidget);
-      expect(find.text('Tomorrow'), findsOneWidget);
-      expect(find.text('6:00 PM - 6:30 PM'), findsOneWidget);
+        // Date and window selectors should appear
+        expect(find.text('Select Delivery Date'), findsOneWidget);
+        expect(find.text('Select Delivery Window'), findsOneWidget);
+        expect(find.text('Tomorrow'), findsOneWidget);
+        expect(find.text('6:00 PM - 6:30 PM'), findsOneWidget);
 
-      // Select Tomorrow
-      await tester.tap(find.text('Tomorrow'));
-      await tester.pumpAndSettle();
+        // Select Tomorrow
+        await tester.tap(find.text('Tomorrow'));
+        await tester.pumpAndSettle();
 
-      // Select 6:00 PM - 6:30 PM
-      await tester.tap(find.text('6:00 PM - 6:30 PM'), warnIfMissed: false);
-      await tester.pumpAndSettle();
+        // Select 6:00 PM - 6:30 PM
+        await tester.tap(find.text('6:00 PM - 6:30 PM'), warnIfMissed: false);
+        await tester.pumpAndSettle();
 
-      // Switch back to Now (ASAP)
-      await tester.tap(find.text('Now (ASAP)'));
-      await tester.pumpAndSettle();
+        // Switch back to Now (ASAP)
+        await tester.tap(find.text('Now (ASAP)'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Standard'), findsOneWidget);
-      expect(find.text('Priority ⚡'), findsOneWidget);
-    });
+        expect(find.text('Standard'), findsOneWidget);
+        expect(find.text('Priority ⚡'), findsOneWidget);
+      },
+    );
   });
 }

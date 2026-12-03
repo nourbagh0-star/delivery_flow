@@ -1,31 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:delivery_flow/core/theme/app_colors.dart';
 
-enum WaypointType {
-  pickup,
-  detour,
-  dropoff,
-}
+enum WaypointType { pickup, detour, dropoff }
 
-enum TrafficLevel {
-  clear,
-  moderate,
-  heavy,
-}
+enum TrafficLevel { clear, moderate, heavy }
 
-enum NavigationTurn {
-  straight,
-  turnLeft,
-  turnRight,
-  stopover,
-  arriving,
-}
+enum NavigationTurn { straight, turnLeft, turnRight, stopover, arriving }
 
 class Waypoint {
   final String id;
   final String title;
   final String subtitle;
   final WaypointType type;
+
   /// Relative position on the map canvas normalized (0.0 to 1.0)
   final Offset positionRatio;
   final String address;
@@ -171,7 +158,10 @@ class RouteTelemetry {
   String get formattedSpeed => '${currentSpeedKmh.round()} km/h';
 
   String get formattedEta {
-    if (remainingMinutes <= 0 || (isNearArrival && remainingDistanceKm < 0.15)) return 'Arriving now';
+    if (remainingMinutes <= 0 ||
+        (isNearArrival && remainingDistanceKm < 0.15)) {
+      return 'Arriving now';
+    }
     return '~$remainingMinutes mins';
   }
 }

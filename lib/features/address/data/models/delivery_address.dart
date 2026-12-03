@@ -1,9 +1,4 @@
-enum AddressType {
-  home,
-  work,
-  gym,
-  other,
-}
+enum AddressType { home, work, gym, other }
 
 extension AddressTypeX on AddressType {
   String get label {

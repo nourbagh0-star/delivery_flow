@@ -73,7 +73,9 @@ class RefundController extends ChangeNotifier {
         ? double.parse((rawItemSubtotal * 0.10).toStringAsFixed(2))
         : 0.0;
 
-    final totalCompensation = double.parse((rawItemSubtotal + bonusCredit).toStringAsFixed(2));
+    final totalCompensation = double.parse(
+      (rawItemSubtotal + bonusCredit).toStringAsFixed(2),
+    );
 
     final randomId = 1000 + Random().nextInt(9000);
     final caseId = 'CASE-$randomId';
@@ -100,7 +102,9 @@ class RefundController extends ChangeNotifier {
     _incidents.insert(0, incident);
 
     if (resolution == ResolutionOption.walletCredit) {
-      _walletBalance = double.parse((_walletBalance + totalCompensation).toStringAsFixed(2));
+      _walletBalance = double.parse(
+        (_walletBalance + totalCompensation).toStringAsFixed(2),
+      );
       _transactions.insert(
         0,
         WalletTransaction(
@@ -116,21 +120,24 @@ class RefundController extends ChangeNotifier {
 
       NotificationController.instance.pushNotification(
         title: 'Instant Refund Credited! 💳',
-        message: 'Deposited \$${totalCompensation.toStringAsFixed(2)} to your DeliveryFlow Wallet for $restaurantName. Ready to spend!',
+        message:
+            'Deposited \$${totalCompensation.toStringAsFixed(2)} to your DeliveryFlow Wallet for $restaurantName. Ready to spend!',
         category: NotificationCategory.order,
         showHeadsUp: true,
       );
     } else if (resolution == ResolutionOption.originalPayment) {
       NotificationController.instance.pushNotification(
         title: 'Card Refund Initiated 🏦',
-        message: 'Refund of \$${rawItemSubtotal.toStringAsFixed(2)} submitted to your payment issuer ($caseId). Settles in 3-5 days.',
+        message:
+            'Refund of \$${rawItemSubtotal.toStringAsFixed(2)} submitted to your payment issuer ($caseId). Settles in 3-5 days.',
         category: NotificationCategory.order,
         showHeadsUp: true,
       );
     } else if (resolution == ResolutionOption.priorityRedelivery) {
       NotificationController.instance.pushNotification(
         title: 'Express Redelivery Dispatched 🛵',
-        message: '$restaurantName kitchen is prioritizing your remake ($caseId). Courier will arrive in ~20 mins.',
+        message:
+            '$restaurantName kitchen is prioritizing your remake ($caseId). Courier will arrive in ~20 mins.',
         category: NotificationCategory.order,
         showHeadsUp: true,
       );

@@ -84,7 +84,9 @@ class _RewardsScreenState extends State<RewardsScreen> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Voucher "${voucher['title']}" redeemed and applied to cart!'),
+        content: Text(
+          'Voucher "${voucher['title']}" redeemed and applied to cart!',
+        ),
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.statusSuccess,
         action: SnackBarAction(
@@ -104,9 +106,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Rewards & Loyalty'),
-      ),
+      appBar: AppBar(title: const Text('Rewards & Loyalty')),
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.space20),
         children: [
@@ -121,7 +121,10 @@ class _RewardsScreenState extends State<RewardsScreen> {
               ),
               borderRadius: AppDimensions.roundedLarge,
               boxShadow: AppDimensions.elevatedShadow,
-              border: Border.all(color: const Color(0xFFD4AF37).withValues(alpha: 0.4), width: 1.5),
+              border: Border.all(
+                color: const Color(0xFFD4AF37).withValues(alpha: 0.4),
+                width: 1.5,
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,7 +140,11 @@ class _RewardsScreenState extends State<RewardsScreen> {
                             color: Color(0xFFD4AF37),
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 20),
+                          child: const Icon(
+                            Icons.workspace_premium_rounded,
+                            color: Colors.white,
+                            size: 20,
+                          ),
                         ),
                         const SizedBox(width: 10),
                         const Text(
@@ -153,7 +160,11 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     ),
                     const Text(
                       'FLOW PASS',
-                      style: TextStyle(color: Colors.white38, fontSize: 11, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        color: Colors.white38,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ],
                 ),
@@ -179,12 +190,20 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     const SizedBox(width: 8),
                     const Text(
                       'points',
-                      style: TextStyle(color: Color(0xFFD4AF37), fontSize: 14, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        color: Color(0xFFD4AF37),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const Spacer(),
                     Text(
                       '≈ \$${(_userPoints / 100).toStringAsFixed(2)} value',
-                      style: const TextStyle(color: Colors.white60, fontSize: 13, fontWeight: FontWeight.w600),
+                      style: const TextStyle(
+                        color: Colors.white60,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ],
                 ),
@@ -197,15 +216,27 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     value: 0.82,
                     minHeight: 6,
                     backgroundColor: Colors.white12,
-                    valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFD4AF37)),
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      Color(0xFFD4AF37),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 8),
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Gold Status', style: TextStyle(color: Colors.white70, fontSize: 11)),
-                    Text('80 pts to Platinum 💎', style: TextStyle(color: Color(0xFFD4AF37), fontSize: 11, fontWeight: FontWeight.w700)),
+                    Text(
+                      'Gold Status',
+                      style: TextStyle(color: Colors.white70, fontSize: 11),
+                    ),
+                    Text(
+                      '80 pts to Platinum 💎',
+                      style: TextStyle(
+                        color: Color(0xFFD4AF37),
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -216,7 +247,10 @@ class _RewardsScreenState extends State<RewardsScreen> {
           // Redeem Rewards Section
           const Text('Redeem Vouchers', style: AppTypography.titleMedium),
           const SizedBox(height: 4),
-          const Text('Convert points into instant savings at checkout', style: AppTypography.bodySmall),
+          const Text(
+            'Convert points into instant savings at checkout',
+            style: AppTypography.bodySmall,
+          ),
           const SizedBox(height: 12),
 
           ..._vouchers.map((voucher) {
@@ -229,29 +263,48 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: (voucher['color'] as Color).withValues(alpha: 0.12),
+                        color: (voucher['color'] as Color).withValues(
+                          alpha: 0.12,
+                        ),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Icon(voucher['icon'] as IconData, color: voucher['color'] as Color, size: 26),
+                      child: Icon(
+                        voucher['icon'] as IconData,
+                        color: voucher['color'] as Color,
+                        size: 26,
+                      ),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(voucher['title'] as String, style: AppTypography.titleSmall),
+                          Text(
+                            voucher['title'] as String,
+                            style: AppTypography.titleSmall,
+                          ),
                           const SizedBox(height: 2),
-                          Text(voucher['description'] as String, style: AppTypography.bodySmall),
+                          Text(
+                            voucher['description'] as String,
+                            style: AppTypography.bodySmall,
+                          ),
                           const SizedBox(height: 6),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.backgroundLight,
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
                               '${voucher['cost']} pts',
-                              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
                             ),
                           ),
                         ],
@@ -260,14 +313,26 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     const SizedBox(width: 8),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: canAfford ? AppColors.primary : AppColors.borderLight,
-                        foregroundColor: canAfford ? Colors.white : AppColors.textMuted,
+                        backgroundColor: canAfford
+                            ? AppColors.primary
+                            : AppColors.borderLight,
+                        foregroundColor: canAfford
+                            ? Colors.white
+                            : AppColors.textMuted,
                         minimumSize: const Size(80, 36),
                         padding: const EdgeInsets.symmetric(horizontal: 14),
                         elevation: 0,
                       ),
-                      onPressed: canAfford ? () => _redeemVoucher(voucher) : null,
-                      child: const Text('Redeem', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                      onPressed: canAfford
+                          ? () => _redeemVoucher(voucher)
+                          : null,
+                      child: const Text(
+                        'Redeem',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -278,7 +343,10 @@ class _RewardsScreenState extends State<RewardsScreen> {
           const SizedBox(height: 20),
 
           // Points History Section
-          const Text('Recent Points Activity', style: AppTypography.titleMedium),
+          const Text(
+            'Recent Points Activity',
+            style: AppTypography.titleMedium,
+          ),
           const SizedBox(height: 12),
 
           AppCard(
@@ -297,20 +365,39 @@ class _RewardsScreenState extends State<RewardsScreen> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(item['title']!, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                              Text(
+                                item['title']!,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                               const SizedBox(height: 2),
-                              Text(item['date']!, style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
+                              Text(
+                                item['date']!,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  color: AppColors.textMuted,
+                                ),
+                              ),
                             ],
                           ),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFE8F5E9),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
                               item['points']!,
-                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.statusSuccess),
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.statusSuccess,
+                              ),
                             ),
                           ),
                         ],

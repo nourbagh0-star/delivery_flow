@@ -17,17 +17,16 @@ void main() {
       expect(controller.themeMode, ThemeMode.light);
     });
 
-    testWidgets('OrderHistoryScreen renders filter chips and active order card', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: OrderHistoryScreen(),
-        ),
-      );
+    testWidgets(
+      'OrderHistoryScreen renders filter chips and active order card',
+      (tester) async {
+        await tester.pumpWidget(const MaterialApp(home: OrderHistoryScreen()));
 
-      expect(find.text('All Orders'), findsOneWidget);
-      expect(find.text('Active (1)'), findsOneWidget);
-      expect(find.text('Artisan Burger Co.'), findsOneWidget);
-      expect(find.text('Track Live'), findsOneWidget);
-    });
+        expect(find.text('All Orders'), findsOneWidget);
+        expect(find.text('Active (1)'), findsOneWidget);
+        expect(find.text('Artisan Burger Co.'), findsOneWidget);
+        expect(find.text('Track Live'), findsOneWidget);
+      },
+    );
   });
 }

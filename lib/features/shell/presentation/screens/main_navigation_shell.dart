@@ -34,10 +34,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
     return Scaffold(
       body: Stack(
         children: [
-          IndexedStack(
-            index: _currentIndex,
-            children: _screens,
-          ),
+          IndexedStack(index: _currentIndex, children: _screens),
 
           // Floating Persistent Live Delivery Banner on non-tracking tabs
           if (_currentIndex != 0 && _showLiveBanner)
@@ -86,7 +83,9 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                     NotificationController.instance.markAsRead(notif.id);
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+                      MaterialPageRoute(
+                        builder: (_) => const NotificationsScreen(),
+                      ),
                     );
                   },
                   onDismiss: () {
@@ -102,7 +101,10 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
         decoration: BoxDecoration(
           color: AppColors.surfaceLight,
           border: Border(
-            top: BorderSide(color: AppColors.borderLight.withValues(alpha: 0.8), width: 1),
+            top: BorderSide(
+              color: AppColors.borderLight.withValues(alpha: 0.8),
+              width: 1,
+            ),
           ),
           boxShadow: [
             BoxShadow(
@@ -133,23 +135,35 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
               selectedIcon: Badge(
                 backgroundColor: AppColors.primary,
                 smallSize: 8,
-                child: Icon(Icons.delivery_dining_rounded, color: AppColors.primary),
+                child: Icon(
+                  Icons.delivery_dining_rounded,
+                  color: AppColors.primary,
+                ),
               ),
               label: 'Tracking',
             ),
             NavigationDestination(
               icon: Icon(Icons.explore_outlined),
-              selectedIcon: Icon(Icons.explore_rounded, color: AppColors.primary),
+              selectedIcon: Icon(
+                Icons.explore_rounded,
+                color: AppColors.primary,
+              ),
               label: 'Explore',
             ),
             NavigationDestination(
               icon: Icon(Icons.receipt_long_outlined),
-              selectedIcon: Icon(Icons.receipt_long_rounded, color: AppColors.primary),
+              selectedIcon: Icon(
+                Icons.receipt_long_rounded,
+                color: AppColors.primary,
+              ),
               label: 'Orders',
             ),
             NavigationDestination(
               icon: Icon(Icons.person_outline_rounded),
-              selectedIcon: Icon(Icons.person_rounded, color: AppColors.primary),
+              selectedIcon: Icon(
+                Icons.person_rounded,
+                color: AppColors.primary,
+              ),
               label: 'Profile',
             ),
           ],

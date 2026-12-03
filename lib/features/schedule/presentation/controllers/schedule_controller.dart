@@ -21,17 +21,26 @@ class ScheduleController extends ChangeNotifier {
   late List<MealSubscriptionPlan> _subscriptions;
 
   List<ScheduledOrder> get scheduledOrders => List.unmodifiable(_orders);
-  List<MealSubscriptionPlan> get subscriptions => List.unmodifiable(_subscriptions);
+  List<MealSubscriptionPlan> get subscriptions =>
+      List.unmodifiable(_subscriptions);
 
-  List<ScheduledOrder> get upcomingOrders =>
-      _orders.where((o) => o.status == ScheduledOrderStatus.scheduled || o.status == ScheduledOrderStatus.active).toList();
+  List<ScheduledOrder> get upcomingOrders => _orders
+      .where(
+        (o) =>
+            o.status == ScheduledOrderStatus.scheduled ||
+            o.status == ScheduledOrderStatus.active,
+      )
+      .toList();
 
-  List<ScheduledOrder> get recurringOrders =>
-      _orders.where((o) => o.isRecurring && o.status != ScheduledOrderStatus.cancelled).toList();
+  List<ScheduledOrder> get recurringOrders => _orders
+      .where((o) => o.isRecurring && o.status != ScheduledOrderStatus.cancelled)
+      .toList();
 
   void _initDefaults() {
     final tomorrow = DateTime.now().add(const Duration(days: 1));
-    final friday = DateTime.now().add(Duration(days: (DateTime.friday - DateTime.now().weekday + 7) % 7));
+    final friday = DateTime.now().add(
+      Duration(days: (DateTime.friday - DateTime.now().weekday + 7) % 7),
+    );
 
     _orders = [
       ScheduledOrder(
@@ -41,7 +50,11 @@ class ScheduleController extends ChangeNotifier {
         destinationAddress: '1042 Market St, Apt 4B',
         scheduledDate: tomorrow,
         timeSlot: '12:30 PM - 1:00 PM',
-        itemNames: const ['Classic Truffle Burger', 'Crispy Truffle Fries', 'Coca-Cola Zero'],
+        itemNames: const [
+          'Classic Truffle Burger',
+          'Crispy Truffle Fries',
+          'Coca-Cola Zero',
+        ],
         totalPrice: 24.50,
         isRecurring: false,
         status: ScheduledOrderStatus.scheduled,
@@ -54,7 +67,10 @@ class ScheduleController extends ChangeNotifier {
         destinationAddress: '1042 Market St, Apt 4B',
         scheduledDate: friday,
         timeSlot: '1:00 PM - 1:30 PM',
-        itemNames: const ['Roasted Salmon Grain Bowl', 'Fresh Pressed Green Juice'],
+        itemNames: const [
+          'Roasted Salmon Grain Bowl',
+          'Fresh Pressed Green Juice',
+        ],
         totalPrice: 19.80,
         isRecurring: true,
         recurringDays: const ['Mon', 'Wed', 'Fri'],
@@ -70,7 +86,8 @@ class ScheduleController extends ChangeNotifier {
         id: 'sub-office-lunch',
         title: 'Weekday Office Lunch Pass',
         restaurantName: 'Artisan Burger Co.',
-        description: 'Auto-scheduled curated hot lunches delivered to your office desk 3 days a week.',
+        description:
+            'Auto-scheduled curated hot lunches delivered to your office desk 3 days a week.',
         daysOfWeek: const ['Mon', 'Wed', 'Fri'],
         timeSlot: '12:00 PM - 12:30 PM',
         pricePerDelivery: 16.50,
@@ -83,7 +100,8 @@ class ScheduleController extends ChangeNotifier {
         id: 'sub-weekend-dinner',
         title: 'Weekend Family Feast Box',
         restaurantName: 'Napoli Woodfired Pizza',
-        description: 'Friday evening fresh pizza party delivered hot right as the weekend kicks off.',
+        description:
+            'Friday evening fresh pizza party delivered hot right as the weekend kicks off.',
         daysOfWeek: const ['Fri', 'Sat'],
         timeSlot: '7:30 PM - 8:00 PM',
         pricePerDelivery: 32.00,
@@ -133,10 +151,13 @@ class ScheduleController extends ChangeNotifier {
     _orders.insert(0, newOrder);
 
     // Push notification for schedule confirmation
-    final scheduleType = isRecurring ? 'Recurring Weekly Plan' : 'Scheduled Delivery';
+    final scheduleType = isRecurring
+        ? 'Recurring Weekly Plan'
+        : 'Scheduled Delivery';
     NotificationController.instance.pushNotification(
       title: '$scheduleType Confirmed! 🗓️',
-      message: '${newOrder.restaurantName} is scheduled for ${newOrder.fullScheduleSummary}.',
+      message:
+          '${newOrder.restaurantName} is scheduled for ${newOrder.fullScheduleSummary}.',
       category: NotificationCategory.order,
       showHeadsUp: true,
     );
@@ -156,7 +177,8 @@ class ScheduleController extends ChangeNotifier {
 
       NotificationController.instance.pushNotification(
         title: 'Delivery Rescheduled! ⏰',
-        message: 'Order ${_orders[index].restaurantName} moved to ${_orders[index].fullScheduleSummary}.',
+        message:
+            'Order ${_orders[index].restaurantName} moved to ${_orders[index].fullScheduleSummary}.',
         category: NotificationCategory.order,
         showHeadsUp: true,
       );
@@ -168,7 +190,9 @@ class ScheduleController extends ChangeNotifier {
   void pauseOrder(String id) {
     final index = _orders.indexWhere((o) => o.id == id);
     if (index != -1) {
-      _orders[index] = _orders[index].copyWith(status: ScheduledOrderStatus.paused);
+      _orders[index] = _orders[index].copyWith(
+        status: ScheduledOrderStatus.paused,
+      );
       notifyListeners();
     }
   }
@@ -176,7 +200,9 @@ class ScheduleController extends ChangeNotifier {
   void resumeOrder(String id) {
     final index = _orders.indexWhere((o) => o.id == id);
     if (index != -1) {
-      _orders[index] = _orders[index].copyWith(status: ScheduledOrderStatus.active);
+      _orders[index] = _orders[index].copyWith(
+        status: ScheduledOrderStatus.active,
+      );
       notifyListeners();
     }
   }
@@ -184,11 +210,14 @@ class ScheduleController extends ChangeNotifier {
   void skipNextDelivery(String id) {
     final index = _orders.indexWhere((o) => o.id == id);
     if (index != -1) {
-      _orders[index] = _orders[index].copyWith(status: ScheduledOrderStatus.skipped);
+      _orders[index] = _orders[index].copyWith(
+        status: ScheduledOrderStatus.skipped,
+      );
 
       NotificationController.instance.pushNotification(
         title: 'Delivery Skipped ⏭️',
-        message: 'Your next delivery for ${_orders[index].restaurantName} has been skipped without charge.',
+        message:
+            'Your next delivery for ${_orders[index].restaurantName} has been skipped without charge.',
         category: NotificationCategory.order,
         showHeadsUp: true,
       );
@@ -200,7 +229,9 @@ class ScheduleController extends ChangeNotifier {
   void cancelOrder(String id) {
     final index = _orders.indexWhere((o) => o.id == id);
     if (index != -1) {
-      _orders[index] = _orders[index].copyWith(status: ScheduledOrderStatus.cancelled);
+      _orders[index] = _orders[index].copyWith(
+        status: ScheduledOrderStatus.cancelled,
+      );
       notifyListeners();
     }
   }

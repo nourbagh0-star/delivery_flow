@@ -146,7 +146,9 @@ class ReceiptController extends ChangeNotifier {
   void addExtraTip(String orderId, double amount, List<String> compliments) {
     if (_receipts.containsKey(orderId)) {
       _receipts[orderId]!.extraCourierTip += amount;
-      final existingCompliments = List<String>.from(_receipts[orderId]!.courierCompliments);
+      final existingCompliments = List<String>.from(
+        _receipts[orderId]!.courierCompliments,
+      );
       for (final c in compliments) {
         if (!existingCompliments.contains(c)) {
           existingCompliments.add(c);

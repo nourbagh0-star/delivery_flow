@@ -3,12 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:delivery_flow/features/explore/presentation/screens/explore_screen.dart';
 
 void main() {
-  testWidgets('ExploreScreen search filters dishes in real time', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: ExploreScreen(),
-      ),
-    );
+  testWidgets('ExploreScreen search filters dishes in real time', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: ExploreScreen()));
 
     // Initial state renders dishes
     expect(find.text('Truffle & Bacon Wagyu Burger'), findsOneWidget);

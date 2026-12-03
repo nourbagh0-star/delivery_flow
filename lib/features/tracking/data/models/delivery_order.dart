@@ -65,7 +65,8 @@ class DeliveryOrder {
     this.tip = 3.50,
   });
 
-  double get subtotal => items.fold(0, (sum, item) => sum + (item.price * item.quantity));
+  double get subtotal =>
+      items.fold(0, (sum, item) => sum + (item.price * item.quantity));
   double get total => subtotal + deliveryFee + serviceFee + tip;
 
   // Mock initial order for demonstration

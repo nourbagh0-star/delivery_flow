@@ -24,8 +24,7 @@ class BundleController extends ChangeNotifier {
   bool get isBundleAvailable =>
       _session != null && !_session!.isExpired && !_session!.isAddedToRoute;
 
-  bool get isBundleAdded =>
-      _session != null && _session!.isAddedToRoute;
+  bool get isBundleAdded => _session != null && _session!.isAddedToRoute;
 
   void startBundleSession({
     required String primaryOrderId,
@@ -118,7 +117,8 @@ class BundleController extends ChangeNotifier {
     // Trigger rich Heads-Up Push Alert
     NotificationController.instance.pushNotification(
       title: '🎉 Multi-Store Add-On Confirmed!',
-      message: 'Alex Vance will stop by ${_session!.secondaryStore?.name ?? "Corner Store"} (+${_session!.totalItemsCount} items) on the way to you with \$0 Extra Delivery Fee!',
+      message:
+          'Alex Vance will stop by ${_session!.secondaryStore?.name ?? "Corner Store"} (+${_session!.totalItemsCount} items) on the way to you with \$0 Extra Delivery Fee!',
       category: NotificationCategory.order,
       showHeadsUp: true,
     );

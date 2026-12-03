@@ -24,14 +24,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   String _searchQuery = '';
   String? _selectedCategory;
-  int _activeFilterIndex = 0; // 0: All, 1: Free Delivery, 2: Under 25m, 3: Top Rated
+  int _activeFilterIndex =
+      0; // 0: All, 1: Free Delivery, 2: Under 25m, 3: Top Rated
 
   final List<Map<String, dynamic>> _allDishes = [
     {
       'id': 'dish_burger',
       'name': 'Truffle & Bacon Wagyu Burger',
       'category': 'Burgers',
-      'description': 'Double smashed wagyu patties, smoked gouda, black truffle mayo',
+      'description':
+          'Double smashed wagyu patties, smoked gouda, black truffle mayo',
       'price': 16.50,
       'restaurant': 'Artisan Burger Co.',
       'rating': 4.9,
@@ -42,7 +44,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       'id': 'dish_pizza',
       'name': 'Woodfired Margherita DOC',
       'category': 'Pizza',
-      'description': 'San Marzano tomatoes, buffalo mozzarella, fresh basil, EVOO',
+      'description':
+          'San Marzano tomatoes, buffalo mozzarella, fresh basil, EVOO',
       'price': 14.00,
       'restaurant': 'Trattoria Bella Napoli',
       'rating': 4.9,
@@ -64,7 +67,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       'id': 'dish_fries',
       'name': 'Parmesan Herb Truffle Fries',
       'category': 'Burgers',
-      'description': 'Crispy russet fries tossed in black truffle butter & aged parmesan',
+      'description':
+          'Crispy russet fries tossed in black truffle butter & aged parmesan',
       'price': 7.00,
       'restaurant': 'Artisan Burger Co.',
       'rating': 4.8,
@@ -75,7 +79,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       'id': 'dish_healthy',
       'name': 'Avocado Green Goddess Bowl',
       'category': 'Healthy',
-      'description': 'Organic quinoa, Hass avocado, edamame, baby spinach, tahini lime dressing',
+      'description':
+          'Organic quinoa, Hass avocado, edamame, baby spinach, tahini lime dressing',
       'price': 13.00,
       'restaurant': 'Green Bowl Salad Co.',
       'rating': 4.7,
@@ -86,7 +91,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       'id': 'dish_dessert',
       'name': 'Warm Salted Caramel Churros',
       'category': 'Desserts',
-      'description': 'Crispy golden loops tossed in cinnamon sugar with dulce de leche dip',
+      'description':
+          'Crispy golden loops tossed in cinnamon sugar with dulce de leche dip',
       'price': 6.50,
       'restaurant': 'Trattoria Bella Napoli',
       'rating': 4.8,
@@ -183,7 +189,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
         final name = (dish['name'] as String).toLowerCase();
         final desc = (dish['description'] as String).toLowerCase();
         final rest = (dish['restaurant'] as String).toLowerCase();
-        if (!name.contains(query) && !desc.contains(query) && !rest.contains(query)) {
+        if (!name.contains(query) &&
+            !desc.contains(query) &&
+            !rest.contains(query)) {
           return false;
         }
       }
@@ -260,7 +268,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+                    MaterialPageRoute(
+                      builder: (_) => const NotificationsScreen(),
+                    ),
                   );
                 },
                 icon: Badge(
@@ -301,7 +311,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   color: AppColors.surfaceLight,
                   borderRadius: AppDimensions.roundedMedium,
                   border: Border.all(
-                    color: _searchQuery.isNotEmpty ? AppColors.primary : AppColors.borderLight,
+                    color: _searchQuery.isNotEmpty
+                        ? AppColors.primary
+                        : AppColors.borderLight,
                     width: _searchQuery.isNotEmpty ? 1.5 : 1.0,
                   ),
                   boxShadow: AppDimensions.cardShadow,
@@ -309,7 +321,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: Row(
                   children: [
-                    const Icon(Icons.search_rounded, color: AppColors.textSecondary),
+                    const Icon(
+                      Icons.search_rounded,
+                      color: AppColors.textSecondary,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: TextField(
@@ -321,7 +336,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         },
                         decoration: const InputDecoration(
                           hintText: 'Search burgers, ramen, salads, pizza...',
-                          hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 14),
+                          hintStyle: TextStyle(
+                            color: AppColors.textMuted,
+                            fontSize: 14,
+                          ),
                           border: InputBorder.none,
                           isDense: true,
                         ),
@@ -329,7 +347,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                     if (_searchQuery.isNotEmpty)
                       IconButton(
-                        icon: const Icon(Icons.cancel_rounded, size: 18, color: AppColors.textMuted),
+                        icon: const Icon(
+                          Icons.cancel_rounded,
+                          size: 18,
+                          color: AppColors.textMuted,
+                        ),
                         onPressed: () {
                           _searchController.clear();
                           setState(() => _searchQuery = '');
@@ -362,11 +384,21 @@ class _ExploreScreenState extends State<ExploreScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Top Categories', style: AppTypography.titleMedium),
+                  const Text(
+                    'Top Categories',
+                    style: AppTypography.titleMedium,
+                  ),
                   if (_selectedCategory != null)
                     TextButton(
                       onPressed: () => setState(() => _selectedCategory = null),
-                      child: const Text('Clear', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 12)),
+                      child: const Text(
+                        'Clear',
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
                     ),
                 ],
               ),
@@ -398,14 +430,24 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           color: AppColors.primaryLight,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.search_off_rounded, size: 40, color: AppColors.primary),
+                        child: const Icon(
+                          Icons.search_off_rounded,
+                          size: 40,
+                          color: AppColors.primary,
+                        ),
                       ),
                       const SizedBox(height: 16),
-                      const Text('No Matching Dishes Found', style: AppTypography.titleLarge),
+                      const Text(
+                        'No Matching Dishes Found',
+                        style: AppTypography.titleLarge,
+                      ),
                       const SizedBox(height: 6),
                       const Text(
                         'Try adjusting your search query or reset the filters.',
-                        style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                        style: TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 13,
+                        ),
                       ),
                       const SizedBox(height: 18),
                       AppButton(
@@ -424,7 +466,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Trending Dishes (${filteredDishes.length})', style: AppTypography.titleMedium),
+                      Text(
+                        'Trending Dishes (${filteredDishes.length})',
+                        style: AppTypography.titleMedium,
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -445,7 +490,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
                 // Featured Restaurants Section
                 if (filteredRestaurants.isNotEmpty) ...[
-                  Text('Featured Restaurants (${filteredRestaurants.length})', style: AppTypography.titleMedium),
+                  Text(
+                    'Featured Restaurants (${filteredRestaurants.length})',
+                    style: AppTypography.titleMedium,
+                  ),
                   const SizedBox(height: 12),
                   ...filteredRestaurants.map((rest) {
                     return Padding(
@@ -474,7 +522,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 borderRadius: AppDimensions.roundedFull,
                 onTap: _openCart,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 14,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.textPrimary,
                     borderRadius: AppDimensions.roundedFull,
@@ -486,26 +537,41 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       Row(
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.primary,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
                               '${_cart.itemCount}',
-                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 12,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 12),
                           const Text(
                             'View Basket',
-                            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15),
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 15,
+                            ),
                           ),
                         ],
                       ),
                       Text(
                         '\$${_cart.grandTotal.toStringAsFixed(2)}',
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
                       ),
                     ],
                   ),
@@ -575,14 +641,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: isSelected ? AppColors.primaryDark : AppColors.primary, size: 28),
+              Icon(
+                icon,
+                color: isSelected ? AppColors.primaryDark : AppColors.primary,
+                size: 28,
+              ),
               const SizedBox(height: 6),
               Text(
                 title,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                  color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
+                  color: isSelected
+                      ? AppColors.primaryDark
+                      : AppColors.textPrimary,
                 ),
               ),
             ],
@@ -627,12 +699,25 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   children: [
                     Text(
                       '\$${price.toStringAsFixed(2)}',
-                      style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary, fontSize: 14),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.primary,
+                        fontSize: 14,
+                      ),
                     ),
                     const SizedBox(width: 8),
-                    const Text('•', style: TextStyle(color: AppColors.textMuted)),
+                    const Text(
+                      '•',
+                      style: TextStyle(color: AppColors.textMuted),
+                    ),
                     const SizedBox(width: 8),
-                    Text(restaurant, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text(
+                      restaurant,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -646,7 +731,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
               color: AppColors.primaryLight,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.add_rounded, color: AppColors.primary, size: 24),
+            child: const Icon(
+              Icons.add_rounded,
+              color: AppColors.primary,
+              size: 24,
+            ),
           ),
         ],
       ),
@@ -684,7 +773,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
               color: AppColors.primaryLight,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.storefront_rounded, color: AppColors.primary, size: 32),
+            child: const Icon(
+              Icons.storefront_rounded,
+              color: AppColors.primary,
+              size: 32,
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -697,17 +790,46 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    const Icon(Icons.star_rounded, size: 14, color: Colors.amber),
+                    const Icon(
+                      Icons.star_rounded,
+                      size: 14,
+                      color: Colors.amber,
+                    ),
                     const SizedBox(width: 2),
-                    Text(rating, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+                    Text(
+                      rating,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                     const SizedBox(width: 8),
-                    const Text('•', style: TextStyle(color: AppColors.textMuted)),
+                    const Text(
+                      '•',
+                      style: TextStyle(color: AppColors.textMuted),
+                    ),
                     const SizedBox(width: 8),
-                    Text(eta, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text(
+                      eta,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                     const SizedBox(width: 8),
-                    const Text('•', style: TextStyle(color: AppColors.textMuted)),
+                    const Text(
+                      '•',
+                      style: TextStyle(color: AppColors.textMuted),
+                    ),
                     const SizedBox(width: 8),
-                    Text(deliveryFee, style: const TextStyle(fontSize: 11, color: AppColors.statusSuccess, fontWeight: FontWeight.w600)),
+                    Text(
+                      deliveryFee,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.statusSuccess,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ],
                 ),
               ],

@@ -55,7 +55,8 @@ class AddressController extends ChangeNotifier {
         gateCode: '#4029',
         dropOffPreference: DropOffPreference.leaveAtDoor,
         requirePhotoProof: true,
-        instructions: 'Ring buzzer #402, leave package outside apartment door on mat.',
+        instructions:
+            'Ring buzzer #402, leave package outside apartment door on mat.',
         isDefault: true,
         latitude: 37.7749,
         longitude: -122.4194,
@@ -70,7 +71,8 @@ class AddressController extends ChangeNotifier {
         gateCode: '#8821',
         dropOffPreference: DropOffPreference.meetInLobby,
         requirePhotoProof: false,
-        instructions: 'Call when arriving at security gate. Meet in reception lobby.',
+        instructions:
+            'Call when arriving at security gate. Meet in reception lobby.',
         isDefault: false,
         latitude: 37.7833,
         longitude: -122.4167,

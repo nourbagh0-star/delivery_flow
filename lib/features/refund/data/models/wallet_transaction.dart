@@ -1,7 +1,4 @@
-enum TransactionType {
-  credit,
-  debit,
-}
+enum TransactionType { credit, debit }
 
 class WalletTransaction {
   final String id;

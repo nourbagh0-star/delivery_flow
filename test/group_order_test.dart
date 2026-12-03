@@ -67,70 +67,79 @@ void main() {
       expect(controller.isGroupOrderActive, isFalse);
     });
 
-    testWidgets('GroupOrderScreen renders code, policy toggles, and member list', (tester) async {
-      final controller = GroupOrderController.instance;
-      controller.startGroupOrder(restaurantName: 'Artisan Burger Co.');
+    testWidgets(
+      'GroupOrderScreen renders code, policy toggles, and member list',
+      (tester) async {
+        final controller = GroupOrderController.instance;
+        controller.startGroupOrder(restaurantName: 'Artisan Burger Co.');
 
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const GroupOrderScreen(restaurantName: 'Artisan Burger Co.'),
-        ),
-      );
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const GroupOrderScreen(restaurantName: 'Artisan Burger Co.'),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      // Check Group Code and Header
-      expect(find.text('Group Order'), findsOneWidget);
-      expect(find.text('GROUP ORDER CODE'), findsOneWidget);
-      expect(find.text(controller.session!.groupCode), findsOneWidget);
+        // Check Group Code and Header
+        expect(find.text('Group Order'), findsOneWidget);
+        expect(find.text('GROUP ORDER CODE'), findsOneWidget);
+        expect(find.text(controller.session!.groupCode), findsOneWidget);
 
-      // Check Policies
-      expect(find.text('Host Pays All'), findsOneWidget);
-      expect(find.text('Split Evenly'), findsOneWidget);
-      expect(find.text('Pay for Yourself'), findsOneWidget);
+        // Check Policies
+        expect(find.text('Host Pays All'), findsOneWidget);
+        expect(find.text('Split Evenly'), findsOneWidget);
+        expect(find.text('Pay for Yourself'), findsOneWidget);
 
-      // Switch to Split Evenly
-      await tester.tap(find.text('Split Evenly'));
-      await tester.pumpAndSettle();
-      expect(controller.session!.paymentPolicy, equals(PaymentPolicy.splitEvenly));
+        // Switch to Split Evenly
+        await tester.tap(find.text('Split Evenly'));
+        await tester.pumpAndSettle();
+        expect(
+          controller.session!.paymentPolicy,
+          equals(PaymentPolicy.splitEvenly),
+        );
 
-      // Check Members
-      expect(find.text('You (Host)'), findsOneWidget);
-      expect(find.text('Sarah Chen'), findsOneWidget);
+        // Check Members
+        expect(find.text('You (Host)'), findsOneWidget);
+        expect(find.text('Sarah Chen'), findsOneWidget);
 
-      // Check Checkout button
-      expect(find.text('Lock & Checkout'), findsOneWidget);
-      NotificationController.instance.dismissHeadsUp();
-    });
+        // Check Checkout button
+        expect(find.text('Lock & Checkout'), findsOneWidget);
+        NotificationController.instance.dismissHeadsUp();
+      },
+    );
 
-    testWidgets('CartScreen and CheckoutScreen display Group Order banners and summary', (tester) async {
-      final controller = GroupOrderController.instance;
-      controller.startGroupOrder(restaurantName: 'Artisan Burger Co.');
+    testWidgets(
+      'CartScreen and CheckoutScreen display Group Order banners and summary',
+      (tester) async {
+        final controller = GroupOrderController.instance;
+        controller.startGroupOrder(restaurantName: 'Artisan Burger Co.');
 
-      // Test CartScreen shows active group
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const CartScreen(),
-        ),
-      );
-      await tester.pumpAndSettle();
+        // Test CartScreen shows active group
+        await tester.pumpWidget(
+          MaterialApp(theme: AppTheme.lightTheme, home: const CartScreen()),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('Group Order: ${controller.session!.groupCode}'), findsOneWidget);
-      expect(find.text('Manage'), findsOneWidget);
+        expect(
+          find.text('Group Order: ${controller.session!.groupCode}'),
+          findsOneWidget,
+        );
+        expect(find.text('Manage'), findsOneWidget);
 
-      // Test CheckoutScreen displays Group Order Summary
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const CheckoutScreen(),
-        ),
-      );
-      await tester.pumpAndSettle();
+        // Test CheckoutScreen displays Group Order Summary
+        await tester.pumpWidget(
+          MaterialApp(theme: AppTheme.lightTheme, home: const CheckoutScreen()),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('Group Order: ${controller.session!.groupCode}'), findsOneWidget);
-      expect(find.textContaining('members'), findsWidgets);
-      NotificationController.instance.dismissHeadsUp();
-    });
+        expect(
+          find.text('Group Order: ${controller.session!.groupCode}'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('members'), findsWidgets);
+        NotificationController.instance.dismissHeadsUp();
+      },
+    );
   });
 }

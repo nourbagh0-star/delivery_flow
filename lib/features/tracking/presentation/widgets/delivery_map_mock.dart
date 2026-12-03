@@ -25,25 +25,28 @@ class DeliveryMapMock extends StatefulWidget {
   State<DeliveryMapMock> createState() => _DeliveryMapMockState();
 }
 
-class _DeliveryMapMockState extends State<DeliveryMapMock> with SingleTickerProviderStateMixin {
+class _DeliveryMapMockState extends State<DeliveryMapMock>
+    with SingleTickerProviderStateMixin {
   late RouteTelemetryController _telemetryController;
   AnimationController? _animController;
 
   @override
   void initState() {
     super.initState();
-    _telemetryController = widget.controller ?? RouteTelemetryController.instance;
+    _telemetryController =
+        widget.controller ?? RouteTelemetryController.instance;
     _telemetryController.addListener(_onTelemetryChange);
 
     if (widget.autoAnimate) {
-      _animController = AnimationController(
-        vsync: this,
-        duration: const Duration(seconds: 14),
-      )..addListener(() {
-          if (_animController != null) {
-            _telemetryController.setProgress(_animController!.value);
-          }
-        });
+      _animController =
+          AnimationController(
+            vsync: this,
+            duration: const Duration(seconds: 14),
+          )..addListener(() {
+            if (_animController != null) {
+              _telemetryController.setProgress(_animController!.value);
+            }
+          });
       _animController!.repeat(reverse: true);
     }
   }
@@ -51,7 +54,8 @@ class _DeliveryMapMockState extends State<DeliveryMapMock> with SingleTickerProv
   @override
   void didUpdateWidget(covariant DeliveryMapMock oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.controller != oldWidget.controller && widget.controller != null) {
+    if (widget.controller != oldWidget.controller &&
+        widget.controller != null) {
       _telemetryController.removeListener(_onTelemetryChange);
       _telemetryController = widget.controller!;
       _telemetryController.addListener(_onTelemetryChange);
@@ -84,7 +88,8 @@ class _DeliveryMapMockState extends State<DeliveryMapMock> with SingleTickerProv
                 telemetry: _telemetryController.currentTelemetry,
                 routePointsRatios: _telemetryController.routePoints,
                 driverPositionRatio: _telemetryController.currentDriverPosition,
-                headingDegrees: _telemetryController.currentTelemetry.headingDegrees,
+                headingDegrees:
+                    _telemetryController.currentTelemetry.headingDegrees,
                 hasDetour: _telemetryController.hasDetour,
               ),
             ),
@@ -114,9 +119,7 @@ class _DeliveryMapMockState extends State<DeliveryMapMock> with SingleTickerProv
 
           // 3. Telemetry HUD Overlay (Speedometer, Compass, Instructions, Controls)
           Positioned.fill(
-            child: RouteTelemetryHud(
-              onRecenter: widget.onRecenter,
-            ),
+            child: RouteTelemetryHud(onRecenter: widget.onRecenter),
           ),
         ],
       ),
@@ -148,15 +151,19 @@ class _MapCanvasPainter extends CustomPainter {
     // 2. Draw Green Parks & Landscape features
     final parkPaint = Paint()..color = const Color(0xFFE2EFE5);
     final parkPath1 = Path()
-      ..addRRect(RRect.fromRectAndRadius(
-        Rect.fromLTWH(16, 36, size.width * 0.28, 110),
-        const Radius.circular(20),
-      ));
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(16, 36, size.width * 0.28, 110),
+          const Radius.circular(20),
+        ),
+      );
     final parkPath2 = Path()
-      ..addRRect(RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.68, 170, size.width * 0.3, 120),
-        const Radius.circular(24),
-      ));
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(size.width * 0.68, 170, size.width * 0.3, 120),
+          const Radius.circular(24),
+        ),
+      );
     canvas.drawPath(parkPath1, parkPaint);
     canvas.drawPath(parkPath2, parkPaint);
 
@@ -164,7 +171,14 @@ class _MapCanvasPainter extends CustomPainter {
     final waterPaint = Paint()..color = const Color(0xFFD4E7FE);
     final waterPath = Path()
       ..moveTo(0, size.height * 0.82)
-      ..cubicTo(size.width * 0.3, size.height * 0.74, size.width * 0.6, size.height * 0.90, size.width, size.height * 0.80)
+      ..cubicTo(
+        size.width * 0.3,
+        size.height * 0.74,
+        size.width * 0.6,
+        size.height * 0.90,
+        size.width,
+        size.height * 0.80,
+      )
       ..lineTo(size.width, size.height)
       ..lineTo(0, size.height)
       ..close();
@@ -208,14 +222,16 @@ class _MapCanvasPainter extends CustomPainter {
 
     if (canvasPoints.length >= 2) {
       // 5. Draw Delivery Route Polyline
-      final fullPath = Path()..moveTo(canvasPoints.first.dx, canvasPoints.first.dy);
+      final fullPath = Path()
+        ..moveTo(canvasPoints.first.dx, canvasPoints.first.dy);
       for (int i = 1; i < canvasPoints.length; i++) {
         fullPath.lineTo(canvasPoints[i].dx, canvasPoints[i].dy);
       }
 
       // Outer route glow
       final routeGlowPaint = Paint()
-        ..color = (hasDetour ? const Color(0xFFFF9800) : AppColors.primary).withValues(alpha: 0.25)
+        ..color = (hasDetour ? const Color(0xFFFF9800) : AppColors.primary)
+            .withValues(alpha: 0.25)
         ..strokeWidth = 12
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
@@ -235,7 +251,10 @@ class _MapCanvasPainter extends CustomPainter {
 
     // 6. Draw Waypoint Markers
     for (final wp in telemetry.waypoints) {
-      final wpPos = Offset(wp.positionRatio.dx * size.width, wp.positionRatio.dy * size.height);
+      final wpPos = Offset(
+        wp.positionRatio.dx * size.width,
+        wp.positionRatio.dy * size.height,
+      );
       _drawWaypointMarker(canvas, wpPos, wp);
     }
 

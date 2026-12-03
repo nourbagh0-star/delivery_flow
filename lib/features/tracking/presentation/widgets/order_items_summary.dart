@@ -7,10 +7,7 @@ import 'package:delivery_flow/features/tracking/data/models/delivery_order.dart'
 class OrderItemsSummary extends StatefulWidget {
   final DeliveryOrder order;
 
-  const OrderItemsSummary({
-    super.key,
-    required this.order,
-  });
+  const OrderItemsSummary({super.key, required this.order});
 
   @override
   State<OrderItemsSummary> createState() => _OrderItemsSummaryState();
@@ -41,7 +38,11 @@ class _OrderItemsSummaryState extends State<OrderItemsSummary> {
                         color: AppColors.primaryLight,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(Icons.restaurant_menu_rounded, size: 20, color: AppColors.primary),
+                      child: const Icon(
+                        Icons.restaurant_menu_rounded,
+                        size: 20,
+                        color: AppColors.primary,
+                      ),
                     ),
                     const SizedBox(width: AppDimensions.space12),
                     Column(
@@ -67,7 +68,9 @@ class _OrderItemsSummaryState extends State<OrderItemsSummary> {
                   ],
                 ),
                 Icon(
-                  _isExpanded ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
+                  _isExpanded
+                      ? Icons.keyboard_arrow_up_rounded
+                      : Icons.keyboard_arrow_down_rounded,
                   color: AppColors.textSecondary,
                 ),
               ],
@@ -85,7 +88,10 @@ class _OrderItemsSummaryState extends State<OrderItemsSummary> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFF3F4F6),
                         borderRadius: BorderRadius.circular(4),
@@ -141,9 +147,15 @@ class _OrderItemsSummaryState extends State<OrderItemsSummary> {
             // Price Breakdown
             _buildCostRow('Subtotal', '\$${order.subtotal.toStringAsFixed(2)}'),
             const SizedBox(height: 4),
-            _buildCostRow('Delivery Fee', '\$${order.deliveryFee.toStringAsFixed(2)}'),
+            _buildCostRow(
+              'Delivery Fee',
+              '\$${order.deliveryFee.toStringAsFixed(2)}',
+            ),
             const SizedBox(height: 4),
-            _buildCostRow('Service Fee', '\$${order.serviceFee.toStringAsFixed(2)}'),
+            _buildCostRow(
+              'Service Fee',
+              '\$${order.serviceFee.toStringAsFixed(2)}',
+            ),
             const SizedBox(height: 4),
             _buildCostRow('Courier Tip', '\$${order.tip.toStringAsFixed(2)}'),
             const SizedBox(height: 8),
@@ -181,10 +193,7 @@ class _OrderItemsSummaryState extends State<OrderItemsSummary> {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 13,
-            color: AppColors.textSecondary,
-          ),
+          style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
         ),
         Text(
           value,

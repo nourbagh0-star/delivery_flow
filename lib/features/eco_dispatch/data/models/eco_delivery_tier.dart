@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum DeliverySpeedTier {
-  rush,
-  standard,
-  ecoSaver,
-}
+enum DeliverySpeedTier { rush, standard, ecoSaver }
 
 extension DeliverySpeedTierX on DeliverySpeedTier {
   String get label {
@@ -96,13 +92,7 @@ extension DeliverySpeedTierX on DeliverySpeedTier {
   }
 }
 
-enum CourierVehicleType {
-  eBike,
-  electricVehicle,
-  eScooter,
-  hybrid,
-  standard,
-}
+enum CourierVehicleType { eBike, electricVehicle, eScooter, hybrid, standard }
 
 extension CourierVehicleTypeX on CourierVehicleType {
   String get label {

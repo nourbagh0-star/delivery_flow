@@ -123,19 +123,36 @@ class ScheduledOrder {
       totalPrice: totalPrice ?? this.totalPrice,
       isRecurring: isRecurring ?? this.isRecurring,
       recurringDays: recurringDays ?? this.recurringDays,
-      recurringDiscountPercent: recurringDiscountPercent ?? this.recurringDiscountPercent,
+      recurringDiscountPercent:
+          recurringDiscountPercent ?? this.recurringDiscountPercent,
       status: status ?? this.status,
-      reminderMinutesBefore: reminderMinutesBefore ?? this.reminderMinutesBefore,
+      reminderMinutesBefore:
+          reminderMinutesBefore ?? this.reminderMinutesBefore,
       notes: notes ?? this.notes,
     );
   }
 
   String get formattedDate {
     final now = DateTime.now();
-    final difference = scheduledDate.difference(DateTime(now.year, now.month, now.day)).inDays;
+    final difference = scheduledDate
+        .difference(DateTime(now.year, now.month, now.day))
+        .inDays;
     if (difference == 0) return 'Today';
     if (difference == 1) return 'Tomorrow';
-    final months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
     return '${months[scheduledDate.month - 1]} ${scheduledDate.day}';
   }
 

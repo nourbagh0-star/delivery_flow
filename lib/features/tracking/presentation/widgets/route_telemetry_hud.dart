@@ -8,17 +8,15 @@ import 'package:delivery_flow/features/tracking/presentation/controllers/route_t
 class RouteTelemetryHud extends StatefulWidget {
   final VoidCallback? onRecenter;
 
-  const RouteTelemetryHud({
-    super.key,
-    this.onRecenter,
-  });
+  const RouteTelemetryHud({super.key, this.onRecenter});
 
   @override
   State<RouteTelemetryHud> createState() => _RouteTelemetryHudState();
 }
 
 class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
-  final RouteTelemetryController _controller = RouteTelemetryController.instance;
+  final RouteTelemetryController _controller =
+      RouteTelemetryController.instance;
 
   @override
   void initState() {
@@ -52,7 +50,10 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
             children: [
               // Main Turn Instruction Card
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceLight,
                   borderRadius: AppDimensions.roundedMedium,
@@ -128,7 +129,10 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
 
                     // Live Speedometer Chip
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 5,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.backgroundLight,
                         borderRadius: BorderRadius.circular(8),
@@ -140,7 +144,11 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.speed_rounded, size: 12, color: AppColors.textPrimary),
+                              const Icon(
+                                Icons.speed_rounded,
+                                size: 12,
+                                color: AppColors.textPrimary,
+                              ),
                               const SizedBox(width: 3),
                               Text(
                                 '${telemetry.currentSpeedKmh.round()}',
@@ -154,7 +162,11 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
                           ),
                           const Text(
                             'km/h',
-                            style: TextStyle(fontSize: 8, color: AppColors.textMuted, fontWeight: FontWeight.w700),
+                            style: TextStyle(
+                              fontSize: 8,
+                              color: AppColors.textMuted,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ],
                       ),
@@ -190,7 +202,10 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
                 children: [
                   // Distance & ETA badge
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.surfaceLight,
                       borderRadius: AppDimensions.roundedFull,
@@ -218,16 +233,25 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
 
                   // Traffic Status badge
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 5,
+                    ),
                     decoration: BoxDecoration(
                       color: telemetry.traffic.color.withValues(alpha: 0.15),
                       borderRadius: AppDimensions.roundedFull,
-                      border: Border.all(color: telemetry.traffic.color.withValues(alpha: 0.5)),
+                      border: Border.all(
+                        color: telemetry.traffic.color.withValues(alpha: 0.5),
+                      ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.traffic_rounded, size: 11, color: telemetry.traffic.color),
+                        Icon(
+                          Icons.traffic_rounded,
+                          size: 11,
+                          color: telemetry.traffic.color,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           telemetry.traffic.label,
@@ -245,7 +269,10 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
                   if (_controller.hasDetour) ...[
                     const Spacer(),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 5,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFFFF3E0),
                         borderRadius: AppDimensions.roundedFull,
@@ -254,7 +281,11 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.shopping_basket_rounded, size: 11, color: Color(0xFFE65100)),
+                          Icon(
+                            Icons.shopping_basket_rounded,
+                            size: 11,
+                            color: Color(0xFFE65100),
+                          ),
                           SizedBox(width: 4),
                           Text(
                             'Detour Stop Active',
@@ -289,7 +320,11 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.notifications_active_rounded, color: Colors.white, size: 18),
+                  Icon(
+                    Icons.notifications_active_rounded,
+                    color: Colors.white,
+                    size: 18,
+                  ),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -316,12 +351,17 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
               // Speed Multiplier toggle (1x / 2x)
               InkWell(
                 onTap: () {
-                  final next = _controller.speedMultiplier == 1.0 ? 2.0 : (_controller.speedMultiplier == 2.0 ? 4.0 : 1.0);
+                  final next = _controller.speedMultiplier == 1.0
+                      ? 2.0
+                      : (_controller.speedMultiplier == 2.0 ? 4.0 : 1.0);
                   _controller.setSpeedMultiplier(next);
                 },
                 borderRadius: BorderRadius.circular(20),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceLight,
                     borderRadius: BorderRadius.circular(20),
@@ -330,7 +370,11 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
                   ),
                   child: Text(
                     '${_controller.speedMultiplier.toStringAsFixed(0)}x',
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: AppColors.textPrimary),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 11,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                 ),
               ),
@@ -340,12 +384,18 @@ class _RouteTelemetryHudState extends State<RouteTelemetryHud> {
               // Play / Pause Simulation toggle
               FloatingActionButton.small(
                 heroTag: 'toggle_simulation_play',
-                backgroundColor: _controller.isPlaying ? AppColors.primary : AppColors.surfaceLight,
-                foregroundColor: _controller.isPlaying ? Colors.white : AppColors.textPrimary,
+                backgroundColor: _controller.isPlaying
+                    ? AppColors.primary
+                    : AppColors.surfaceLight,
+                foregroundColor: _controller.isPlaying
+                    ? Colors.white
+                    : AppColors.textPrimary,
                 elevation: 3,
                 onPressed: () => _controller.togglePlayPause(),
                 child: Icon(
-                  _controller.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                  _controller.isPlaying
+                      ? Icons.pause_rounded
+                      : Icons.play_arrow_rounded,
                   size: 20,
                 ),
               ),

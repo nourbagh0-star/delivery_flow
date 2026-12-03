@@ -52,7 +52,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
   void _cycleNextStatus() {
     setState(() {
-      final nextIndex = (_order.currentStatus.index + 1) % OrderStepStatus.values.length;
+      final nextIndex =
+          (_order.currentStatus.index + 1) % OrderStepStatus.values.length;
       final newStatus = OrderStepStatus.values[nextIndex];
       _order = DeliveryOrder(
         id: _order.id,
@@ -84,14 +85,18 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           break;
         case OrderStepStatus.delivered:
           RouteTelemetryController.instance.setProgress(1.0);
-          SafeDropController.instance.simulateCourierDropOff(orderId: _order.id);
+          SafeDropController.instance.simulateCourierDropOff(
+            orderId: _order.id,
+          );
           break;
       }
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Simulated Status Updated: ${_order.currentStatus.title}'),
+        content: Text(
+          'Simulated Status Updated: ${_order.currentStatus.title}',
+        ),
         duration: const Duration(seconds: 2),
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.textPrimary,
@@ -111,7 +116,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             Text('Call Courier'),
           ],
         ),
-        content: Text('Calling ${_order.courier.name} at ${_order.courier.phone}...'),
+        content: Text(
+          'Calling ${_order.courier.name} at ${_order.courier.phone}...',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -152,7 +159,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             height: 380,
             onRecenter: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Recycled view centered on courier')),
+                const SnackBar(
+                  content: Text('Recycled view centered on courier'),
+                ),
               );
             },
           ),
@@ -171,7 +180,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 ),
                 child: ListView(
                   controller: scrollController,
-                  padding: const EdgeInsets.symmetric(horizontal: AppDimensions.space20),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppDimensions.space20,
+                  ),
                   children: [
                     // Sheet Grab Handle
                     Center(
@@ -195,25 +206,36 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                _order.currentStatus == OrderStepStatus.delivered
+                                _order.currentStatus ==
+                                        OrderStepStatus.delivered
                                     ? 'Order Delivered'
                                     : 'Estimated Arrival',
                                 style: AppTypography.bodyMedium,
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                _order.currentStatus == OrderStepStatus.delivered
+                                _order.currentStatus ==
+                                        OrderStepStatus.delivered
                                     ? 'Delivered at 7:45 PM'
                                     : '${_order.estimatedMinutes - 2}-${_order.estimatedMinutes + 5} mins',
-                                style: AppTypography.displayMedium.copyWith(color: AppColors.primary),
+                                style: AppTypography.displayMedium.copyWith(
+                                  color: AppColors.primary,
+                                ),
                               ),
                             ],
                           ),
                         ),
                         // Simulate Next State Badge
                         ActionChip(
-                          avatar: const Icon(Icons.bolt_rounded, size: 16, color: Colors.white),
-                          label: const Text('Simulate Next', style: TextStyle(color: Colors.white, fontSize: 12)),
+                          avatar: const Icon(
+                            Icons.bolt_rounded,
+                            size: 16,
+                            color: Colors.white,
+                          ),
+                          label: const Text(
+                            'Simulate Next',
+                            style: TextStyle(color: Colors.white, fontSize: 12),
+                          ),
                           backgroundColor: AppColors.textPrimary,
                           onPressed: _cycleNextStatus,
                         ),
@@ -233,16 +255,32 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                 color: AppColors.primary,
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(Icons.star_rounded, color: Colors.white, size: 24),
+                              child: const Icon(
+                                Icons.star_rounded,
+                                color: Colors.white,
+                                size: 24,
+                              ),
                             ),
                             const SizedBox(width: 14),
                             const Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('How was your order?', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                                  Text(
+                                    'How was your order?',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 14,
+                                    ),
+                                  ),
                                   SizedBox(height: 2),
-                                  Text('Rate the food & driver to earn rewards', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                                  Text(
+                                    'Rate the food & driver to earn rewards',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
@@ -250,10 +288,19 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.primary,
                                 minimumSize: const Size(72, 36),
-                                padding: const EdgeInsets.symmetric(horizontal: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
                               ),
-                              onPressed: () => OrderReviewSheet.show(context, order: _order),
-                              child: const Text('Review', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                              onPressed: () =>
+                                  OrderReviewSheet.show(context, order: _order),
+                              child: const Text(
+                                'Review',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -280,11 +327,16 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             children: [
                               PulseIndicator(size: 8, color: AppColors.primary),
                               SizedBox(width: 8),
-                              Text('Live Status Tracker', style: AppTypography.titleMedium),
+                              Text(
+                                'Live Status Tracker',
+                                style: AppTypography.titleMedium,
+                              ),
                             ],
                           ),
                           const SizedBox(height: AppDimensions.space16),
-                          OrderTimelineStepper(currentStatus: _order.currentStatus),
+                          OrderTimelineStepper(
+                            currentStatus: _order.currentStatus,
+                          ),
                         ],
                       ),
                     ),
@@ -293,7 +345,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
                     // SafeDrop Delivery Verification Card
                     SafeDropStatusCard(
-                      isDelivered: _order.currentStatus == OrderStepStatus.delivered,
+                      isDelivered:
+                          _order.currentStatus == OrderStepStatus.delivered,
                       orderId: _order.id,
                     ),
 
@@ -315,9 +368,16 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         children: [
                           const Row(
                             children: [
-                              Icon(Icons.location_on_rounded, color: AppColors.primary, size: 20),
+                              Icon(
+                                Icons.location_on_rounded,
+                                color: AppColors.primary,
+                                size: 20,
+                              ),
                               SizedBox(width: 8),
-                              Text('Delivery Location', style: AppTypography.titleMedium),
+                              Text(
+                                'Delivery Location',
+                                style: AppTypography.titleMedium,
+                              ),
                             ],
                           ),
                           const SizedBox(height: 12),
@@ -331,19 +391,29 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           ),
                           const SizedBox(height: 6),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.backgroundLight,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.info_outline_rounded, size: 14, color: AppColors.textSecondary),
+                                const Icon(
+                                  Icons.info_outline_rounded,
+                                  size: 14,
+                                  color: AppColors.textSecondary,
+                                ),
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Text(
                                     _order.deliveryNotes,
-                                    style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.textSecondary,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -411,7 +481,10 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   onTap: () {},
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceLight,
                     borderRadius: AppDimensions.roundedFull,
@@ -430,7 +503,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   icon: Icons.share_outlined,
                   onTap: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Tracking link copied to clipboard!')),
+                      const SnackBar(
+                        content: Text('Tracking link copied to clipboard!'),
+                      ),
                     );
                   },
                 ),
@@ -442,7 +517,10 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     );
   }
 
-  Widget _circularIconButton({required IconData icon, required VoidCallback onTap}) {
+  Widget _circularIconButton({
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.surfaceLight,

@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum OrderStepStatus {
-  placed,
-  confirmed,
-  preparing,
-  onTheWay,
-  delivered,
-}
+enum OrderStepStatus { placed, confirmed, preparing, onTheWay, delivered }
 
 extension OrderStepStatusX on OrderStepStatus {
   String get title {

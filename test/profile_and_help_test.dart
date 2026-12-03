@@ -5,7 +5,9 @@ import 'package:delivery_flow/features/profile/presentation/screens/help_center_
 
 void main() {
   group('EditProfileScreen and HelpCenterScreen Tests', () {
-    testWidgets('EditProfileScreen renders form fields and dietary chips', (tester) async {
+    testWidgets('EditProfileScreen renders form fields and dietary chips', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: EditProfileScreen(
@@ -28,18 +30,19 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('HelpCenterScreen renders FAQs and live chat dialog', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: HelpCenterScreen(),
-        ),
-      );
+    testWidgets('HelpCenterScreen renders FAQs and live chat dialog', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const MaterialApp(home: HelpCenterScreen()));
 
       expect(find.text('Help & Support Center'), findsOneWidget);
       expect(find.text('Live Chat'), findsOneWidget);
       expect(find.text('Call Support'), findsOneWidget);
       expect(find.text('Frequently Asked Questions'), findsOneWidget);
-      expect(find.text('How do I track my delivery in real time?'), findsOneWidget);
+      expect(
+        find.text('How do I track my delivery in real time?'),
+        findsOneWidget,
+      );
 
       // Open live chat dialog
       await tester.tap(find.text('Live Chat'));

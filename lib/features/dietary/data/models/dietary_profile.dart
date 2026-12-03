@@ -114,9 +114,25 @@ extension AllergenTypeX on AllergenType {
           'shellfish',
         ];
       case AllergenType.soy:
-        return ['soy', 'tofu', 'edamame', 'soy sauce', 'tamari', 'miso', 'tempeh'];
+        return [
+          'soy',
+          'tofu',
+          'edamame',
+          'soy sauce',
+          'tamari',
+          'miso',
+          'tempeh',
+        ];
       case AllergenType.eggs:
-        return ['egg', 'eggs', 'mayo', 'mayonnaise', 'aioli', 'meringue', 'custard'];
+        return [
+          'egg',
+          'eggs',
+          'mayo',
+          'mayonnaise',
+          'aioli',
+          'meringue',
+          'custard',
+        ];
       case AllergenType.sesame:
         return ['sesame', 'tahini', 'sesame oil', 'sesame seed'];
     }
@@ -153,10 +169,7 @@ extension AllergenTypeX on AllergenType {
           'Omit Edamame / Soy sauce',
         ];
       case AllergenType.eggs:
-        return [
-          'Omit Mayo / Aioli',
-          'Swap with Vegan Egg-Free Mayo',
-        ];
+        return ['Omit Mayo / Aioli', 'Swap with Vegan Egg-Free Mayo'];
       case AllergenType.sesame:
         return [
           'No Sesame seeds on bun/dish',
@@ -387,8 +400,9 @@ class DietaryConflict {
     return 'Conflicts with ${violatedTags.map((t) => t.label).join(", ")}';
   }
 
-  Color get badgeColor =>
-      severity == ConflictSeverity.critical ? AppColors.statusError : const Color(0xFFFFA000);
+  Color get badgeColor => severity == ConflictSeverity.critical
+      ? AppColors.statusError
+      : const Color(0xFFFFA000);
 }
 
 class UserDietaryProfile {

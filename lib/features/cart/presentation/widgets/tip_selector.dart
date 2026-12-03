@@ -21,7 +21,11 @@ class TipSelector extends StatelessWidget {
       children: [
         const Row(
           children: [
-            Icon(Icons.volunteer_activism_rounded, size: 18, color: AppColors.primary),
+            Icon(
+              Icons.volunteer_activism_rounded,
+              size: 18,
+              color: AppColors.primary,
+            ),
             SizedBox(width: 8),
             Text(
               'Courier Tip',
@@ -53,10 +57,14 @@ class TipSelector extends StatelessWidget {
                       duration: const Duration(milliseconds: 150),
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       decoration: BoxDecoration(
-                        color: isSelected ? AppColors.primary : AppColors.surfaceLight,
+                        color: isSelected
+                            ? AppColors.primary
+                            : AppColors.surfaceLight,
                         borderRadius: AppDimensions.roundedMedium,
                         border: Border.all(
-                          color: isSelected ? AppColors.primary : AppColors.borderLight,
+                          color: isSelected
+                              ? AppColors.primary
+                              : AppColors.borderLight,
                           width: 1.5,
                         ),
                         boxShadow: isSelected ? AppDimensions.cardShadow : null,
@@ -66,11 +74,15 @@ class TipSelector extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            tip == 0 ? 'None' : '\$${tip.toStringAsFixed(tip.truncateToDouble() == tip ? 0 : 2)}',
+                            tip == 0
+                                ? 'None'
+                                : '\$${tip.toStringAsFixed(tip.truncateToDouble() == tip ? 0 : 2)}',
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: isSelected ? Colors.white : AppColors.textPrimary,
+                              color: isSelected
+                                  ? Colors.white
+                                  : AppColors.textPrimary,
                             ),
                           ),
                           if (tip == 3.50) ...[
@@ -80,7 +92,9 @@ class TipSelector extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,
-                                color: isSelected ? Colors.white.withValues(alpha: 0.9) : AppColors.primary,
+                                color: isSelected
+                                    ? Colors.white.withValues(alpha: 0.9)
+                                    : AppColors.primary,
                               ),
                             ),
                           ],

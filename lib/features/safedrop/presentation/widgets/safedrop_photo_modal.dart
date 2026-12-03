@@ -10,12 +10,12 @@ import 'package:delivery_flow/features/refund/presentation/screens/refund_portal
 class SafeDropPhotoModal extends StatelessWidget {
   final SafeDropVerification verification;
 
-  const SafeDropPhotoModal({
-    super.key,
-    required this.verification,
-  });
+  const SafeDropPhotoModal({super.key, required this.verification});
 
-  static Future<void> show(BuildContext context, SafeDropVerification verification) {
+  static Future<void> show(
+    BuildContext context,
+    SafeDropVerification verification,
+  ) {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -57,7 +57,9 @@ class SafeDropPhotoModal extends StatelessWidget {
 
           // Header
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppDimensions.space20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.space20,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -70,17 +72,27 @@ class SafeDropPhotoModal extends StatelessWidget {
                           color: const Color(0xFFE8F5E9),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.verified_user_rounded, color: AppColors.statusSuccess, size: 22),
+                        child: const Icon(
+                          Icons.verified_user_rounded,
+                          color: AppColors.statusSuccess,
+                          size: 22,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       const Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('SafeDrop™ Delivery Proof', style: AppTypography.titleLarge),
+                            Text(
+                              'SafeDrop™ Delivery Proof',
+                              style: AppTypography.titleLarge,
+                            ),
                             Text(
                               'Contactless photo verification & GPS audit',
-                              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textSecondary,
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -102,7 +114,9 @@ class SafeDropPhotoModal extends StatelessWidget {
           // Body
           Flexible(
             child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: AppDimensions.space20),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.space20,
+              ),
               children: [
                 // Simulated Camera Viewfinder & Photo Proof Container
                 Container(
@@ -145,16 +159,25 @@ class SafeDropPhotoModal extends StatelessWidget {
                         top: 14,
                         right: 14,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.black.withValues(alpha: 0.65),
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: Colors.greenAccent.withValues(alpha: 0.5)),
+                            border: Border.all(
+                              color: Colors.greenAccent.withValues(alpha: 0.5),
+                            ),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.gps_fixed_rounded, size: 12, color: Colors.greenAccent),
+                              Icon(
+                                Icons.gps_fixed_rounded,
+                                size: 12,
+                                color: Colors.greenAccent,
+                              ),
                               SizedBox(width: 4),
                               Text(
                                 'GPS Geofence Verified',
@@ -190,29 +213,47 @@ class SafeDropPhotoModal extends StatelessWidget {
                                 children: [
                                   Row(
                                     children: [
-                                      const Icon(Icons.access_time_rounded, size: 12, color: Colors.white70),
+                                      const Icon(
+                                        Icons.access_time_rounded,
+                                        size: 12,
+                                        color: Colors.white70,
+                                      ),
                                       const SizedBox(width: 4),
                                       Text(
                                         'Delivered at $timeStr',
-                                        style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                        ),
                                       ),
                                     ],
                                   ),
                                   const SizedBox(height: 2),
                                   Row(
                                     children: [
-                                      const Icon(Icons.pin_drop_rounded, size: 12, color: Colors.white70),
+                                      const Icon(
+                                        Icons.pin_drop_rounded,
+                                        size: 12,
+                                        color: Colors.white70,
+                                      ),
                                       const SizedBox(width: 4),
                                       Text(
                                         '${verification.formattedGps} (±${verification.accuracyMeters}m)',
-                                        style: const TextStyle(color: Colors.white70, fontSize: 10),
+                                        style: const TextStyle(
+                                          color: Colors.white70,
+                                          fontSize: 10,
+                                        ),
                                       ),
                                     ],
                                   ),
                                 ],
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
                                   color: AppColors.primary,
                                   borderRadius: BorderRadius.circular(6),
@@ -249,7 +290,8 @@ class SafeDropPhotoModal extends StatelessWidget {
                       _buildAuditRow(
                         icon: Icons.person_pin_rounded,
                         title: 'Courier',
-                        value: '${verification.courierName} (${verification.courierRating} ★)',
+                        value:
+                            '${verification.courierName} (${verification.courierRating} ★)',
                       ),
                       const Divider(height: 16),
                       _buildAuditRow(
@@ -301,19 +343,29 @@ class SafeDropPhotoModal extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       side: const BorderSide(color: AppColors.statusError),
-                      shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedMedium),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: AppDimensions.roundedMedium,
+                      ),
                     ),
-                    icon: const Icon(Icons.report_problem_outlined, size: 16, color: AppColors.statusError),
+                    icon: const Icon(
+                      Icons.report_problem_outlined,
+                      size: 16,
+                      color: AppColors.statusError,
+                    ),
                     label: const Text(
                       'Report Issue',
-                      style: TextStyle(color: AppColors.statusError, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        color: AppColors.statusError,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     onPressed: () {
                       Navigator.pop(context);
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const RefundPortalScreen(orderId: '#DF-8924'),
+                          builder: (_) =>
+                              const RefundPortalScreen(orderId: '#DF-8924'),
                         ),
                       );
                     },
@@ -322,14 +374,20 @@ class SafeDropPhotoModal extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: AppButton(
-                    label: verification.customerConfirmed ? 'Confirmed ✓' : 'Looks Good! 👍',
+                    label: verification.customerConfirmed
+                        ? 'Confirmed ✓'
+                        : 'Looks Good! 👍',
                     icon: const Icon(Icons.thumb_up_alt_rounded, size: 16),
                     onPressed: () {
-                      SafeDropController.instance.confirmReceipt(verification.orderId);
+                      SafeDropController.instance.confirmReceipt(
+                        verification.orderId,
+                      );
                       Navigator.pop(context);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Delivery receipt confirmed! Thank you.'),
+                          content: Text(
+                            'Delivery receipt confirmed! Thank you.',
+                          ),
                           backgroundColor: AppColors.statusSuccess,
                         ),
                       );
@@ -353,13 +411,20 @@ class SafeDropPhotoModal extends StatelessWidget {
       children: [
         Icon(icon, size: 18, color: AppColors.primary),
         const SizedBox(width: 10),
-        Text(title, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+        Text(
+          title,
+          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+        ),
         const Spacer(),
         Flexible(
           child: Text(
             value,
             textAlign: TextAlign.right,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
           ),
         ),
       ],
@@ -385,7 +450,12 @@ class _DoorstepDeliveryPainter extends CustomPainter {
       ..style = PaintingStyle.fill;
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.1, 0, size.width * 0.8, size.height * 0.85),
+        Rect.fromLTWH(
+          size.width * 0.1,
+          0,
+          size.width * 0.8,
+          size.height * 0.85,
+        ),
         const Radius.circular(8),
       ),
       doorPaint,
@@ -393,16 +463,23 @@ class _DoorstepDeliveryPainter extends CustomPainter {
 
     // Warm ambient light cone
     final lightPaint = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          const Color(0xFFFDE047).withValues(alpha: 0.35),
-          Colors.transparent,
-        ],
-      ).createShader(Rect.fromCircle(
-        center: Offset(size.width * 0.5, size.height * 0.45),
-        radius: size.width * 0.45,
-      ));
-    canvas.drawCircle(Offset(size.width * 0.5, size.height * 0.45), size.width * 0.45, lightPaint);
+      ..shader =
+          RadialGradient(
+            colors: [
+              const Color(0xFFFDE047).withValues(alpha: 0.35),
+              Colors.transparent,
+            ],
+          ).createShader(
+            Rect.fromCircle(
+              center: Offset(size.width * 0.5, size.height * 0.45),
+              radius: size.width * 0.45,
+            ),
+          );
+    canvas.drawCircle(
+      Offset(size.width * 0.5, size.height * 0.45),
+      size.width * 0.45,
+      lightPaint,
+    );
 
     // Delivery craft paper bag on doorstep
     final bagPaint = Paint()
@@ -419,15 +496,28 @@ class _DoorstepDeliveryPainter extends CustomPainter {
     // Bag fold top
     final foldPaint = Paint()..color = const Color(0xFFB45309);
     canvas.drawRect(
-      Rect.fromLTWH(size.width * 0.37, size.height * 0.40, size.width * 0.26, size.height * 0.05),
+      Rect.fromLTWH(
+        size.width * 0.37,
+        size.height * 0.40,
+        size.width * 0.26,
+        size.height * 0.05,
+      ),
       foldPaint,
     );
 
     // DeliveryFlow brand logo stamp on bag
     final stampPaint = Paint()..color = Colors.white.withValues(alpha: 0.85);
-    canvas.drawCircle(Offset(size.width * 0.5, size.height * 0.62), 16, stampPaint);
+    canvas.drawCircle(
+      Offset(size.width * 0.5, size.height * 0.62),
+      16,
+      stampPaint,
+    );
     final innerIconPaint = Paint()..color = const Color(0xFFD97706);
-    canvas.drawCircle(Offset(size.width * 0.5, size.height * 0.62), 10, innerIconPaint);
+    canvas.drawCircle(
+      Offset(size.width * 0.5, size.height * 0.62),
+      10,
+      innerIconPaint,
+    );
   }
 
   @override
@@ -454,11 +544,23 @@ class _ViewfinderCornersPainter extends CustomPainter {
 
     // Bottom-Left
     canvas.drawLine(Offset(0, size.height), Offset(len, size.height), paint);
-    canvas.drawLine(Offset(0, size.height), Offset(0, size.height - len), paint);
+    canvas.drawLine(
+      Offset(0, size.height),
+      Offset(0, size.height - len),
+      paint,
+    );
 
     // Bottom-Right
-    canvas.drawLine(Offset(size.width, size.height), Offset(size.width - len, size.height), paint);
-    canvas.drawLine(Offset(size.width, size.height), Offset(size.width, size.height - len), paint);
+    canvas.drawLine(
+      Offset(size.width, size.height),
+      Offset(size.width - len, size.height),
+      paint,
+    );
+    canvas.drawLine(
+      Offset(size.width, size.height),
+      Offset(size.width, size.height - len),
+      paint,
+    );
   }
 
   @override

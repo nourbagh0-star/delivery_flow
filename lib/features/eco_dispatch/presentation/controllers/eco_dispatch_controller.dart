@@ -2,7 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:delivery_flow/features/eco_dispatch/data/models/eco_delivery_tier.dart';
 
 class EcoDispatchController extends ChangeNotifier {
-  static final EcoDispatchController _instance = EcoDispatchController._internal();
+  static final EcoDispatchController _instance =
+      EcoDispatchController._internal();
   factory EcoDispatchController() => _instance;
   static EcoDispatchController get instance => _instance;
 

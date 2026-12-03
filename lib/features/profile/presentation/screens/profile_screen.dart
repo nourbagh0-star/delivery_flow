@@ -114,12 +114,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Apple Pay', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-                        Text('Default 1-Tap checkout', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                        Text(
+                          'Apple Pay',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                        Text(
+                          'Default 1-Tap checkout',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                  Icon(Icons.check_circle_rounded, color: AppColors.statusSuccess),
+                  Icon(
+                    Icons.check_circle_rounded,
+                    color: AppColors.statusSuccess,
+                  ),
                 ],
               ),
             ),
@@ -127,14 +142,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
             AppCard(
               child: const Row(
                 children: [
-                  Icon(Icons.credit_card_rounded, size: 28, color: AppColors.primary),
+                  Icon(
+                    Icons.credit_card_rounded,
+                    size: 28,
+                    color: AppColors.primary,
+                  ),
                   SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Visa •••• 4242', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-                        Text('Expires 12/28', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                        Text(
+                          'Visa •••• 4242',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                        Text(
+                          'Expires 12/28',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -159,9 +190,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final isDark = _themeController.isDarkMode;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Account & Settings'),
-      ),
+      appBar: AppBar(title: const Text('Account & Settings')),
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.space20),
         children: [
@@ -175,7 +204,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   backgroundColor: AppColors.primary,
                   child: Text(
                     _userName.isNotEmpty ? _userName.substring(0, 1) : 'U',
-                    style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -186,7 +219,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Row(
                         children: [
                           Expanded(
-                            child: Text(_userName, style: AppTypography.titleMedium),
+                            child: Text(
+                              _userName,
+                              style: AppTypography.titleMedium,
+                            ),
                           ),
                           Container(
                             padding: const EdgeInsets.all(4),
@@ -194,7 +230,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               color: AppColors.backgroundLight,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.edit_outlined, size: 14, color: AppColors.textSecondary),
+                            child: const Icon(
+                              Icons.edit_outlined,
+                              size: 14,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ],
                       ),
@@ -205,11 +245,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         onTap: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => const RewardsScreen()),
+                            MaterialPageRoute(
+                              builder: (_) => const RewardsScreen(),
+                            ),
                           );
                         },
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
                           decoration: BoxDecoration(
                             color: const Color(0xFFFEF3C7),
                             borderRadius: BorderRadius.circular(6),
@@ -217,11 +262,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.workspace_premium_rounded, size: 14, color: Color(0xFFD97706)),
+                              Icon(
+                                Icons.workspace_premium_rounded,
+                                size: 14,
+                                color: Color(0xFFD97706),
+                              ),
                               SizedBox(width: 4),
-                              Text('VIP Gold Member • 1,420 pts', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFFD97706))),
+                              Text(
+                                'VIP Gold Member • 1,420 pts',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFFD97706),
+                                ),
+                              ),
                               SizedBox(width: 2),
-                              Icon(Icons.arrow_forward_ios_rounded, size: 8, color: Color(0xFFD97706)),
+                              Icon(
+                                Icons.arrow_forward_ios_rounded,
+                                size: 8,
+                                color: Color(0xFFD97706),
+                              ),
                             ],
                           ),
                         ),
@@ -243,7 +303,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Row(
                   children: [
                     Icon(
-                      isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                      isDark
+                          ? Icons.dark_mode_rounded
+                          : Icons.light_mode_rounded,
                       color: isDark ? AppColors.primary : Colors.amber,
                       size: 24,
                     ),
@@ -251,10 +313,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Dark Theme', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                        const Text(
+                          'Dark Theme',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
                         Text(
                           isDark ? 'Dark mode enabled' : 'Light mode enabled',
-                          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
                         ),
                       ],
                     ),
@@ -363,7 +434,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildSettingTile(IconData icon, String title, String subtitle, {VoidCallback? onTap}) {
+  Widget _buildSettingTile(
+    IconData icon,
+    String title,
+    String subtitle, {
+    VoidCallback? onTap,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: AppCard(
@@ -382,7 +458,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.textMuted),
+            const Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: 14,
+              color: AppColors.textMuted,
+            ),
           ],
         ),
       ),

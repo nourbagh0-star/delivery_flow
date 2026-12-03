@@ -49,7 +49,11 @@ class _ItemCustomizationSheetState extends State<ItemCustomizationSheet> {
   final List<CartModifier> _availableModifiers = const [
     CartModifier(id: 'mod_cheese', name: 'Extra Smoked Gouda', price: 2.00),
     CartModifier(id: 'mod_bacon', name: 'Crispy Double Bacon', price: 2.50),
-    CartModifier(id: 'mod_truffle', name: 'Black Truffle Aioli Dip', price: 1.75),
+    CartModifier(
+      id: 'mod_truffle',
+      name: 'Black Truffle Aioli Dip',
+      price: 1.75,
+    ),
     CartModifier(id: 'mod_jalapeno', name: 'Pickled Jalapeños', price: 1.00),
   ];
 
@@ -133,7 +137,9 @@ class _ItemCustomizationSheetState extends State<ItemCustomizationSheet> {
 
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: AppDimensions.space20),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.space20,
+              ),
               children: [
                 // Dish Header
                 Row(
@@ -171,9 +177,15 @@ class _ItemCustomizationSheetState extends State<ItemCustomizationSheet> {
                 const Divider(height: 32),
 
                 // Modifiers & Add-ons Section
-                const Text('Customize Your Item', style: AppTypography.titleMedium),
+                const Text(
+                  'Customize Your Item',
+                  style: AppTypography.titleMedium,
+                ),
                 const SizedBox(height: 4),
-                const Text('Select extra toppings or upgrades', style: AppTypography.bodySmall),
+                const Text(
+                  'Select extra toppings or upgrades',
+                  style: AppTypography.bodySmall,
+                ),
                 const SizedBox(height: 12),
 
                 ..._availableModifiers.map((mod) {
@@ -190,13 +202,18 @@ class _ItemCustomizationSheetState extends State<ItemCustomizationSheet> {
                       });
                     },
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.0),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 8.0,
+                        horizontal: 4.0,
+                      ),
                       child: Row(
                         children: [
                           Checkbox(
                             value: isSelected,
                             activeColor: AppColors.primary,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4),
+                            ),
                             onChanged: (val) {
                               setState(() {
                                 if (val == true) {
@@ -211,7 +228,10 @@ class _ItemCustomizationSheetState extends State<ItemCustomizationSheet> {
                           Expanded(
                             child: Text(
                               mod.name,
-                              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                           Text(
@@ -231,22 +251,32 @@ class _ItemCustomizationSheetState extends State<ItemCustomizationSheet> {
                 const Divider(height: 32),
 
                 // Special Instructions
-                const Text('Special Instructions', style: AppTypography.titleMedium),
+                const Text(
+                  'Special Instructions',
+                  style: AppTypography.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: _instructionsController,
                   decoration: InputDecoration(
                     hintText: 'e.g. No onions, sauce on the side...',
-                    hintStyle: const TextStyle(fontSize: 13, color: AppColors.textMuted),
+                    hintStyle: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textMuted,
+                    ),
                     filled: true,
                     fillColor: AppColors.backgroundLight,
                     border: OutlineInputBorder(
                       borderRadius: AppDimensions.roundedMedium,
-                      borderSide: const BorderSide(color: AppColors.borderLight),
+                      borderSide: const BorderSide(
+                        color: AppColors.borderLight,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: AppDimensions.roundedMedium,
-                      borderSide: const BorderSide(color: AppColors.borderLight),
+                      borderSide: const BorderSide(
+                        color: AppColors.borderLight,
+                      ),
                     ),
                   ),
                 ),
@@ -261,7 +291,9 @@ class _ItemCustomizationSheetState extends State<ItemCustomizationSheet> {
             padding: const EdgeInsets.all(AppDimensions.space16),
             decoration: BoxDecoration(
               color: AppColors.surfaceLight,
-              border: const Border(top: BorderSide(color: AppColors.borderLight)),
+              border: const Border(
+                top: BorderSide(color: AppColors.borderLight),
+              ),
               boxShadow: AppDimensions.cardShadow,
             ),
             child: Row(
@@ -278,11 +310,16 @@ class _ItemCustomizationSheetState extends State<ItemCustomizationSheet> {
                     children: [
                       IconButton(
                         icon: const Icon(Icons.remove_rounded, size: 18),
-                        onPressed: _quantity > 1 ? () => setState(() => _quantity--) : null,
+                        onPressed: _quantity > 1
+                            ? () => setState(() => _quantity--)
+                            : null,
                       ),
                       Text(
                         '$_quantity',
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                       IconButton(
                         icon: const Icon(Icons.add_rounded, size: 18),

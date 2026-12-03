@@ -91,7 +91,10 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                 const SnackBar(content: Text('Support ticket #TK-4029 opened')),
               );
             },
-            child: const Text('Reply in Chat', style: TextStyle(color: Colors.white)),
+            child: const Text(
+              'Reply in Chat',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         ],
       ),
@@ -114,9 +117,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
     }).toList();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Help & Support Center'),
-      ),
+      appBar: AppBar(title: const Text('Help & Support Center')),
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.space20),
         children: [
@@ -132,7 +133,10 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 14),
             child: Row(
               children: [
-                const Icon(Icons.search_rounded, color: AppColors.textSecondary),
+                const Icon(
+                  Icons.search_rounded,
+                  color: AppColors.textSecondary,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: TextField(
@@ -140,7 +144,10 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                     onChanged: (_) => setState(() {}),
                     decoration: const InputDecoration(
                       hintText: 'Search help topics, refunds, tracking...',
-                      hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 13),
+                      hintStyle: TextStyle(
+                        color: AppColors.textMuted,
+                        fontSize: 13,
+                      ),
                       border: InputBorder.none,
                       isDense: true,
                     ),
@@ -170,20 +177,40 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                     color: const Color(0xFFFEF2F2),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Icon(Icons.receipt_long_rounded, color: AppColors.statusError, size: 24),
+                  child: const Icon(
+                    Icons.receipt_long_rounded,
+                    color: AppColors.statusError,
+                    size: 24,
+                  ),
                 ),
                 const SizedBox(width: 14),
                 const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Self-Service Issue & Refund Portal', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                      Text(
+                        'Self-Service Issue & Refund Portal',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
                       SizedBox(height: 2),
-                      Text('Report missing or damaged items for instant wallet credit', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                      Text(
+                        'Report missing or damaged items for instant wallet credit',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                     ],
                   ),
                 ),
-                const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.textMuted),
+                const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 14,
+                  color: AppColors.textMuted,
+                ),
               ],
             ),
           ),
@@ -210,7 +237,11 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                   color: AppColors.statusSuccess,
                   onTap: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Dialing priority customer line 1-800-FLOW-APP...')),
+                      const SnackBar(
+                        content: Text(
+                          'Dialing priority customer line 1-800-FLOW-APP...',
+                        ),
+                      ),
                     );
                   },
                 ),
@@ -235,7 +266,9 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                   labelStyle: TextStyle(
                     fontSize: 12,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                    color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                    color: isSelected
+                        ? AppColors.primary
+                        : AppColors.textPrimary,
                   ),
                   onSelected: (_) => setState(() => _selectedCategory = index),
                 );
@@ -245,7 +278,10 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
           const SizedBox(height: 20),
 
           // FAQ Accordion Section
-          const Text('Frequently Asked Questions', style: AppTypography.titleMedium),
+          const Text(
+            'Frequently Asked Questions',
+            style: AppTypography.titleMedium,
+          ),
           const SizedBox(height: 12),
 
           if (filteredFaqs.isEmpty) ...[
@@ -263,17 +299,26 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                 child: AppCard(
                   padding: EdgeInsets.zero,
                   child: Theme(
-                    data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                    data: Theme.of(
+                      context,
+                    ).copyWith(dividerColor: Colors.transparent),
                     child: ExpansionTile(
                       title: Text(
                         faq['question'] as String,
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                       childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                       children: [
                         Text(
                           faq['answer'] as String,
-                          style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.4),
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: AppColors.textSecondary,
+                            height: 1.4,
+                          ),
                         ),
                       ],
                     ),
@@ -290,15 +335,31 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
             backgroundColor: const Color(0xFFF0FDF4),
             child: Row(
               children: [
-                const Icon(Icons.verified_user_outlined, color: AppColors.statusSuccess, size: 28),
+                const Icon(
+                  Icons.verified_user_outlined,
+                  color: AppColors.statusSuccess,
+                  size: 28,
+                ),
                 const SizedBox(width: 14),
                 const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('100% Satisfaction Guarantee', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                      Text(
+                        '100% Satisfaction Guarantee',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
                       SizedBox(height: 2),
-                      Text('Late or missing items are refunded instantly.', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                      Text(
+                        'Late or missing items are refunded instantly.',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -334,9 +395,18 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
             child: Icon(icon, color: color, size: 22),
           ),
           const SizedBox(height: 10),
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+          Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+          ),
           const SizedBox(height: 2),
-          Text(subtitle, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+          Text(
+            subtitle,
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textSecondary,
+            ),
+          ),
         ],
       ),
     );

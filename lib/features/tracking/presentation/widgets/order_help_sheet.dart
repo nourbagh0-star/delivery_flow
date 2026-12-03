@@ -11,11 +11,7 @@ class OrderHelpSheet extends StatelessWidget {
   final DeliveryOrder order;
   final VoidCallback? onOrderCancelled;
 
-  const OrderHelpSheet({
-    super.key,
-    required this.order,
-    this.onOrderCancelled,
-  });
+  const OrderHelpSheet({super.key, required this.order, this.onOrderCancelled});
 
   static Future<void> show(
     BuildContext context, {
@@ -26,10 +22,8 @@ class OrderHelpSheet extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => OrderHelpSheet(
-        order: order,
-        onOrderCancelled: onOrderCancelled,
-      ),
+      builder: (ctx) =>
+          OrderHelpSheet(order: order, onOrderCancelled: onOrderCancelled),
     );
   }
 
@@ -48,7 +42,9 @@ class OrderHelpSheet extends StatelessWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDialogState) {
           return AlertDialog(
-            shape: RoundedRectangleBorder(borderRadius: AppDimensions.roundedLarge),
+            shape: RoundedRectangleBorder(
+              borderRadius: AppDimensions.roundedLarge,
+            ),
             title: const Text('Cancel Order?', style: AppTypography.titleLarge),
             content: Column(
               mainAxisSize: MainAxisSize.min,
@@ -56,7 +52,10 @@ class OrderHelpSheet extends StatelessWidget {
               children: [
                 const Text(
                   'Are you sure you want to cancel? 100% of your payment (\$${'48.50'}) will be refunded to your original payment method.',
-                  style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 const Text('Select reason:', style: AppTypography.titleSmall),
@@ -71,18 +70,26 @@ class OrderHelpSheet extends StatelessWidget {
                           Container(
                             width: 20,
                             height: 20,
-                            margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                            margin: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 6,
+                            ),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: selectedReason == index ? AppColors.statusError : AppColors.borderLight,
+                                color: selectedReason == index
+                                    ? AppColors.statusError
+                                    : AppColors.borderLight,
                                 width: selectedReason == index ? 5 : 2,
                               ),
                             ),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: Text(reasons[index], style: const TextStyle(fontSize: 13)),
+                            child: Text(
+                              reasons[index],
+                              style: const TextStyle(fontSize: 13),
+                            ),
                           ),
                         ],
                       ),
@@ -107,13 +114,21 @@ class OrderHelpSheet extends StatelessWidget {
                   onOrderCancelled?.call();
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Order cancelled successfully. Full refund initiated.'),
+                      content: Text(
+                        'Order cancelled successfully. Full refund initiated.',
+                      ),
                       backgroundColor: AppColors.statusError,
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
                 },
-                child: const Text('Confirm Cancel', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                child: const Text(
+                  'Confirm Cancel',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             ],
           );
@@ -143,9 +158,15 @@ class OrderHelpSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Delivery Instructions', style: AppTypography.titleLarge),
+            const Text(
+              'Delivery Instructions',
+              style: AppTypography.titleLarge,
+            ),
             const SizedBox(height: 6),
-            const Text('Update notes for your courier Alex Vance.', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+            const Text(
+              'Update notes for your courier Alex Vance.',
+              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+            ),
             const SizedBox(height: 16),
             TextField(
               controller: controller,
@@ -166,7 +187,9 @@ class OrderHelpSheet extends StatelessWidget {
                 Navigator.pop(ctx);
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Delivery instructions updated!')),
+                  const SnackBar(
+                    content: Text('Delivery instructions updated!'),
+                  ),
                 );
               },
             ),
@@ -202,7 +225,10 @@ class OrderHelpSheet extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('Order Help & Support', style: AppTypography.titleLarge),
+              const Text(
+                'Order Help & Support',
+                style: AppTypography.titleLarge,
+              ),
               IconButton(
                 icon: const Icon(Icons.close_rounded),
                 onPressed: () => Navigator.pop(context),
@@ -212,7 +238,10 @@ class OrderHelpSheet extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'Order ${order.id} • ${order.restaurantName}',
-            style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColors.textSecondary,
+            ),
           ),
           const SizedBox(height: 16),
 
@@ -233,7 +262,9 @@ class OrderHelpSheet extends StatelessWidget {
             onTap: () {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Connected to Priority Customer Care agent')),
+                const SnackBar(
+                  content: Text('Connected to Priority Customer Care agent'),
+                ),
               );
             },
           ),
@@ -284,7 +315,9 @@ class OrderHelpSheet extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: isDestructive ? const Color(0xFFFEE2E2) : AppColors.primaryLight,
+              color: isDestructive
+                  ? const Color(0xFFFEE2E2)
+                  : AppColors.primaryLight,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
@@ -303,18 +336,27 @@ class OrderHelpSheet extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: isDestructive ? AppColors.statusError : AppColors.textPrimary,
+                    color: isDestructive
+                        ? AppColors.statusError
+                        : AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ],
             ),
           ),
-          const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.textMuted),
+          const Icon(
+            Icons.arrow_forward_ios_rounded,
+            size: 14,
+            color: AppColors.textMuted,
+          ),
         ],
       ),
     );

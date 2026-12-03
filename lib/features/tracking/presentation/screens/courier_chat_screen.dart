@@ -37,7 +37,8 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
 
   final List<ChatMessage> _messages = [
     ChatMessage(
-      text: 'Hi Nour! I just picked up your fresh order from Artisan Burger Co. On my way now!',
+      text:
+          'Hi Nour! I just picked up your fresh order from Artisan Burger Co. On my way now!',
       isCourier: true,
       timestamp: DateTime.now().subtract(const Duration(minutes: 6)),
     ),
@@ -73,11 +74,13 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
     if (text.trim().isEmpty) return;
 
     setState(() {
-      _messages.add(ChatMessage(
-        text: text.trim(),
-        isCourier: false,
-        timestamp: DateTime.now(),
-      ));
+      _messages.add(
+        ChatMessage(
+          text: text.trim(),
+          isCourier: false,
+          timestamp: DateTime.now(),
+        ),
+      );
     });
 
     _controller.clear();
@@ -95,7 +98,8 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
 
     if (!mounted) return;
 
-    String replyText = 'Got it! I am navigating through traffic, see you very soon.';
+    String replyText =
+        'Got it! I am navigating through traffic, see you very soon.';
     final lower = userMessage.toLowerCase();
     if (lower.contains('buzzer') || lower.contains('ring')) {
       replyText = 'Understood, will ring the buzzer as soon as I arrive!';
@@ -107,11 +111,13 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
 
     setState(() {
       _isDriverTyping = false;
-      _messages.add(ChatMessage(
-        text: replyText,
-        isCourier: true,
-        timestamp: DateTime.now(),
-      ));
+      _messages.add(
+        ChatMessage(
+          text: replyText,
+          isCourier: true,
+          timestamp: DateTime.now(),
+        ),
+      );
     });
 
     _scrollToBottom();
@@ -131,7 +137,10 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
                   backgroundColor: AppColors.primaryLight,
                   child: Text(
                     widget.courier.name.substring(0, 1),
-                    style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.primary),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primary,
+                    ),
                   ),
                 ),
                 Positioned(
@@ -156,7 +165,10 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
                 Text(widget.courier.name, style: AppTypography.titleSmall),
                 Text(
                   '${widget.courier.vehicle} • ${widget.courier.licensePlate}',
-                  style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ],
             ),
@@ -164,7 +176,10 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.phone_rounded, color: AppColors.statusSuccess),
+            icon: const Icon(
+              Icons.phone_rounded,
+              color: AppColors.statusSuccess,
+            ),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text('Dialing ${widget.courier.phone}...')),
@@ -181,24 +196,40 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
               color: AppColors.primaryLight.withValues(alpha: 0.6),
-              border: Border(bottom: BorderSide(color: AppColors.primary.withValues(alpha: 0.2))),
+              border: Border(
+                bottom: BorderSide(
+                  color: AppColors.primary.withValues(alpha: 0.2),
+                ),
+              ),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.delivery_dining_rounded, size: 18, color: AppColors.primary),
+                    Icon(
+                      Icons.delivery_dining_rounded,
+                      size: 18,
+                      color: AppColors.primary,
+                    ),
                     SizedBox(width: 8),
                     Text(
                       'Live Delivery in Progress',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primaryDark),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primaryDark,
+                      ),
                     ),
                   ],
                 ),
                 Text(
                   'ETA: ${widget.eta}',
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
                 ),
               ],
             ),
@@ -271,7 +302,10 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
                       controller: _controller,
                       decoration: const InputDecoration(
                         hintText: 'Message your courier...',
-                        hintStyle: TextStyle(fontSize: 13, color: AppColors.textMuted),
+                        hintStyle: TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textMuted,
+                        ),
                         border: InputBorder.none,
                         isDense: true,
                         contentPadding: EdgeInsets.symmetric(vertical: 10),
@@ -285,7 +319,11 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
                   backgroundColor: AppColors.primary,
                   radius: 20,
                   child: IconButton(
-                    icon: const Icon(Icons.send_rounded, size: 18, color: Colors.white),
+                    icon: const Icon(
+                      Icons.send_rounded,
+                      size: 18,
+                      color: Colors.white,
+                    ),
                     onPressed: () => _sendMessage(_controller.text),
                   ),
                 ),
@@ -303,10 +341,14 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12.0),
       child: Column(
-        crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        crossAxisAlignment: isMe
+            ? CrossAxisAlignment.end
+            : CrossAxisAlignment.start,
         children: [
           Container(
-            constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.of(context).size.width * 0.75,
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
               color: isMe ? AppColors.primary : AppColors.surfaceLight,
@@ -355,13 +397,20 @@ class _CourierChatScreenState extends State<CourierChatScreen> {
               children: [
                 Text(
                   '${widget.courier.name} is typing',
-                  style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontStyle: FontStyle.italic,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(width: 6),
                 const SizedBox(
                   width: 12,
                   height: 12,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColors.primary,
+                  ),
                 ),
               ],
             ),
